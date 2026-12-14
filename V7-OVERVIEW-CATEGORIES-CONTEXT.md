@@ -1,12 +1,13 @@
 # Sentinel v7: Overview account health categories and the account health panel, merge context
 
 For Ankur (and his Claude), to merge Ayushman's account health work into the main mockup.
-File: `sentinel-mockup-dev-v7.html`. Workbook: `c360-registers.xlsx` beside it. Written 14 Dec 2026, updated the same day for the panel (v7.5 to v7.8).
+File: `sentinel-mockup-dev-v7.html`. Workbook: `c360-registers.xlsx` beside it. Written 14 Dec 2026, updated the same day for the panel (v7.5 to v7.8) and on 15 Dec for the Bookings questions (v7.9).
 
-There are two pieces of work, in this order:
+There are three pieces of work, in this order:
 
 1. **The Overview categories** (v7.2 to v7.4): the six health categories and how the status is set.
 2. **The account health panel** (v7.5 to v7.8): a compact row on every tab that shows where the account stands and how that tab moves the score.
+3. **The Bookings questions, redrawn** (v7.9): the five question cards on Revenue › Bookings (Question-led layout). It is separate from the health work; section 3 below.
 
 ## 1. The Overview categories
 
@@ -81,6 +82,24 @@ Every scored measure belongs to exactly one tab (checked). Lifetime value has no
 | Every other tab | the `renderPanel` wrapper that follows `ahpPanel`; it inserts the panel after `.viewtabs`, and skips a page that already has one |
 | Styles | the `.ahp*` rules at the end of the main style block, before the `@media (max-width: 900px) { #panel .ahp-body … }` line. `#panel .ahp` carries its own Everpure colour tokens so it also draws on the older theme (Company), and `html[data-theme="everpure"] #panel > .ahp` lifts the 1104px content cap so it matches the sub-tab line |
 
+## 3. Bookings, the five questions redrawn (v7.9)
+
+Only the drawing changed; the figures, the answer sentences, the tables and the CSV exports are as they were.
+
+| Question | Before | Now | Why |
+|---|---|---|---|
+| Q1 What are they buying, Q2 How are they buying, Q3 Who brings the deals | Q1 and Q3: columns that each fill 100% of their quarter. Q2: stacked dollars, no scale | Two bars compare the mix in the first half of the window with the second; below them each quarter in dollars (or deals) on one scale with gridlines, and a 2px gap between the parts | A $50K quarter stood as tall as a $3M one, and with three or four deals a quarter the mix read as noise. The answer line and the Move column talk about the two halves, which the chart did not show |
+| Q4 Where is the growth coming from | A bridge with wide bars in register order | Rises first, then falls, largest first; narrower bars joined at the running total; the change in percent on the last total | Reads left to right as one sum |
+| Q5 How much rests on a few deals | A Pareto: deal bars on a dollar scale and a running-share line on a percent scale | One bar is the window and a block is a deal, with the half-way point marked ("half of the $11M sits in the 10 largest deals"); below it the deals on one dollar scale | Two scales on one chart invite reading the line against the wrong axis |
+| The card | The tab's label and question repeated inside the card, then the answer | The card opens on the answer (first sentence as the heading, the rest under it). A table row, a key entry or a mark under the pointer picks out the same series or deal everywhere in the card | The question is already in the tab directly above |
+
+Also: in Deals mode the Move column of Q1 now follows deals, not value, so it agrees with the chart beside it. A question with one series only (every dollar through direct sales) skips the two half bars and the key. The thin state (fewer than 4 deals) and the no-history state of Q4 are unchanged.
+
+- Switch: `BKQ_VIZ2 = false` draws everything as in v7.8.
+- Code: `bkqNice`, `bkqLink`, `bkqFitHalves`, `bkqCols2`, `bkqBridge2`, `bkqConc`, placed just before `bkqRail`; the old `bkqCols`, `bkqBridge` and `bkqPareto` are kept. The branches are in `bkqCard` and `bkqShell` (search `BKQ_VIZ2`).
+- Styles: `v7.9 · Bookings, the five questions redrawn`, after the last `.bkq-pls` rule; everything hangs off `.v2`.
+- Colours are the app's own for each product line, way of buying and source; none were changed.
+
 ## Where the Overview work lives (search for these; line numbers shift)
 
 | What | Anchor |
@@ -131,10 +150,11 @@ Every scored measure belongs to exactly one tab (checked). Lifetime value has no
 | `a79aa9b` | v7.5 `ovxHealth`: the account's health readable from any tab |
 | `9f7c935` | v7.6 Bookings: the account health panel above the KPI strip |
 | `d85218d` | v7.7 the panel on every tab |
-| latest (`git log --oneline`) | v7.8 panel wording, and this note brought up to date |
+| `318a53c` | v7.8 panel wording, and this note brought up to date |
+| latest (`git log --oneline`) | v7.9 Bookings, the five questions redrawn |
 
-To merge, take `git diff 6cf69fc HEAD` (the v7.1 pair cancels out). `git revert <commit>` undoes any single step; reverting `d85218d` removes the panel from every tab except Bookings, and `AHP.on = false` removes it everywhere without touching the code.
+To merge, take `git diff 6cf69fc HEAD` (the v7.1 pair cancels out). `git revert <commit>` undoes any single step; reverting `d85218d` removes the panel from every tab except Bookings, and `AHP.on = false` removes it everywhere without touching the code. `BKQ_VIZ2 = false` restores the v7.8 drawing of the Bookings questions.
 
 ## Checks run
 
-Syntax check of the app script. Renders at 1440×900 of Sample Account 01 (R-0001), Kentworth Group (A-0005) and the group (P-RT10): no page errors, `__c360Errors` empty, and the page's own score check (`ovxVerify10`) passes. Both Overview switches were rendered off and restore the earlier behaviour. Present slide 3 fits its 1280×720 frame. The panel was rendered on all 14 tab views for R-0001 and A-0005: exactly one panel on each, after the sub-tab line, on one line, with the open state carried from tab to tab; the only console error is the Win/loss one noted above.
+Syntax check of the app script. Renders at 1440×900 of Sample Account 01 (R-0001), Kentworth Group (A-0005) and the group (P-RT10): no page errors, `__c360Errors` empty, and the page's own score check (`ovxVerify10`) passes. Both Overview switches were rendered off and restore the earlier behaviour. Present slide 3 fits its 1280×720 frame. The panel was rendered on all 14 tab views for R-0001 and A-0005: exactly one panel on each, after the sub-tab line, on one line, with the open state carried from tab to tab; the only console error is the Win/loss one noted above. The Bookings questions were rendered for R-0001, A-0005 and the group at 12, 36 and 60 months, in Value and Deals, and for small accounts in the thin and no-history states, with no errors; with `BKQ_VIZ2` off the cards have the same sizes and text as v7.8.

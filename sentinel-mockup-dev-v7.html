@@ -20406,6 +20406,61 @@ html[data-theme] #panel .ov10-mo .ov10-md:focus, #panel .ov10-mo .ov10-md:focus 
 #panel .bkq-gl.z em { top: -9px; }
 #panel .bkq-pls { margin: 0 52px; }
 @media (max-width: 760px) { #panel .bkq-cols, #panel .bkq-bridge, #panel .bkq-par { min-height: 170px; } #panel .bkq-par { margin: 0 40px; } #panel .bkq-pls { margin: 0 40px; } }
+/* ── v7.9 · Bookings, the five questions redrawn (BKQ_VIZ2). Everything here hangs off .v2, so the v7.8 drawing is untouched. ── */
+#panel .bkq-card.v2 .bkq-sr { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+#panel .bkq-card.v2 .bkq-ans { margin: 0; max-width: 880px; font: 600 18px/1.35 var(--font-sans); letter-spacing: -.005em; color: var(--ink); }
+#panel .bkq-card.v2 .bkq-ans2 { margin: 6px 0 0; max-width: 880px; font: 400 14.5px/1.45 var(--font-sans); color: var(--ink-2); }
+#panel .bkq-card.v2 .bkq-split { margin-top: 20px; }
+#panel .bkq-chart.v2 { gap: 8px; }
+#panel .bkq-chart.v2 > .bkq-phk { margin-top: 12px; }
+/* the mix in each half of the window */
+#panel .bkq-hf { display: grid; grid-template-columns: max-content minmax(0, 1fr) max-content; align-items: center; gap: 8px 12px; }
+#panel .bkq-hfl { font: 600 12.5px/1.25 var(--font-sans); color: var(--ink); } #panel .bkq-hfl small { display: block; font: 400 10.5px/1.3 var(--font-mono); color: var(--ink-3); }
+#panel .bkq-hfb { display: flex; gap: 2px; height: 28px; min-width: 0; }
+#panel .bkq-hfb > i { flex: 0 1 0; min-width: 2px; display: flex; align-items: center; overflow: hidden; border-radius: 3px; font-style: normal; color: var(--ink); transition: opacity .12s var(--ease, ease); }
+#panel .bkq-hfb > i > span { flex: none; display: inline-flex; align-items: baseline; gap: 5px; margin-left: 8px; white-space: nowrap; font: 500 12px/1 var(--font-sans); }
+#panel .bkq-hfb > i em { font-style: normal; } #panel .bkq-hfb > i b { font-weight: 700; font-variant-numeric: tabular-nums; }
+#panel .bkq-hfb > i.dk { color: #fff; } #panel .bkq-hfb > i.lt { color: #2D2A27; }
+#panel .bkq-hf0 { align-self: center; font: 400 12.5px/1 var(--font-sans); color: var(--ink-3); }
+#panel .bkq-hfv { min-width: 56px; text-align: right; font: 700 13px/1 var(--font-sans); color: var(--ink); font-variant-numeric: tabular-nums; }
+/* each quarter, on one scale */
+#panel .bkq-hb2 { display: flex; gap: var(--g, 8px); margin: 2px 0 0 46px; }
+#panel .bkq-hb2 span { min-width: 0; padding-top: 5px; border-top: 1px solid var(--hair-strong); font: 600 10px/1 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); text-align: center; position: relative; }
+#panel .bkq-hb2 span:last-child { flex: 1 1 0; }
+#panel .bkq-hb2 span::before, #panel .bkq-hb2 span::after { content: ''; position: absolute; top: 0; width: 0; height: 4px; border-left: 1px solid var(--hair-strong); } #panel .bkq-hb2 span::before { left: 0; } #panel .bkq-hb2 span::after { right: 0; }
+#panel .bkq-cols.v2 { position: relative; min-height: 172px; margin-left: 46px; gap: var(--g, 8px); align-items: flex-end; }
+#panel .bkq-cols.v2 .bkq-col { position: relative; z-index: 1; align-items: center; overflow: visible; border-radius: 0; }
+#panel .bkq-cols.v2 .bkq-col i { width: min(100%, 64px); transition: opacity .12s var(--ease, ease); } #panel .bkq-cols.v2 .bkq-col i:last-child { border-radius: 4px 4px 0 0; }
+#panel .bkq-cols.v2 .bkq-col i + i { box-sizing: border-box; border-bottom: 2px solid var(--panel, #fff); }
+#panel .bkq-qls.v2 { gap: var(--g, 8px); margin-left: 46px; } #panel .bkq-qls.v2 small { white-space: nowrap; }
+#panel .bkq-chart.v2 .bkq-gl { border-top-style: solid; border-top-color: var(--hair); }
+#panel .bkq-chart.v2 .bkq-key { margin-top: 4px; } #panel .bkq-chart.v2 .bkq-key span[data-c] { cursor: default; }
+/* the series under the pointer, picked out across the card */
+#panel .bkq-card.v2.hl .bkq-chart [data-c]:not(.hl) { opacity: .22; }
+#panel .bkq-card.v2 .bkq-t tbody tr[data-c] > * { transition: background-color .12s var(--ease, ease); }
+#panel .bkq-card.v2 .bkq-t tbody tr.hl > * { background: var(--hover, #EFEDE8); }
+/* Q4: the bridge */
+#panel .bkq-bridge.v2 { gap: 0; }
+#panel .bkq-bridge.v2 .bkq-bc { transition: opacity .12s var(--ease, ease); }
+#panel .bkq-bridge.v2 .bkq-bb { left: 50%; right: auto; width: min(72px, 56%); transform: translateX(-50%); z-index: 1; border-radius: 3px; }
+#panel .bkq-bridge.v2 .bkq-bb.tot { border-radius: 4px 4px 0 0; background: #D9CFBF; } #panel .bkq-bridge.v2 .bkq-bb.now { background: #FF7023; }
+#panel .bkq-bridge.v2 .bkq-bb.up { background: #24775A; } #panel .bkq-bridge.v2 .bkq-bb.dn { background: #A83424; }
+#panel .bkq-bridge.v2 .bkq-cn { position: absolute; left: calc(50% + min(36px, 28%)); width: calc(100% - min(72px, 56%)); height: 0; border-top: 1px solid var(--ink-3); text-decoration: none; }
+#panel .bkq-bridge.v2 .bkq-bv { font-size: 12.5px; } #panel .bkq-bridge.v2 .bkq-bv small { margin-left: 6px; font: 700 12px/1 var(--font-sans); } #panel .bkq-bv small.up { color: #24775A; } #panel .bkq-bv small.dn { color: #A83424; }
+#panel .bkq-bls.v2 { gap: 0; } #panel .bkq-bls.v2 span { padding: 0 6px; }
+/* Q5: where the value sits */
+#panel .bkq-cs { display: flex; flex-direction: column; gap: 6px; }
+#panel .bkq-csb { position: relative; display: flex; gap: 2px; height: 36px; }
+#panel .bkq-csb > i { flex: 0 1 0; min-width: 2px; border-radius: 3px; background: #D9CFBF; transition: opacity .12s var(--ease, ease); } #panel .bkq-csb > i.top { background: #FF7023; } #panel .bkq-csb > i.ten { background: #E0A27A; }
+#panel .bkq-csh { position: absolute; left: 50%; top: -5px; bottom: -5px; width: 0; border-left: 2px solid var(--ink); text-decoration: none; pointer-events: none; }
+#panel .bkq-css { display: grid; grid-template-columns: 1fr auto 1fr; align-items: baseline; font: 400 11px/1.2 var(--font-mono); color: var(--ink-3); }
+#panel .bkq-css span:last-child { text-align: right; } #panel .bkq-css .mid { font: 600 12.5px/1.2 var(--font-sans); color: var(--ink); }
+#panel .bkq-key.vals { gap: 6px 22px; } #panel .bkq-key.vals b { color: var(--ink); font-weight: 700; font-variant-numeric: tabular-nums; } #panel .bkq-key.vals small { font: 400 12px/1 var(--font-sans); color: var(--ink-3); }
+#panel .bkq-par.v2 { margin: 0 0 0 46px; min-height: 150px; gap: 3px; }
+#panel .bkq-par.v2 > i { position: relative; z-index: 1; max-width: 56px; border-radius: 3px 3px 0 0; transition: opacity .12s var(--ease, ease); }
+#panel .bkq-pls.v2 { margin: 0 0 0 46px; }
+@media (prefers-reduced-motion: reduce) { #panel .bkq-card.v2 [data-c], #panel .bkq-card.v2 .bkq-col i { transition: none; } }
+#panel .bkq-par.v2 > i.rest { background: #D9CFBF; }
 /* ════ v7.2 · Overview, the categories recut (14 Dec 2026): the Value strip under the score and the six categories (what the account
    is worth to us, beside the score, not in it), and the line that says the status was set by renewals at risk. ════ */
 #panel .ov10 .ovx-val { display: grid; grid-template-columns: minmax(190px, 1fr) minmax(0, 3.6fr); gap: 12px 28px; align-items: center; width: 100%; margin: 2px 0 0; padding: 16px 0 2px; border: 0; border-top: 1px solid var(--hair); border-radius: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
@@ -62879,6 +62934,7 @@ function ovxVerify10(X, root) {
 }
 
 /* every account that has bookings gets the question-led page, the real ones and the made-up ones (their bookings carry a modelled way of buying, no opportunity id and no created date) */
+const BKQ_VIZ2 = true;   /* v7.9 · false: the five questions drawn as in v7.8 (100% columns for Q1 and Q3, the two-scale Pareto, the question repeated in the card) */
 const bkqHas = A => OV4_ENABLED && fin3On() && forAccount('bookings', A).length > 0;
 const BKQ_QS = [
   { id: 'what', st: 'Describe', q: 'What are they buying?', ck: 'Chart · each quarter, by product line', ch: 'Share of booked value by product line, quarter by quarter (FA-X, FA-XL, FA-C, FA-E, FB-S, FB-E, Portworx, Bundles)', tb: 'Line, booked value, share, move in points' },
@@ -62959,7 +63015,7 @@ function bkqCols(X, cutD, mode, share, label) {
 function bkqTable(head, body, foot) {
   const cell = (tag, v, i, row) => { const al = head[i][1], e = pl2E(tag, al ? 'r' : null, v == null ? '' : v); if (tag === 'th' && row) e.setAttribute('scope', 'row'); return e; };
   return pl2E('table', 'bkq-t', [pl2E('thead', null, pl2E('tr', null, head.map(([h, al, w]) => pl2E('th', al ? 'r' : null, h, { scope: 'col', style: w ? `width:${w}%` : null })))),
-    pl2E('tbody', null, body.map(r => pl2E('tr', r.cls || null, r.cells.map((v, i) => cell(i ? 'td' : 'th', v, i, true))))),
+    pl2E('tbody', null, body.map(r => pl2E('tr', r.cls || null, r.cells.map((v, i) => cell(i ? 'td' : 'th', v, i, true)), BKQ_VIZ2 && r.c != null ? { 'data-c': r.c } : null))),
     foot ? pl2E('tfoot', null, pl2E('tr', null, foot.map((v, i) => cell(i ? 'td' : 'th', v, i, true)))) : null].filter(Boolean));
 }
 function bkqCsv(file, head, body) {
@@ -63004,17 +63060,22 @@ function bkqCard(i, X, M) {
     }
     if (d.id !== 'who') ctrl = toggle();
     const share = d.id !== 'how' && BKQ.m !== 'n', label = `${d.q} ${BKQ.m === 'n' && d.id !== 'who' ? 'Deals' : 'Booked value'} by quarter`;
-    chart = X.thin ? bkqThin(M, X, d.id === 'who' ? 'a split by quarter' : 'a split by quarter') : bkqCols(X, C, d.id === 'who' ? 'v' : BKQ.m, d.id === 'who' ? true : (BKQ.m === 'n' ? false : share), label);
+    chart = X.thin ? bkqThin(M, X, d.id === 'who' ? 'a split by quarter' : 'a split by quarter') : BKQ_VIZ2 ? bkqCols2(X, C, d.id === 'who' ? 'v' : BKQ.m, label) : bkqCols(X, C, d.id === 'who' ? 'v' : BKQ.m, d.id === 'who' ? true : (BKQ.m === 'n' ? false : share), label);
+    const dealsM = BKQ.m === 'n' && d.id !== 'who', twoHalves = BKQ_VIZ2 && !X.thin && X.ks.length >= 4 && C.cats.length > 1;
+    if (twoHalves) cKick = `Share of ${dealsM ? 'deals' : 'booked value'}, first half against second`;
+    else if (BKQ_VIZ2 && !X.thin) cKick = `${dealsM ? 'Deals' : 'Booked value'}, each quarter`;
     const head = d.id === 'what' ? [['Product line', 0, 34], ['Booked', 1, 18], ['Share', 1, 14], ['Deals', 1, 14], ['Move', 1, 20]]
       : d.id === 'how' ? [['Way of buying', 0, 34], ['Booked', 1, 18], ['Share', 1, 14], ['Deals', 1, 14], ['Avg deal', 1, 20]]
       : [['Source', 0, 26], ['Booked', 1, 18], ['Share', 1, 12], ['Deals', 1, 12], ['Avg deal', 1, 16], ['Days to close', 1, 16]];
+    const hN = Math.floor(X.ks.length / 2), shN = (ks, c) => { let t = 0, x = 0; ks.forEach(k => (C.QN.get(k) || new Map()).forEach((v, nm) => { t += v; if (nm === c) x += v; })); return t > 0 ? x / t * 100 : null; };
+    const mvN = c => (hN >= 2 ? { a: shN(X.ks.slice(0, hN), c), b: shN(X.ks.slice(hN), c) } : null);   /* v7.9: in Deals, Move is the move in the share of deals */
     const body = C.cats.slice().sort((a, b) => (C.V.get(b[0]) || 0) - (C.V.get(a[0]) || 0)).map(([c, col]) => { const v = C.V.get(c) || 0, n = C.N.get(c) || 0;
       const nameC = pl2E('span', 'bkq-nm', [pl2E('i', null, null, { style: `background:${col}` }), c]);
       const cells = [nameC, fm(v), pct(Math.max(0, v), all), fmtNum(n)];
-      if (d.id === 'what') cells.push(bkqPts(bkqMv(C.mv.get(c))));
+      if (d.id === 'what') cells.push(bkqPts(bkqMv(BKQ_VIZ2 && BKQ.m === 'n' ? mvN(c) : C.mv.get(c))));
       else if (d.id === 'how') cells.push(n ? fm(v / n) : '—');
       else { const a = X.dtc.get(c) || []; cells.push(n ? fm(v / n) : '—', a.length ? fmtNum(Math.round(median(a))) : '—'); }
-      return { cells }; });
+      return { cells, c: String(C.cats.findIndex(x => x[0] === c)) }; });
     const foot = ['Total', fm(all), '100%', fmtNum(nD)].concat(d.id === 'what' ? [''] : d.id === 'how' ? [nD ? fm(all / nD) : '—'] : [nD ? fm(all / nD) : '—', (() => { const a = [].concat(...X.dtc.values()); return a.length ? fmtNum(Math.round(median(a))) : '—'; })()]);
     table = bkqTable(head, body, foot);
     csv = () => bkqCsv(`bookings-${d.id}-${M.W}m.csv`, head, body);
@@ -63023,6 +63084,10 @@ function bkqCard(i, X, M) {
     how = d.id === 'what' ? (BKQ.m === 'n' ? 'Each column is one quarter’s deals, split by the product line each was mostly for.' : 'Each column is one quarter, split by what was sold, as a share of that quarter’s bookings.')
       : d.id === 'how' ? (BKQ.m === 'n' ? 'Each column is one quarter’s deals, stacked by how the customer bought.' : 'Each column is one quarter’s bookings, stacked by how the customer bought.')
       : 'Each column is one quarter, split by who brought the deal, as a share of that quarter’s bookings.';
+    if (BKQ_VIZ2 && !X.thin) { const by = d.id === 'what' ? (dealsM ? 'the product line each was mostly for' : 'what was sold') : d.id === 'how' ? 'how the customer bought' : 'who brought the deal';
+      how = (twoHalves ? 'The two bars compare the first half of the window with the second. ' : '') + `Each column ${twoHalves ? 'below ' : ''}is one quarter’s ${dealsM ? 'deals' : 'bookings'}, split by ${by}.`;
+      if (d.id === 'what' && dealsM) note = 'Move: the line’s share of deals in the second half of the window against the first half. Deals are counted under their largest line.'; }
+    if (BKQ_VIZ2 && X.thin) how = '';   /* no chart, so nothing to explain */
     link = d.id === 'what' ? ledgerLink() : d.id === 'how' ? goTo('Lifetime value in CLV ›', 'revenue', 'CLV') : goTo('Discounts in Pricing ›', 'deals', 'Pricing');
   }
   if (d.id === 'grow') {
@@ -63041,9 +63106,9 @@ function bkqCard(i, X, M) {
       const say = (x, verb) => `${x.t === 'New logo' || x.t === 'New account' ? x.t + 's' : x.t === 'Expansion' ? 'expansion' : x.t === 'Renewal' ? 'renewals' : x.t.toLowerCase() + ' deals'} ${verb} ${fm(Math.abs(x.d))}`;
       const parts = up.slice(0, 2).map(x => say(x, 'added')).concat(dn.slice(0, 1).map(x => say(x, 'fell'))).map((s, j) => (j ? s : s.charAt(0).toUpperCase() + s.slice(1)));
       answer = `Bookings ${L >= P ? 'rose' : 'fell'} ${fm(Math.abs(L - P))} on ${M.pl}, from ${fm(P)} to ${fm(L)}.` + (parts.length ? ` ${parts.length > 1 ? parts.slice(0, -1).join(', ') + ' and ' + parts[parts.length - 1] : parts[0]}.` : '');
-      chart = bkqBridge(M, P, L, ch);
-      table = bkqTable(head, T.map(t => ({ cells: [pl2E('span', 'bkq-nm', [pl2E('i', null, null, { style: `background:${BKQ_TC[t.t] || PAL.stone}` }), t.t]), fm(t.L), fm(t.P), bkqDelta(t.L - t.P)] })), ['Total', fm(L), fm(P), bkqDelta(L - P)]);
-      how = 'Start at the left total; each bar adds or takes away one kind of business; the right total is the window.';
+      chart = BKQ_VIZ2 ? bkqBridge2(M, P, L, ch) : bkqBridge(M, P, L, ch);
+      table = bkqTable(head, T.map(t => ({ cells: [pl2E('span', 'bkq-nm', [pl2E('i', null, null, { style: `background:${BKQ_TC[t.t] || PAL.stone}` }), t.t]), fm(t.L), fm(t.P), bkqDelta(t.L - t.P)], c: t.t })), ['Total', fm(L), fm(P), bkqDelta(L - P)]);
+      how = BKQ_VIZ2 ? 'Start at the left total; green bars add and red bars take away, the largest first; the right total is the window.' : 'Start at the left total; each bar adds or takes away one kind of business; the right total is the window.';
     }
     tKick = 'Table · by business type';
     note = 'Business type as the bookings register and the account’s history give it: a first booking is a new logo, a first booking of a product family is new to product.';
@@ -63054,13 +63119,13 @@ function bkqCard(i, X, M) {
     const R = X.ranked, t = X.dTot, n = R.length, cum = k => R.slice(0, k).reduce((s, x) => s + x.v, 0);
     answer = n <= 3 ? `${_pl(n, 'deal')} in the ${wl}; the largest is ${fm(R[0].v)}, ${pct(R[0].v, t)} of the window.`
       : `The three largest of the ${_pl(n, 'deal')} won in the ${wl} carry ${pct(cum(3), t)} of their ${fm(t)}${n > 10 ? `, and the ten largest ${pct(cum(10), t)}` : ''}.` + (R[0].v / t >= 0.2 ? ` One deal is ${pct(R[0].v, t)} of it.` : '');
-    chart = bkqPareto(R, t);
+    chart = BKQ_VIZ2 ? bkqConc(R, t) : bkqPareto(R, t); if (BKQ_VIZ2) cKick = 'Where the value sits';
     const head = [['Deal', 0, 50], ['Booked', 0, 20], ['Value', 1, 16], ['Share', 1, 14]];
-    const body = R.slice(0, 10).map((x, j) => ({ cls: j < 3 ? 'top' : null, cells: [pl2E('span', 'bkq-deal', bk4Short(x.name || 'Deal ' + x.id, 90), { title: x.name || ('Deal ' + x.id) }), fmtDate(bk4Iso(x.t)), fm(x.v), pct(x.v, t)] }));
+    const body = R.slice(0, 10).map((x, j) => ({ cls: j < 3 ? 'top' : null, c: String(j), cells: [pl2E('span', 'bkq-deal', bk4Short(x.name || 'Deal ' + x.id, 90), { title: x.name || ('Deal ' + x.id) }), fmtDate(bk4Iso(x.t)), fm(x.v), pct(x.v, t)] }));
     table = bkqTable(head, body, n > 10 ? [`${_pl(n - 10, 'smaller deal')}`, '', fm(t - cum(10)), pct(t - cum(10), t)] : null); table.classList.add('fixed');
     tKick = n > 10 ? 'Table · the ten largest deals' : `Table · every deal in the ${wl}`;
     note = 'Deals are the register’s opportunities won in the window, each valued at the net of all its lines, so their total can differ a little from the bookings in the window.';
-    how = 'Bars are deals, largest first; the line climbs as each one adds its share of the window.';
+    how = BKQ_VIZ2 ? 'The bar is the window, one block a deal, largest first; the mark is half of the value. The columns put the deals on one scale.' : 'Bars are deals, largest first; the line climbs as each one adds its share of the window.';
     csv = () => bkqCsv(`bookings-largest-deals-${M.W}m.csv`, head, R.map(x => ({ cells: [x.name || x.id, bk4Iso(x.t), Math.round(x.v), (x.v / t * 100).toFixed(1) + '%'] })));
     link = ledgerLink();
   }
@@ -63069,10 +63134,14 @@ function bkqCard(i, X, M) {
 const BKQ_TC = { 'New logo': PAL.teal, 'New account': '#2F6F8F', 'New to product': PAL.lime, 'Expansion': '#4E6B1F', 'Existing': '#4E6B1F', 'Renewal': PAL.clay, 'Other': PAL.stone };
 const bkqDelta = x => pl2E('span', 'bkq-mv ' + (Math.abs(x) < 1 ? 'flat' : x > 0 ? 'up' : 'dn'), Math.abs(x) < 1 ? 'level' : `${x > 0 ? '+' : '−'}${finMoney(Math.abs(x))}`);
 function bkqShell(i, d, answer, ctrl, chart, table, note, how, csv, link, tKick, cKick) {
-  const head = pl2E('header', 'bkq-ch', [pl2E('div', null, [pl2E('span', 'bkq-st on', `Q${i + 1} · ${d.st}`), pl2E('h3', null, d.q), pl2E('p', 'bkq-ans', answer)]), ctrl].filter(Boolean));
-  const body = table ? pl2E('div', 'bkq-split', [pl2E('div', 'bkq-c60', [pl2E('span', 'bkq-phk', cKick || d.ck), chart]), pl2E('div', 'bkq-t40', [pl2E('span', 'bkq-phk', tKick || 'Table'), table, note ? pl2E('p', 'bkq-note', note) : null].filter(Boolean))]) : chart;
+  const v2 = BKQ_VIZ2, cutA = v2 ? /\.\s+(?=[A-Z])/.exec(answer || '') : null, a1 = cutA ? answer.slice(0, cutA.index + 1) : answer, a2 = cutA ? answer.slice(cutA.index + cutA[0].length) : '';
+  const kick = s => (v2 ? String(s || '').replace(/^(Chart|Table) · /, '').replace(/^./, c => c.toUpperCase()) : s);
+  const head = pl2E('header', 'bkq-ch', [pl2E('div', null, v2 ? [pl2E('h3', 'bkq-sr', d.q), pl2E('p', 'bkq-ans', a1), a2 ? pl2E('p', 'bkq-ans2', a2) : null].filter(Boolean) : [pl2E('span', 'bkq-st on', `Q${i + 1} · ${d.st}`), pl2E('h3', null, d.q), pl2E('p', 'bkq-ans', answer)]), ctrl].filter(Boolean));
+  const body = table ? pl2E('div', 'bkq-split', [pl2E('div', 'bkq-c60', [pl2E('span', 'bkq-phk', kick(cKick || d.ck)), chart]), pl2E('div', 'bkq-t40', [pl2E('span', 'bkq-phk', kick(tKick || 'Table')), table, note ? pl2E('p', 'bkq-note', note) : null].filter(Boolean))]) : chart;
   const foot = pl2E('div', 'bkq-foot', [how ? pl2E('span', null, [pl2E('b', 'bkq-st on', 'How to read'), ' ' + how]) : pl2E('span'), pl2E('span', 'bkq-fl', [csv ? pl2E('button', 'linkbtn', 'Export CSV', { type: 'button', onclick: csv }) : null, link].filter(Boolean))]);
-  return pl2E('section', 'bkq-card', [head, body, foot], { role: 'tabpanel', id: 'bkq-panel', 'aria-labelledby': `bkq-tab-${d.id}` });
+  const card = pl2E('section', 'bkq-card' + (v2 ? ' v2' : ''), [head, body, foot], { role: 'tabpanel', id: 'bkq-panel', 'aria-labelledby': `bkq-tab-${d.id}` });
+  if (v2) bkqLink(card);
+  return card;
 }
 /* the bridge: the window before, each kind of business's change, the window; bars float from the running total */
 function bkqBridge(M, P, L, ch) {
@@ -63101,6 +63170,93 @@ function bkqPareto(R, t) {
   return pl2E('div', 'bkq-chart', [pl2E('div', 'bkq-par', [...grid, ...bars, svg, ...marks], { role: 'img', 'aria-label': `${R.length} deals ranked by size, with the running share of the window` }),
     pl2E('div', 'bkq-pls', [pl2E('span', null, 'Largest deal'), pl2E('span', null, rest.length ? `then ${_pl(rest.length, 'smaller deal')}, together` : 'Smallest')], { 'aria-hidden': 'true' }),
     bkqKey([['Three largest (left scale)', '#FF7023'], ['Next seven', '#E0A27A'], ['The rest', '#D9CFBF']], [pl2E('span', null, [pl2E('i', 'ln'), 'Running share of the window (right scale)'])])]);
+}
+
+/* ── v7.9 · the five questions, redrawn (15 Dec 2026). BKQ_VIZ2 false: every chart and the card head as they were in v7.8.
+   What changed, and why:
+   Q1–Q3  The 100% columns gave a $50K quarter the height of a $3M one, and with three or four deals a quarter the mix read as noise.
+          Now two bars compare the mix in the first half of the window with the second (what the answer line and the Move column
+          talk about), and the quarters below are drawn in dollars (or deals) on one scale, with a 2px gap between the parts.
+   Q4     The bridge: rises first, then falls; narrower bars joined at the running total; the change in percent on the last total.
+   Q5     The Pareto had two scales. Now one bar is the window, a block a deal, with the half-way point marked, and the deals
+          below are on one dollar scale.
+   Card   The question is in the tab above, so the card opens on its answer. A row of the table, a key entry or a mark under the
+          pointer picks out the same series (or deal) everywhere in the card. ── */
+function bkqNice(hi) { if (!(hi > 0)) return 1; const p = Math.pow(10, Math.floor(Math.log10(hi))), m = hi / p; return ([1, 1.2, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10].find(s => m <= s * 1.0001) || 10) * p; }
+/* a mark, a key entry or a table row under the pointer: its series (data-c) is picked out across the card */
+function bkqLink(card) {
+  const set = c => { let inChart = false; card.querySelectorAll('[data-c]').forEach(e => { const on = c != null && e.getAttribute('data-c') === c; e.classList.toggle('hl', on); if (on && e.closest('.bkq-chart')) inChart = true; }); card.classList.toggle('hl', inChart); };
+  card.addEventListener('mouseover', e => { const el = e.target.closest && e.target.closest('[data-c]'); set(el && card.contains(el) ? el.getAttribute('data-c') : null); });
+  card.addEventListener('mouseleave', () => set(null));
+}
+/* the labels inside the two half bars: ink or white by the fill behind them, and only as much as fits */
+function bkqFitHalves(root) {
+  if (!root.isConnected) return;
+  const lin = x => { x /= 255; return x <= 0.03928 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4); };
+  root.querySelectorAll('.bkq-hfb > i').forEach(seg => { const lab = seg.firstChild, nm = lab && lab.firstChild; if (!lab || !nm) return;
+    const m = /rgba?\((\d+)[, ]+(\d+)[, ]+(\d+)/.exec(getComputedStyle(seg).backgroundColor || '');
+    if (m) { const L = 0.2126 * lin(+m[1]) + 0.7152 * lin(+m[2]) + 0.0722 * lin(+m[3]); seg.classList.add(1.05 / (L + 0.05) > (L + 0.05) / 0.073 ? 'dk' : 'lt'); }
+    const w = seg.clientWidth; if (lab.offsetWidth + 14 > w) { nm.hidden = true; if (lab.offsetWidth + 14 > w) lab.hidden = true; } });
+}
+/* Q1–Q3: the mix in each half of the window, then each quarter on one scale */
+function bkqCols2(X, cutD, mode, label) {
+  const E = pl2E, fm = finMoney, Q = mode === 'n' ? cutD.QN : cutD.QV, cats = cutD.cats, n = X.ks.length, last = X.ks[n - 1];
+  const f = v => (mode === 'n' ? _pl(Math.round(v), 'deal') : fm(v)), val = (k, c) => Math.max(0, (Q.get(k) || new Map()).get(c) || 0);
+  const tots = X.ks.map(k => cats.reduce((s, [c]) => s + val(k, c), 0)), hi = Math.max(1e-9, ...tots), top = mode === 'n' ? Math.max(2, Math.ceil(hi / 2) * 2) : bkqNice(hi);
+  const half = Math.floor(n / 2), parts = half >= 2 && cats.length > 1 ? [['First half', X.ks.slice(0, half)], ['Second half', X.ks.slice(half)]] : [];   /* one series has no mix to compare */
+  const halves = parts.length ? E('div', 'bkq-hf', [].concat(...parts.map(([nm, ks]) => { const t = ks.reduce((s, k) => s + cats.reduce((a, [c]) => a + val(k, c), 0), 0);
+    const bar = E('div', 'bkq-hfb', t > 0 ? cats.map(([c, color], j) => { const v = ks.reduce((s, k) => s + val(k, c), 0); if (!v) return null;
+      const seg = E('i', null, [E('span', null, [E('em', null, c), E('b', null, bk4Pct(v / t * 100))])], { style: `flex-grow:${(v / t * 1000).toFixed(1)};background:${color}`, 'data-c': String(j) });
+      iaTip(seg, `${nm} · ${c} · ${bk4Pct(v / t * 100)} · ${f(v)}`); return seg; }).filter(Boolean) : [E('span', 'bkq-hf0', mode === 'n' ? 'No deals' : 'Nothing booked')]);
+    return [E('span', 'bkq-hfl', [nm, E('small', null, `${bk4Lab(ks[0])} to ${bk4Lab(ks[ks.length - 1])}`)]), bar, E('b', 'bkq-hfv', f(t))]; })), { role: 'img', 'aria-label': `${label}: the first half of the window against the second` }) : null;
+  const cols = X.ks.map((k, i) => { const t = tots[i];
+    return E('div', 'bkq-col', cats.map(([c, color], j) => { const v = val(k, c); if (!v) return null;
+      const seg = E('i', null, null, { style: `height:${(v / t * 100).toFixed(2)}%;background:${color}`, 'data-c': String(j) });
+      iaTip(seg, `${bk4Lab(k)} · ${c} · ${f(v)} · ${bk4Pct(v / t * 100)} of the quarter’s ${f(t)}`); return seg; }).filter(Boolean), { style: `height:${(t / top * 100).toFixed(2)}%` }); });
+  const grid = [0, 50, 100].map(g => E('span', 'bkq-gl' + (g === 0 ? ' z' : ''), [E('em', 'l', mode === 'n' ? String(Math.round(top * g / 100)) : g === 0 ? '$0' : fm(top * g / 100))], { style: `bottom:${g}%` }));
+  const gap = 8;
+  const brackets = parts.length ? E('div', 'bkq-hb2', [E('span', null, 'First half', { style: `flex:0 0 calc((100% + ${gap}px) * ${(half / n).toFixed(5)} - ${gap}px)` }), E('span', null, 'Second half')], { 'aria-hidden': 'true' }) : null;
+  const qls = E('div', 'bkq-qls v2', X.ks.map((k, i) => { const l = bkqQLab(k, i); if (k === last) l.append(E('small', null, 'so far')); return l; }), { 'aria-hidden': 'true' });
+  const key = E('div', 'bkq-key', cats.map(([c, col], j) => E('span', null, [E('i', null, null, { style: `background:${col}` }), c], { 'data-c': String(j) })));
+  const root = E('div', 'bkq-chart v2', [halves, halves ? E('span', 'bkq-phk', `${mode === 'n' ? 'Deals' : 'Booked value'}, each quarter`) : null, brackets,
+    E('div', 'bkq-cols v2', [...grid, ...cols], { role: 'img', 'aria-label': label }), qls, cats.length > 1 ? key : null].filter(Boolean), { style: `--g:${gap}px` });
+  requestAnimationFrame(() => bkqFitHalves(root));
+  return root;
+}
+/* Q4: the bridge, rises first and then falls, the bars joined at the running total */
+function bkqBridge2(M, P, L, ch) {
+  const E = pl2E, fm = finMoney, sgn = d => (d > 0 ? '+' : '−') + fm(Math.abs(d));
+  const ord = ch.filter(x => x.d > 0).sort((a, b) => b.d - a.d).concat(ch.filter(x => x.d < 0).sort((a, b) => a.d - b.d));
+  const steps = [{ n: M.W === 12 ? 'The year before' : `${M.W} months before`, a: 0, b: P, tot: true }];
+  let run = P; ord.forEach(x => { steps.push({ n: x.t, a: run, b: run + x.d, d: x.d }); run += x.d; }); steps.push({ n: `Last ${M.W} months`, a: 0, b: L, tot: true, now: true });
+  const lo = Math.min(0, ...steps.map(s => Math.min(s.a, s.b))), hi = Math.max(1e-9, ...steps.map(s => Math.max(s.a, s.b))), sc = v => ((v - lo) / (hi - lo) * 84);   /* the top 16% holds the labels */
+  const chg = P > 0 ? (L - P) / P * 100 : null;
+  const bars = steps.map((s, i) => { const y0 = Math.min(s.a, s.b), y1 = Math.max(s.a, s.b);
+    const bar = E('i', 'bkq-bb' + (s.tot ? ' tot' : s.d > 0 ? ' up' : ' dn') + (s.now ? ' now' : ''), null, { style: `bottom:${sc(y0).toFixed(2)}%;height:${Math.max(0.8, sc(y1) - sc(y0)).toFixed(2)}%` });
+    iaTip(bar, `${s.n} · ${s.tot ? fm(s.b) : sgn(s.d)}`);
+    const pc = s.now && chg != null && Math.abs(chg) >= 1 && Math.abs(chg) < 1000 ? E('small', chg > 0 ? 'up' : 'dn', `${chg > 0 ? '+' : '−'}${Math.round(Math.abs(chg))}%`) : null;
+    const lab = E('span', 'bkq-bv', s.tot ? [fm(s.b), pc].filter(Boolean) : sgn(s.d), { style: `bottom:calc(${sc(y1).toFixed(2)}% + 6px)` });
+    const join = i < steps.length - 1 ? E('u', 'bkq-cn', null, { style: `bottom:${sc(s.b).toFixed(2)}%` }) : null;
+    return E('div', 'bkq-bc', [join, bar, lab].filter(Boolean), s.tot ? null : { 'data-c': s.n }); });
+  return E('div', 'bkq-chart v2', [E('div', 'bkq-bridge v2', bars, { role: 'img', 'aria-label': `From ${fm(P)} to ${fm(L)}, by kind of business` }), E('div', 'bkq-bls v2', steps.map(s => E('span', null, s.n)), { 'aria-hidden': 'true' })]);
+}
+/* Q5: one bar is the window and a block is a deal, the half-way point marked; then every deal on one dollar scale */
+function bkqConc(R, t) {
+  const E = pl2E, fm = finMoney, n = R.length, sum = (a, b) => R.slice(a, b).reduce((s, x) => s + x.v, 0), tier = j => (j < 3 ? 'top' : j < 10 ? 'ten' : 'rest');
+  const tip = (x, j) => `${j + 1}. ${bk4Short(x.name || x.id, 60)} · ${fm(x.v)} · ${bk4Pct(x.v / t * 100)}`;
+  const blocks = R.slice(0, 10).map((x, j) => { const e = E('i', tier(j), null, { style: `flex-grow:${Math.max(0.01, x.v / t * 1000).toFixed(2)}`, 'data-c': String(j) }); iaTip(e, tip(x, j)); return e; });
+  const restN = Math.max(0, n - 10), restV = sum(10, n);
+  if (restN) { const e = E('i', 'rest', null, { style: `flex-grow:${Math.max(0.01, restV / t * 1000).toFixed(2)}`, 'data-c': 'rest' }); iaTip(e, `${_pl(restN, 'smaller deal')} together · ${fm(restV)} · ${bk4Pct(restV / t * 100)}`); blocks.push(e); }
+  let k = 0, c = 0; while (k < n && c < t / 2) { c += R[k].v; k++; }
+  const groups = [[n <= 3 ? _pl(n, 'deal') : 'Three largest', sum(0, 3), '#FF7023'], n > 3 ? [n > 10 ? 'Next seven' : `The other ${n - 3}`, sum(3, 10), '#E0A27A'] : null, restN ? [_pl(restN, 'smaller deal'), restV, '#D9CFBF'] : null].filter(Boolean);
+  const key = E('div', 'bkq-key vals', groups.map(([nm, v, col]) => E('span', null, [E('i', null, null, { style: `background:${col}` }), nm, E('b', null, bk4Pct(v / t * 100)), E('small', null, fm(v))])));
+  const strip = E('div', 'bkq-cs', [E('div', 'bkq-csb', [...blocks, E('u', 'bkq-csh', null, { 'aria-hidden': 'true' })], { role: 'img', 'aria-label': `The ${fm(t)} of the window, a block a deal: half of it sits in the ${k === 1 ? 'largest deal' : k + ' largest deals'}` }),
+    E('div', 'bkq-css', [E('span', null, '0%'), E('span', 'mid', n > 1 ? `Half of the ${fm(t)} sits in the ${k === 1 ? 'largest deal' : k + ' largest deals'}` : ''), E('span', null, '100%')], { 'aria-hidden': 'true' }), key]);
+  const show = R.slice(0, 40), hid = n - show.length, top = bkqNice(Math.max(1e-9, show[0] ? show[0].v : 1));
+  const bars = show.map((x, j) => { const e = E('i', tier(j), null, { style: `height:${Math.max(0.8, x.v / top * 100).toFixed(2)}%`, 'data-c': j < 10 ? String(j) : 'rest' }); iaTip(e, tip(x, j)); return e; });
+  const grid = [0, 50, 100].map(g => E('span', 'bkq-gl' + (g === 0 ? ' z' : ''), [E('em', 'l', g === 0 ? '$0' : fm(top * g / 100))], { style: `bottom:${g}%` }));
+  return E('div', 'bkq-chart v2', [strip, E('span', 'bkq-phk', 'Each deal, largest first'), E('div', 'bkq-par v2', [...grid, ...bars], { role: 'img', 'aria-label': `${n} deals ranked by size` }),
+    E('div', 'bkq-pls v2', [E('span', null, 'Largest deal'), E('span', null, hid > 0 ? `${_pl(hid, 'smaller deal')} not drawn` : n > 10 ? 'Smallest' : '')], { 'aria-hidden': 'true' })]);
 }
 
 function bkqRail(root, X, M) {
