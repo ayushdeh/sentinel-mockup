@@ -20476,6 +20476,24 @@ html[data-theme] #panel .ov10-mo .ov10-md:focus, #panel .ov10-mo .ov10-md:focus 
 #panel .ahp-al b { font: 600 13.5px/1.3 var(--font-sans); } #panel .ahp-al .v { font: 700 14px/1.3 var(--font-sans); }
 #panel .ahp-al p { grid-column: 2 / -1; margin: 0; font: 400 12.5px/1.45 var(--font-sans); color: var(--ink-3); }
 #panel .ahp .ahp-go { margin-top: 12px; font-size: 13px; }
+/* v7.7 · the panel on every tab: more chips, a value chip, the one-line rows when a tab owns more than two measures */
+#panel .ahp-chip.more { background: none; border: 1px solid var(--hair); color: var(--ink-2); }
+#panel .ahp-chip.val { background: none; border: 1px dashed var(--hair-strong); }
+#panel .ahp-body.many { grid-template-columns: minmax(0, .95fr) minmax(0, 1.7fr) minmax(0, 1fr); }
+#panel .ahp-lead { margin-bottom: 10px; }
+#panel .ahp-crs { display: grid; }
+#panel .ahp-cr { display: grid; grid-template-columns: 12px minmax(0, 1fr) auto; column-gap: 9px; row-gap: 1px; align-items: center; padding: 7px 0; border-top: 1px solid var(--hair); }
+#panel .ahp-cr:first-child { border-top-color: var(--hair-strong); }
+#panel .ahp-cr b { font: 600 14px/1.3 var(--font-sans); } #panel .ahp-cr .v { font: 700 14.5px/1.3 var(--font-sans); text-align: right; }
+#panel .ahp-cr p { grid-column: 2 / -1; margin: 0; font: 400 12.5px/1.4 var(--font-sans); color: var(--ink-3); }
+#panel .ahp-feeds { gap: 4px 16px; } #panel .ahp-fg { display: inline-flex; align-items: center; gap: 6px; } #panel .ahp-fg b { font-weight: 600; color: var(--ink); }
+#panel .ahp .ahp-chip.more { cursor: pointer; font: 400 13px/1.2 var(--font-sans); } #panel .ahp .ahp-chip.more[hidden] { display: none; } #panel .ahp .ahp-chip.more:hover { border-color: var(--hair-strong); color: var(--ink); }
+/* the panel carries its own tokens (the Everpure values), so it reads the same on a tab drawn in the older theme (Company), and
+   spans the page's width wherever the page's own content does */
+#panel .ahp { --hair: #D8D1C5; --hair-strong: #8B857C; --paper: #FFFFFF; --hover: #EFEDE8; --ink: #2D2A27; --ink-2: #45433E; --ink-3: #68645D;
+  --good: #379A8B; --warn: #EBB434; --block: #DB444B; --font-sans: 'Familjen Grotesk', 'Noto Sans', Helvetica, Arial, sans-serif; --font-mono: 'Space Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+  --ov-label: 600 11px/1.2 var(--font-mono); box-sizing: border-box; }
+html[data-theme="everpure"] #panel > .ahp { max-width: none; }
 @media (max-width: 900px) { #panel .ahp-body { grid-template-columns: minmax(0, 1fr); } #panel .ahp .ahp-tg { margin-left: 0; } #panel .ahp-sep { display: none; } }
 </style>
 </head>
@@ -62734,34 +62752,52 @@ function ovxHealth(A) {
   let H = null; try { H = X ? ovxHealthOf(X) : null; } catch (e) { c360Err(e, 'ovx:health'); }
   return (C[key] = H);
 }
-/* ── v7.6 · the account health panel (14 Dec 2026). One row above a tab's KPI strip: where the account stands, which category this
-   tab feeds, and the tab's own scored measures. It opens to three columns: the six categories (this tab's marked), what the tab
-   contributes (each measure with its bands, its weight in the score and what the score would be if it moved), and what else is
+/* ── v7.6 / v7.7 · the account health panel (14 Dec 2026). One row under a tab's sub-tab line, above its KPI strip: where the
+   account stands, which categories this tab feeds, and the tab's own scored measures (the weakest three, and how many more). It
+   opens to three columns: the six categories (this tab's marked); what the tab contributes (each measure with its bands, its weight
+   in the score and what the score would be if it moved; one line a measure when the tab owns more than two); and what else is
    drawn from the tab without being scored on it. Everything is read from ovxHealth, so it agrees with the Overview.
-   A measure belongs to the tab its next step opens (OVX_STEPS); AHP_TABS names the tabs that carry the panel, and anything a tab
-   feeds without owning. Bookings first; the other tabs are a line each here.
+   A tab owns the scored measures whose next step opens it (OVX_STEPS), plus the context rows AHP_TABS names; a key is a section
+   ('deals', every view) or a section and a view ('revenue/Bookings'). `also`: measures read on this tab but scored elsewhere.
    AHP.on false: no panel on any tab. AHP.open: opened or not, carried from tab to tab. ── */
 const AHP = { on: true, open: false };
 const AHP_TABS = {
-  'revenue/Bookings': { name: 'Bookings', also: [['pipecov', 'Open pipeline is measured against an average year of bookings, so what is booked here sets its base. Scored on Deals.']] } };
+  'revenue/Bookings': { name: 'Bookings', also: [['pipecov', 'Open pipeline is measured against an average year of bookings, so what is booked here sets its base. Scored on Deals.']] },
+  'revenue/Renewals': { name: 'Renewals', ctx: ['rendue'], also: [['supcov', 'The arrays whose support has lapsed or ends within 12 months, behind the renewals here. Scored in Retention, read on Install base.']] },
+  'revenue/CLV': { name: 'CLV', ctx: ['ltv'] },
+  'deals': { name: 'Deals', also: [['bookings12', 'An average year of bookings is the base pipeline coverage is measured against. Scored on Bookings.']] },
+  'install-base': { name: 'Install base', ctx: ['evergreen', 'datared'] },
+  'service': { name: 'Service', ctx: ['ttr', 'responses'] },
+  'company': { name: 'Company', also: [['nps', 'What the people here say about us. Scored in Relationship, read on Service.'], ['csat', 'Scored in Relationship, read on Service.']] } };
+const ahpTab = (sec, view) => AHP_TABS[sec + '/' + view] ? [sec + '/' + view, AHP_TABS[sec + '/' + view]] : AHP_TABS[sec] ? [sec, AHP_TABS[sec]] : null;
 function ahpPanel(A, sec, view) {
-  const tab = AHP_TABS[sec + '/' + view]; if (!AHP.on || !tab) return null;
-  const H = ovxHealth(A); if (!H) return null;
-  const E = pl2E, RM = ovxRuleMap(), tn = t => (OV5_TONE[t] || OV5_TONE.none)[0], low = s => String(s).toLowerCase();
+  const hit = AHP.on ? ahpTab(sec, view) : null; if (!hit) return null;
+  const [key, tab] = hit, H = ovxHealth(A); if (!H) return null;
+  const E = pl2E, RM = ovxRuleMap(), tn = t => (OV5_TONE[t] || OV5_TONE.none)[0], low = s => String(s).toLowerCase(), LIVE = ['good', 'warn', 'bad'];
   const catOf = id => H.cats.find(c => c.rows.includes(id)) || null, inValue = id => OVX_RECUT && (OVX_VALUE.rows.includes(id) || OVX_VALUE.ctx.includes(id));
-  const mine = Object.keys(OVX_STEPS).filter(id => OVX_STEPS[id][1] === sec && OVX_STEPS[id][2] === view && H.rows[id]);
-  const scored = mine.filter(id => catOf(id)), value = mine.filter(id => !catOf(id) && inValue(id));
+  const byView = key.includes('/'), order = OVX_CATS.flatMap(c => c.rows), RK = { bad: 0, warn: 1, good: 2, none: 3, ctx: 4 };
+  const mine = Object.keys(OVX_STEPS).filter(id => OVX_STEPS[id][1] === sec && (!byView || OVX_STEPS[id][2] === view) && H.rows[id]);
+  const scored = mine.filter(id => catOf(id)).sort((a, b) => H.cats.indexOf(catOf(a)) - H.cats.indexOf(catOf(b)) || order.indexOf(a) - order.indexOf(b));
+  const value = mine.filter(id => !catOf(id) && inValue(id)), ctx = (tab.ctx || []).filter(id => H.rows[id]);
   const feeds = H.cats.filter(c => scored.some(id => catOf(id) === c)), nSc = H.cats.filter(c => c.score != null).length;
-  const nameOf = id => (RM[id] && RM[id].nm) || H.rows[id].nm, openOv = () => hmOpenView(A, 'overview');
+  const nameOf = id => H.rows[id].nm || (RM[id] && RM[id].nm) || id, openOv = () => hmOpenView(A, 'overview');
+  const weight = c => c && c.score != null && c.judged && nSc ? 100 / c.judged / nSc : null, pts = w => `${w < 1.5 ? w.toFixed(1) : Math.round(w)} points`;
+  const alt = T2 => ovxScore(Object.assign({}, H.T, T2), H.money), say = x => x.score == null ? 'not be scored' : x.status !== H.status ? `score ${x.score} (${low(tn(x.status))})` : `score ${x.score}`;
+  const short = x => x.score == null ? 'not scored' : `${x.score}${x.status !== H.status ? ' (' + low(tn(x.status)) + ')' : ''}`;
   /* the row */
   const scoreB = E('button', 'ahp-score', [E('i', 'ov5-sh ' + H.status), E('span', 'ahp-k', 'Account health'), E('b', 'ahp-n', H.score == null ? '—' : String(H.score)),
     E('span', 'ahp-w ' + H.status, H.score == null ? 'Not scored yet' : tn(H.status))], { type: 'button', onclick: openOv });
   iaTip(scoreB, (H.gate ? `At risk because ${finMoney(H.gate.v)} of renewals are lapsed or unquoted; the score alone would read ${low(tn(H.gate.from))}. ` : '') + 'The account score is the average of the scored categories. Opens the Overview.');
-  const feedsE = E('span', 'ahp-feeds', scored.length ? [`${tab.name} feeds`, ...feeds.flatMap((c, i) => [i ? 'and' : null, E('b', null, c.k), E('span', 'ahp-fs', [E('i', 'ov5-sh ' + c.t), c.score == null ? 'not scored' : String(c.score)])])].filter(Boolean)
+  const feedsE = E('span', 'ahp-feeds', scored.length ? ['Feeds', ...feeds.map(c => E('span', 'ahp-fg', [E('b', null, c.k), E('span', 'ahp-fs', [E('i', 'ov5-sh ' + c.t), c.score == null ? 'not scored' : String(c.score)])]))]
     : [`Nothing on ${tab.name} is in the score`]);
-  const chips = scored.map(id => { const r = H.rows[id], c = E('span', 'ahp-chip', [E('i', 'ov5-sh ' + r.t), E('span', null, nameOf(id)), E('b', null, r.fig)]);
-    iaTip(c, `${nameOf(id)}: ${r.fig}${r.ac ? ' · ' + r.ac : ''}. ${tn(r.t)}${RM[id] && RM[id][r.t] ? ': ' + RM[id][r.t] : ''}.`); return c; });
-  const label = () => AHP.open ? 'Hide the detail' : `How ${tab.name} moves the score`;
+  const shortFig = f => { f = String(f || ''); if (f.length <= 14) return f; const m = /^[$\d.,%+\u00d7:-]+ of [$\d.,]+/.exec(f); return m ? m[0] : f.split(' ').slice(0, 2).join(' '); };
+  const chipOf = id => { const r = H.rows[id], val = !catOf(id), c = E('span', 'ahp-chip' + (val ? ' val' : ''), [E('i', 'ov5-sh ' + r.t), E('span', null, nameOf(id)), E('b', null, shortFig(r.fig))]);
+    iaTip(c, `${nameOf(id)}: ${r.fig}${r.ac ? ' · ' + r.ac : ''}. ${tn(r.t)}${RM[id] && RM[id][r.t] ? ': ' + RM[id][r.t] : ''}.${val ? ' Value: not in the score.' : ''}`); return c; };
+  /* the weakest measures as chips; what does not fit on the row goes into "+N more" (fitted once the row is on the page) */
+  const ranked = (scored.length ? scored : value).slice().sort((a, b) => RK[H.rows[a].t] - RK[H.rows[b].t]), shown = ranked.slice(0, 3), hidden = ranked.slice(3);
+  const chips = shown.map(chipOf), more = E('button', 'ahp-chip more', '', { type: 'button' });
+  const setMore = () => { more.hidden = !hidden.length; more.textContent = `+${hidden.length} more`; more.setAttribute('aria-label', `${hidden.length} more measures: open the detail`); };
+  const label = () => AHP.open ? 'Hide the detail' : scored.length ? `How ${tab.name} moves the score` : `Why ${tab.name} is not in the score`;
   const tg = E('button', 'ahp-tg', [E('span', null, label()), E('i', null, null, { 'aria-hidden': 'true' })], { type: 'button', 'aria-expanded': String(AHP.open), 'aria-controls': 'ahp-body' });
   /* the detail · 1: the six categories, this tab's marked */
   const col1 = E('div', 'ahp-col', [E('h4', 'ahp-h', 'Account health, by category'),
@@ -62769,29 +62805,62 @@ function ahpPanel(A, sec, view) {
       E('span', 'ahp-bar', c.score == null ? [] : [E('i', c.t, null, { style: `width:${Math.max(0, Math.min(100, c.score))}%` })]), E('span', 'ahp-cs', c.score == null ? '—' : String(c.score))]); }),
     E('p', 'ahp-note', H.score == null ? 'No category has enough data to score yet.' : `${H.score} is the average of the ${nSc} scored ${nSc === 1 ? 'category' : 'categories'}.`),
     H.gate ? E('p', 'ahp-note gate', `At risk because ${finMoney(H.gate.v)} of renewals are lapsed or unquoted; the score alone would read ${low(tn(H.gate.from))}.`) : null].filter(Boolean));
-  /* 2: what this tab contributes: each scored measure, its bands, its weight, and the score if it moved */
-  const alt = (id, t) => ovxScore(Object.assign({}, H.T, { [id]: t }), H.money), say = x => x.score == null ? 'not be scored' : x.status !== H.status ? `score ${x.score} (${low(tn(x.status))})` : `score ${x.score}`;
-  const mBlock = id => { const r = H.rows[id], rule = RM[id] || {}, c = catOf(id), max = c.score != null && c.judged && nSc ? 100 / c.judged / nSc : null, live = ['good', 'warn', 'bad'].includes(r.t);
+  /* 2: what this tab contributes */
+  const liveIds = scored.filter(id => LIVE.includes(H.rows[id].t)), all = t => alt(Object.fromEntries(liveIds.map(id => [id, t])));
+  const lead = liveIds.length > 1 ? E('p', 'ahp-w8 ahp-lead', [`${_pl(liveIds.length, 'scored measure')} here with data. With all of them on track the account would `, E('b', null, say(all('good'))), '; with all at risk it would ', E('b', null, say(all('bad'))), '.']) : null;
+  const mBlock = id => { const r = H.rows[id], rule = RM[id] || {}, c = catOf(id), w = weight(c), live = LIVE.includes(r.t), one = t => alt({ [id]: t });
     const what = !live ? 'It has no data yet, so it is not counted.'
-      : r.t === 'good' ? `If it slipped to watch, the account would ${say(alt(id, 'warn'))}; at risk, it would ${say(alt(id, 'bad'))}.`
-      : r.t === 'warn' ? `Back on track, the account would ${say(alt(id, 'good'))}; at risk, it would ${say(alt(id, 'bad'))}.`
-      : `On watch, the account would ${say(alt(id, 'warn'))}; on track, it would ${say(alt(id, 'good'))}.`;
+      : r.t === 'good' ? `If it slipped to watch, the account would ${say(one('warn'))}; at risk, it would ${say(one('bad'))}.`
+      : r.t === 'warn' ? `Back on track, the account would ${say(one('good'))}; at risk, it would ${say(one('bad'))}.`
+      : `On watch, the account would ${say(one('warn'))}; on track, it would ${say(one('good'))}.`;
     return E('div', 'ahp-m', [E('div', 'ahp-mh', [E('i', 'ov5-sh ' + r.t), E('b', null, nameOf(id)), E('span', 'ahp-mv', r.fig)]), r.ac ? E('p', 'ahp-ms', r.ac) : null,
       E('div', 'ahp-bands', [['good', rule.good], ['warn', rule.warn], ['bad', rule.bad]].filter(x => x[1] && x[1] !== '—').map(([t, txt]) => E('div', 'ahp-band' + (r.t === t ? ' on' : ''), [E('i', 'ov5-sh ' + t), E('span', null, tn(t)), E('span', null, txt), E('span', 'p', `${OVX_PTS[t]} points`)]))),
-      !live ? null : max == null ? E('p', 'ahp-w8', `${c.k} is not scored yet: too little data.`)
-        : E('p', 'ahp-w8', ['It is ', E('b', null, `1 of the ${c.judged} scored measures in ${c.k}`), `, and ${c.k} is 1 of the ${nSc} scored categories: worth up to `, E('b', null, `${max < 1.5 ? max.toFixed(1) : Math.round(max)} points`), ' of the account score.']),
+      !live ? null : w == null ? E('p', 'ahp-w8', `${c.k} is not scored yet: too little data.`)
+        : E('p', 'ahp-w8', ['It is ', E('b', null, `1 of the ${c.judged} scored measures in ${c.k}`), `, and ${c.k} is 1 of the ${nSc} scored categories: worth up to `, E('b', null, pts(w)), ' of the account score.']),
       E('p', 'ahp-w8', what)].filter(Boolean)); };
-  const col2 = E('div', 'ahp-col', [E('h4', 'ahp-h', `What ${tab.name} contributes`), ...(scored.length ? scored.map(mBlock) : [E('p', 'ahp-note', `No measure on ${tab.name} is scored.`)])]);
+  /* one line a measure, when the tab owns more than two: its status and band, its category, its weight, and the score if it moved */
+  const cRow = id => { const r = H.rows[id], rule = RM[id] || {}, c = catOf(id), w = weight(c), live = LIVE.includes(r.t);
+    const swing = !live ? 'no data, not counted' : r.t === 'good' ? `if at risk: ${short(alt({ [id]: 'bad' }))}` : `if on track: ${short(alt({ [id]: 'good' }))}`;
+    const row = E('div', 'ahp-cr', [E('i', 'ov5-sh ' + r.t), E('b', null, nameOf(id)), E('span', 'v', r.fig),
+      E('p', null, [live ? `${tn(r.t)}${rule[r.t] ? ': ' + rule[r.t] : ''}` : 'No data', c.k, w != null && live ? `up to ${pts(w)}` : null, swing].filter(Boolean).join(' · '))]);
+    iaTip(row, `${nameOf(id)}: ${r.fig}${r.ac ? ' · ' + r.ac : ''}. On track ${rule.good || '—'} (100 points); watch ${rule.warn || '—'} (50); at risk ${rule.bad || '—'} (0).`); return row; };
+  const many = scored.length > 2;
+  const col2 = E('div', 'ahp-col', [E('h4', 'ahp-h', `What ${tab.name} contributes`),
+    ...(!scored.length ? [E('p', 'ahp-w8', `Nothing on ${tab.name} is scored. ${value.length ? 'What it measures is Value: what the account is worth to us. Value is judged measure by measure and kept out of the health score, so a profitable account that is leaving still reads at risk.' : ''}`)]
+      : many ? [lead, E('div', 'ahp-crs', liveIds.slice().sort((a, b) => RK[H.rows[a].t] - RK[H.rows[b].t] || scored.indexOf(a) - scored.indexOf(b)).map(cRow)),
+        scored.length > liveIds.length ? E('p', 'ahp-note', `No data yet, so not counted: ${scored.filter(id => !liveIds.includes(id)).map(nameOf).join(', ')}.`) : null]
+      : [lead, ...scored.map(mBlock)])].filter(Boolean));
   /* 3: drawn from this tab, scored elsewhere or not at all */
   const alItem = (id, note) => { const r = H.rows[id]; return r ? E('div', 'ahp-al', [E('i', 'ov5-sh ' + r.t), E('b', null, nameOf(id)), E('span', 'v', r.fig), E('p', null, note)]) : null; };
-  const also = [...value.map(id => alItem(id, `${H.rows[id].ac ? H.rows[id].ac + '. ' : ''}Part of Value: judged on its own, not in the score.`)), ...(tab.also || []).map(x => alItem(x[0], x[1]))].filter(Boolean);
-  const col3 = E('div', 'ahp-col', [E('h4', 'ahp-h', `Also drawn from ${low(tab.name)}`), also.length ? E('div', 'ahp-also', also) : E('p', 'ahp-note', 'Nothing else.'),
+  const also = [...value.map(id => alItem(id, `${H.rows[id].ac ? H.rows[id].ac + '. ' : ''}Part of Value: judged on its own, not in the score.`)),
+    ...ctx.map(id => alItem(id, `${H.rows[id].ac ? H.rows[id].ac + '. ' : ''}${inValue(id) ? 'Part of Value: not in the score.' : 'Context: shown for reading, never scored.'}`)),
+    ...(tab.also || []).map(x => alItem(x[0], x[1]))].filter(Boolean);
+  const col3 = E('div', 'ahp-col', [E('h4', 'ahp-h', `Also on ${tab.name}, not scored here`), also.length ? E('div', 'ahp-also', also) : E('p', 'ahp-note', 'Nothing else.'),
     E('button', 'linkbtn ahp-go', 'Open Overview →', { type: 'button', onclick: openOv })]);
-  const body = E('div', 'ahp-body', [col1, col2, col3], { id: 'ahp-body', hidden: !AHP.open });
-  const root = E('section', 'ahp' + (AHP.open ? ' open' : ''), [E('div', 'ahp-row', [scoreB, E('i', 'ahp-sep', null, { 'aria-hidden': 'true' }), feedsE, ...chips, tg]), body], { 'data-tone': H.status, 'aria-label': 'Account health' });
+  const body = E('div', 'ahp-body' + (many ? ' many' : ''), [col1, col2, col3], { id: 'ahp-body', hidden: !AHP.open });
+  const root = E('section', 'ahp' + (AHP.open ? ' open' : ''), [E('div', 'ahp-row', [scoreB, E('i', 'ahp-sep', null, { 'aria-hidden': 'true' }), feedsE, ...chips, more, tg]), body], { 'data-tone': H.status, 'data-tab': key, 'aria-label': 'Account health' });
   tg.onclick = () => { AHP.open = !AHP.open; body.hidden = !AHP.open; root.classList.toggle('open', AHP.open); tg.setAttribute('aria-expanded', String(AHP.open)); tg.firstChild.textContent = label(); };
+  more.onclick = () => { if (!AHP.open) tg.click(); };
+  const fit = () => { if (!root.isConnected) return; let n = 6;
+    while (n-- && chips.length > 1 && tg.offsetTop > scoreB.offsetTop + 8) { chips.pop().remove(); hidden.unshift(shown.pop()); setMore(); }
+    if (hidden.length) iaTip(more, hidden.map(id => `${nameOf(id)} ${H.rows[id].fig} (${low(tn(H.rows[id].t))})`).join(' · ') + '. Opens the detail.'); };
+  setMore(); requestAnimationFrame(fit);   /* before the next paint: the row is never seen on two lines */
   return root;
 }
+/* v7.7 · every other tab: the panel goes in straight under the sub-tab line, where Bookings draws it, once the page has drawn */
+(function () {
+  if (typeof renderPanel !== 'function') return;
+  const base = renderPanel;
+  renderPanel = function () {
+    base();
+    try { if (!AHP.on || state.home || state.contactId || state.sectionId === 'overview') return;
+      const p = document.getElementById('panel'); if (!p || p.querySelector(':scope > .ahp')) return;
+      const sd = SECTIONS.find(s => s.id === state.sectionId); if (!sd || !ahpTab(sd.id, currentView(sd))) return;
+      const hp = ahpPanel(state.scopeId || state.accountId, sd.id, currentView(sd)); if (!hp) return;
+      const vt = p.querySelector(':scope > .viewtabs'); if (vt) vt.after(hp); else p.prepend(hp);
+    } catch (e) { c360Err(e, 'ahp'); }
+  };
+})();
 function ovxVerify10(X, root) {
   const f = [], S = X.S, q = s => root.querySelector(s), txt = s => ((q(s) || {}).textContent || '').trim();
   Object.entries(X.T).forEach(([r, t]) => { if (!['good', 'warn', 'bad', 'none', 'ctx'].includes(t)) f.push(`row ${r} has an unknown tone, ${t}`); });
