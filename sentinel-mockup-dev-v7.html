@@ -61147,6 +61147,7 @@ function ov5Page(panel, A, R, dims, T0) {
   /* v7 · on New the five sections become the six categories, scored by the v7 rules; everything below draws them in today's layout */
   const OVXN = OVX.on && ovxHas(A) ? (() => { try { return ovxSections(A, R, dims, T0, [fin, gro, ops, cust, ibRows].flat(), { Growth: wlxLine, Support: caseStrip, [OVX_RECUT ? 'Adoption' : 'Retention']: adoptBars, [OVX_RECUT ? 'Install base' : 'Footprint']: fleetStrip }); } catch (e) { c360Err(e, 'ovx:sections'); return null; } })() : null;
   if (OVXN) SEC.splice(0, SEC.length, ...OVXN.secs);
+  window.__ovxNow = OVXN;   /* v7.5: what the rules made of this account, for ovxHealth to read straight after a draw */
   SEC.forEach(d => { if (d.ovx) { d.id = 'ov5q-' + d.s.toLowerCase(); return; } d.t = d.ib ? (IBH5 ? IBH5.tone : 'none') : qTone(d.rows); d.score = d.ib ? (IBH5 ? IBH5.score : null) : scoreOf(d.rows); d.id = 'ov5q-' + d.s.split(' ')[0].toLowerCase() + (d.ib ? '-ib' : ''); });
   /* a section's bullets: what needs attention first (at risk, then watch), its next action, then what is going well */
   const rowFacts = r => { const nmT = (r.querySelector('.ov5-m') || {}).textContent || r.dataset.n, av = r.querySelector('.ov5-av'), fig = av ? (av.firstChild && av.firstChild.nodeType === 1 && av.children.length > 1 ? av.firstChild.textContent : av.textContent) : '', ac = (r.querySelector('.ov5-ac') || {}).textContent || '';
@@ -62648,6 +62649,36 @@ function ovxRulesPanel() {
     OVX_GATE ? E('p', null, 'One rule outranks the score: when Retention is at risk and renewals are lapsed or unquoted, the account is at risk, whatever its average.') : null,
     E('p', null, 'Value (lifetime value, net margin, median discount, bookings reversed) is judged measure by measure and is never in the score. The bands marked provisional were set on 14 Dec 2026 and have not been approved yet.'),
     E('div', 'ov5-rt', [E('div', 'ov5-rh', ['Measure', 'On track', 'Watch', 'At risk', 'Source'].map(x => E('span', null, x))), ...rows])].filter(Boolean));
+}
+/* ── v7.5 · the account's health, for any tab (14 Dec 2026). The score is worked out where the Overview builds its measure rows
+   (ov5Page), so this draws the Overview once into a box that is never shown, as the group's peers are read (ov6Peers), and keeps
+   what the rules made of it as plain data: the score, the status, the money gate, the categories, each measure's figure and
+   tone. Kept per account and as-of date; the Overview itself is not touched. ── */
+/* each measure's name and bands, by id: the scorecard's own for the measures it has always judged, OVX_RULES_NEW for the rest */
+function ovxRuleMap() {
+  const by = {};
+  SC5_RULES.forEach(r => { const id = OVX_RULE_ID[r[1]]; if (id) by[id] = { nm: OV5_SHORT[r[1]] || r[1], good: r[2], warn: r[3], bad: r[4], src: r[5] }; });
+  Object.entries(OVX_RULES_NEW).forEach(([id, r]) => { by[id] = { nm: OVX_NEWNAME[id] || id, good: r[0], warn: r[1], bad: r[2], src: r[3] }; });
+  return by;
+}
+function ovxHealthOf(X) {
+  const fact = (id, el) => { const av = el.querySelector('.ov5-av'), fig = av ? (av.firstChild && av.firstChild.nodeType === 1 && av.children.length > 1 ? av.firstChild.textContent : av.textContent) : '';
+    return { id, nm: (el.querySelector('.ov5-m') || {}).textContent || el.dataset.n || id, fig: String(fig || '').trim(), ac: String((el.querySelector('.ov5-ac') || {}).textContent || '').trim(), t: el.dataset.tone || 'none' }; };
+  const rows = {}; Object.entries(X.rows).forEach(([id, el]) => { rows[id] = fact(id, el); });
+  return { score: X.S.score, status: X.S.status, gate: X.S.gate || null, rows, T: Object.assign({}, X.T), money: Object.assign({}, X.money),
+    cats: X.S.cats.map(c => ({ k: c.c.k, q: c.c.q, score: c.score, t: c.score == null ? 'none' : ovxStatus(c.score), judged: c.judged, rows: c.c.rows.slice(), ctx: c.c.ctx.slice() })) };
+}
+function ovxHealth(A) {
+  if (!A || !ovxHas(A)) return null;
+  const T0 = ov4T0(), key = A + '|' + T0, C = window.__ovxHealthCache = window.__ovxHealthCache || {};
+  if (Object.prototype.hasOwnProperty.call(C, key)) return C[key];
+  const keep = { peer: window.__ov6Peer, l6: window.__ov6Last, lx: window.__ovxLast, deck: window.__ov11Open };
+  let X = null; window.__ov6Peer = true; window.__ovxNow = null;   /* as a peer is read: no peers of its own, no self-check, nothing on screen */
+  try { const R = ov4Read(A, T0), dims = ov4Scorecard(A, R, T0); ov5Page(document.createElement('div'), A, R, dims, T0); X = window.__ovxNow || null; }
+  catch (e) { c360Err(e, 'ovx:health'); }
+  finally { window.__ov6Peer = keep.peer; window.__ov6Last = keep.l6; window.__ovxLast = keep.lx; window.__ov11Open = keep.deck; window.__ovxNow = null; }
+  let H = null; try { H = X ? ovxHealthOf(X) : null; } catch (e) { c360Err(e, 'ovx:health'); }
+  return (C[key] = H);
 }
 function ovxVerify10(X, root) {
   const f = [], S = X.S, q = s => root.querySelector(s), txt = s => ((q(s) || {}).textContent || '').trim();
