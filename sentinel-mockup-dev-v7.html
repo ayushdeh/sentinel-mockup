@@ -61318,10 +61318,11 @@ function ov5Page(panel, A, R, dims, T0) {
   const key = E('footer', 'ov5-foot', [E('span', 'ov5-key', [['good', 'On track'], ['warn', 'Watch'], ['bad', 'At risk'], ['ctx', 'Context, not judged']].map(([t, l]) => E('span', null, [E('i', 'ov5-sh ' + t), l]))),
     E('span', 'ov5-fl', [tog('rules', 'How this is judged', 'Hide how this is judged', '.ov5-rules'), tog('src', 'Sources', 'Hide sources', '.ov5-srcp')])]);
   const srcP = OV4.src ? E('section', 'ov5-srcp', [E('h3', null, 'Sources'), E('p', null, 'Bookings, the array master, support cases, escalations and the CLV model from the C360 registers; SLA, array load, capacity projection, deal outcomes, push-outs, feature adoption, quote lines, surveys, Evergreen coverage and data reduction from the Snowflake reference pull of 17 Nov 2026. The pull is a capped sample (the 200 most recent rows per account), so those rows are indicative until the full pull.')]) : null;
-  const rules = OV4.rules ? E('section', 'ov5-rules', [E('h3', null, 'How this is judged'),
+  const rules0 = OV4.rules ? E('section', 'ov5-rules', [E('h3', null, 'How this is judged'),
     E('p', null, 'Bands approved 18 Nov 2026, set from how the 10 real accounts spread. A quadrant is at risk when two of its rows are, or one is and none is on track; on track when none is at risk and at most one is to watch. Context rows are not judged; rows with no data stay in place.'),
     E('div', 'ov5-rt', [E('div', 'ov5-rh', ['Measure', 'On track', 'Watch', 'At risk', 'Source'].map(x => E('span', null, x))),
       ...SC5_RULES.map(r => E('div', 'ov5-rr', [E('span', null, [E('i', null, r[0]), OV5_SHORT[r[1]] || r[1]]), E('span', null, r[2]), E('span', null, r[3]), E('span', null, r[4]), E('span', null, r[5])]))])]) : null;
+  const rules = OV4.rules && OVX_RECUT && OVX_ENABLED && ovxHas(A) ? ovxRulesPanel() : rules0;   /* v7.3: the recut's rules */
   /* ── v10 · the top as the account home drew it: who they are and the score on the left, the five sections on the right (a row each,
      a mark a measure, the measure that fails first); a row opens that section's box, measures open, in a modal. Then the four
      figures in a row, and What to watch: the section bullets, five columns. The five boxes leave the page (they live in the modal). ── */
@@ -61337,7 +61338,7 @@ function ov5Page(panel, A, R, dims, T0) {
       if (d.ovx) ovxPointsTable(c, d);   /* v7: each measure's points in place of its trend, and the sum that makes the category score */
       const qh = c.querySelector('.ov5-qh'); if (qh) qh.onclick = null;
       const prev = document.activeElement, x = E('button', 'ov10-mx', '×', { type: 'button', 'aria-label': 'Close' });
-      const crumb = E('div', 'ov10-crumb', [E('span', 'ov10-croot', 'Section detail')]);
+      const crumb = E('div', 'ov10-crumb', [E('span', 'ov10-croot', OVXN ? 'Category detail' : 'Section detail')]);
       const pg1 = E('div', 'ov10-pg', [c]), vp = E('div', 'ov10-vp', [pg1]);
       const dlg = E('div', 'ov10-md', [E('div', 'ov10-mhd', [crumb, x]), vp], { role: 'dialog', 'aria-modal': 'true', 'aria-label': d.k, tabindex: '-1' });
       const mo = E('div', 'ov10-mo', [dlg]);
@@ -61357,7 +61358,7 @@ function ov5Page(panel, A, R, dims, T0) {
         out.animate(RM ? [{ opacity: 1 }, { opacity: 0 }] : [{ transform: 'none' }, { transform: `translateX(${-dir * 100}%)` }], { duration: D, easing: EASE, fill: 'forwards' });
         const a = inn.animate(RM ? [{ opacity: 0 }, { opacity: 1 }] : [{ transform: `translateX(${dir * 100}%)` }, { transform: 'none' }], { duration: D, easing: EASE, fill: 'backwards' });
         a.onfinish = () => { out.hidden = true; out.getAnimations().forEach(z => z.cancel()); inn.classList.remove('abs'); vp.style.height = ''; busy = false; if (done) done(); }; };
-      const crumbSection = () => crumb.replaceChildren(E('span', 'ov10-croot', 'Section detail'));
+      const crumbSection = () => crumb.replaceChildren(E('span', 'ov10-croot', OVXN ? 'Category detail' : 'Section detail'));
       mo._drill = m => { const from = document.activeElement, cur = vp.querySelector('.ov10-pg2'); if (cur) cur.remove();
         const hd = m.querySelector('.ov5-mh'), title = hd && hd.querySelector('h2') ? hd.querySelector('h2').textContent : 'Measure', pill = hd && hd.querySelector('.ov5-mpill');
         const mb = m.querySelector('.ov5-mb'), mf = m.querySelector('.ov5-mf');
@@ -61371,7 +61372,7 @@ function ov5Page(panel, A, R, dims, T0) {
     /* left: the account, then the score and the radar */
     const note = [P10.flag ? P10.flag.textContent : null, P10.src ? P10.src.textContent : null].filter(Boolean).join(' · ');
     const presentB = E('button', 'ov10-present', [E('span', 'ic', '▶', { 'aria-hidden': 'true' }), 'Present'], { type: 'button', onclick: () => (window.__ov11Open || (() => {}))() });
-    iaTip(presentB, 'The Overview as a five-slide executive briefing: the account and its score, the money, health by section, the next steps, the priority. It opens in this window; Full screen (or F) fills the screen. Arrow keys move; Esc ends; Print / PDF saves it.');
+    iaTip(presentB, 'The Overview as a five-slide executive briefing: the account and its score, the money, health by category, the next steps, the priority. It opens in this window; Full screen (or F) fills the screen. Arrow keys move; Esc ends; Print / PDF saves it.');
     const about = E('div', 'ov10-ab', [E('div', 'ov10-abh', [E('span', 'ov6-k', 'About the account'), presentB]), P10.desc || null,
       note ? E('p', 'ov10-note', [E('i', 'ov10-ni', 'i'), note]) : null, P10.teamEl || P10.tags ? E('div', 'ov10-foot', [E('span', 'ov6-k', 'Account team'), P10.teamEl || null, P10.tags ? E('div', 'ov10-tags', [P10.tags]) : null].filter(Boolean)) : null].filter(Boolean));   /* v10.5: segment, industry and region at the right of the team bar */
     const sn = P10.standing && P10.standing.querySelector('.ov7p-sn'), clvR = sn ? `Top-500 CLV rank ${sn.textContent}` : P10.standing && P10.standing.querySelector('.ov7p-none') ? P10.standing.querySelector('.ov7p-none').textContent : null;
@@ -61459,6 +61460,24 @@ function ov5Page(panel, A, R, dims, T0) {
         return { sum, label: 'Features to enable', tab: ['install-base', 'Fleet', 'Install base'], n: cats.length, none: 'Adoption is at or above the industry in every category.',
           rows: cats.slice(0, 3).map(x => { const miss = [...(x.o.miss || [])].map(f => String(f).replace(/\s+/g, ' ')); return { t: x.t, nm: x.o.cat, sub: '', fig: `${fmtNum(x.o.p)} in use`,
             ctx: `the industry uses ${fmtNum(Math.round(x.o.b))}` + (miss.length ? ` · missing ${miss.slice(0, 2).join(', ')}${miss.length > 2 ? ` and ${miss.length - 2} more` : ''}` : '') }; }) }; },
+      /* v7.3 · Relationship: the buying roles with no named contact, then the key contacts who are negative, then those gone quiet
+         (no contact in 180 days to the latest interaction on record) */
+      Relationship: () => { const cts = forAccount('contacts', A).filter(c => !c.status || /active/i.test(String(c.status))), topI = (D.interactions || []).reduce((m, i) => Math.max(m, Date.parse(i.date || '') || 0), 0);
+        const ROLES = [['Executive sponsor', /executive sponsor/i], ['Economic buyer', /economic buyer/i], ['Champion', /champion/i], ['Technical decision maker', /technical decision/i]], items = [];
+        if (cts.length) ROLES.forEach(([nm, re]) => { if (!cts.some(c => re.test(String(c.role || '')))) items.push({ t: 'bad', k: 'role', role: nm.toLowerCase(), nm: `${nm}: no contact`, sub: '', fig: 'Missing', ctx: 'no named contact in this buying role' }); });
+        cts.forEach(c => { if (!ROLES.some(([, re]) => re.test(String(c.role || '')))) return;
+          const last = Date.parse(c.last_interaction || ''), days = last && topI ? Math.round((topI - last) / DAY9) : null, who = c.name || 'Contact';
+          if (/negative/i.test(String(c.sentiment || ''))) items.push({ t: 'bad', k: 'neg', who, nm: `${who} · ${c.role}`, sub: '', fig: 'Negative', ctx: [c.title, days != null ? `last contact ${fmtNum(days)} days before the latest on record` : null].filter(Boolean).join(' · ') });
+          else if (days != null && days > 180) items.push({ t: 'warn', k: 'cold', who, nm: `${who} · ${c.role}`, sub: '', fig: `${fmtNum(days)} days`, ctx: `no contact in ${fmtNum(days)} days${c.title ? ' · ' + c.title : ''}` }); });
+        items.sort((a, b) => RKw(a.t) - RKw(b.t) || ['role', 'neg', 'cold'].indexOf(a.k) - ['role', 'neg', 'cold'].indexOf(b.k));
+        const nR = items.filter(x => x.k === 'role').length, nN = items.filter(x => x.k === 'neg').length, nC = items.filter(x => x.k === 'cold').length;
+        const sum = !cts.length ? '' : [nR ? `${_pl(nR, 'buying role')} with no contact` : null, nN ? `${fmtNum(nN)} key ${nN === 1 ? 'contact' : 'contacts'} negative` : null, nC ? `${fmtNum(nC)} gone quiet` : null].filter(Boolean).join(' · ') || `${_pl(cts.length, 'contact')}, every buying role covered`;
+        const r0 = items.find(x => x.k === 'role'), n0 = items.find(x => x.k === 'neg'), c0 = items.find(x => x.k === 'cold');
+        const next = r0 ? { head: `Find a named ${r0.role}`, due: null, who: 'am', detail: `No contact on record in the ${r0.role} role; ask the champion or the sponsor who holds it.` }
+          : n0 ? { head: `Meet ${n0.who} about what is not working`, due: null, who: 'am', detail: `${n0.nm} is negative about us.` }
+          : c0 ? { head: `Re-engage ${c0.who}`, due: null, who: 'am', detail: `${c0.nm}: ${c0.ctx}.` } : null;
+        return { sum, next, label: 'People to reach', tab: ['company', null, 'Company'], n: items.length, none: cts.length ? 'Every buying role has a contact; none is negative or gone quiet.' : 'No contacts on record.',
+          rows: items.slice(0, 3).map(x => ({ t: x.t, nm: x.nm, sub: x.sub, fig: x.fig, ctx: x.ctx })) }; },
       'Install base': () => { const sysL = liveSystems(forAccount('systems', A)).map(x => { const rs = [], st = supportState(x), ml = x.support_months_left == null ? null : Number(x.support_months_left), u = x.used_pct == null ? null : Number(x.used_pct);
           const ce = x.contract_end ? Date.parse(x.contract_end) : null;   /* [short figure, the longer words, tone] */
           if (st === 'lapsed') rs.push(['Lapsed', 'support lapsed', 'bad']);
@@ -61565,7 +61584,10 @@ function ov5Page(panel, A, R, dims, T0) {
         bk: tileOf('lifetime bookings'), lv: tileOf('lifetime value'), ib: tileOf('install base'), sv: tileOf('service'),
         stake: W9.atStake || 0, lapV: W9.lapV || 0, nqV: W9.nqV || 0, due: due.length, dueV, next: M.next ? fmtDate(new Date(M.next.t).toISOString().slice(0, 10)) : '',
         pipe: M.adv && M.adv.n ? { v: M.adv.tot, n: M.adv.n, adv: M.adv.tot ? Math.round(M.adv.advV / M.adv.tot * 100) : 0 } : null,
-        bk12: M.bk ? M.bk : null, yrs, secs, steps, team, peerN: peerL.length };
+        bk12: M.bk ? M.bk : null, yrs, secs, steps, team, peerN: peerL.length,
+        /* v7.3: the recut's words, the money gate and the Value strip */
+        unit: OVXN ? 'category' : 'section', gate: OVXN && OVXN.S.gate ? OVXN.S.gate.v : 0,
+        val: OVXN && OVXN.val ? OVXN.val.rows.map(el => { const f = rowFacts(el); return `${(OVX_VALUE.short[el.dataset.ovx] || f.nm).toLowerCase()} ${/^no data$/i.test(f.fig) ? 'not modelled' : f.fig}`; }) : null };
     };
     /* v11.3 · the deck in the Everpure house style (everpure-deck): a dark title and a dark close around light content slides;
        Cloud White content slides, white stat tiles with a hairline and a soft shadow, an accent-soft callout with the one short
@@ -61588,7 +61610,7 @@ function ov5Page(panel, A, R, dims, T0) {
         E('div', 'ov11-top', [E('span', 'ov11-brand', [dot(), E('b', null, 'Everpure'), E('span', null, '|'), E('span', null, 'Sentinel')]), E('span', 'ov11-topk', 'Executive briefing')]),
         E('div', 'ov11-hero', [E('div', null, [E('span', 'ov11-eb on-dark', `Account briefing · ${X.fyq}`), E('h1', null, X.name), E('p', 'ov11-lede', X.txt)]),
           E('div', 'ov11-score', [E('div', 'ov11-rw', [ring, E('div', 'ov11-rn', [E('b', null, X.overall == null ? '—' : String(X.overall)), E('span', null, 'out of 100')])]), badge(X.ot, X.lead)])]),
-        E('div', 'ov11-meta', [['Account health', `${X.onTrack} of ${X.nJ} sections on track`], ['Revenue at stake, 12 months', X.stake ? fmS(X.stake) : 'None'], ['Steps due now', String(X.nNow)], ['As of', X.asOf]]
+        E('div', 'ov11-meta', [['Account health', `${X.onTrack} of ${X.nJ} ${X.unit === 'category' ? 'categories' : 'sections'} on track`], ['Revenue at stake, 12 months', X.stake ? fmS(X.stake) : 'None'], ['Steps due now', String(X.nNow)], ['As of', X.asOf]]
           .map(([k, v]) => E('div', null, [E('span', null, k), E('b', null, v)]))),
         E('p', 'ov11-conf', 'Account confidential. Every figure is read from the Sentinel Overview for this account.')]);
       /* 2 · executive summary: four stat tiles, the callout, the revenue at stake and the bookings years */
@@ -61607,12 +61629,12 @@ function ov5Page(panel, A, R, dims, T0) {
           E('div', 'ov11-card ov11-chartc', [E('span', 'ov11-tk', 'Net bookings by fiscal year'), bars])])].filter(Boolean));
       /* 3 · health by section: a capsule meter per section, its verdict badge, the measure that fails first */
       const weak = X.secs.filter(r => r.score != null).sort((a, b) => a.score - b.score)[0];
-      const s3 = light(3, 'Health by section', [`Account score ${X.overall == null ? 'not judged' : X.overall + ' out of 100'}`, X.rank, weak ? `the weakest is ${weak.s}, at ${weak.score}` : null].filter(Boolean).join(' · ') + '.', [
+      const s3 = light(3, X.unit === 'category' ? 'Health by category' : 'Health by section', [`Account score ${X.overall == null ? 'not judged' : X.overall + ' out of 100'}`, X.gate ? `at risk: ${fmS(X.gate)} of renewals outrank the score` : null, X.rank, weak ? `the weakest is ${weak.s}, at ${weak.score}` : null].filter(Boolean).join(' · ') + '.', [
         E('div', 'ov11-card ov11-meters', X.secs.map(r => E('div', 'ov11-mr', [
           E('div', 'ov11-ml', [E('b', null, r.s), badge(r.t, r.word)]),
           E('div', 'ov11-mb', [E('div', 'ov11-mh', [E('span', null, r.first ? 'Weakest measure: ' + r.first : 'Every measure on track'), E('b', null, r.score == null ? '—' : String(r.score))]),
             E('span', 'ov11-trk', [E('i', 'f ' + ((VB[r.t] || VB.none)[1]), null, { style: `width:${r.score == null ? 0 : Math.max(1.5, r.score)}%` }), r.med != null ? E('i', 'm', null, { style: `left:${r.med}%` }) : null].filter(Boolean))])]))),
-        X.peerN >= 3 ? E('p', 'ov11-note', [E('i', 'mk'), `Tick: the median of the group’s ${X.peerN} accounts. Scores average each section’s judged measures: on track 100, watch 50, at risk 0.`]) : null].filter(Boolean));
+        X.peerN >= 3 || X.val ? E('p', 'ov11-note', [X.peerN >= 3 ? E('i', 'mk') : null, X.peerN >= 3 ? `Tick: the median of the group’s ${X.peerN} accounts. ` : '', X.val ? E('b', null, 'Value, not in the score: ') : `Scores average each ${X.unit}’s judged measures: on track 100, watch 50, at risk 0.`, X.val ? X.val.join(', ') + '.' : null].filter(Boolean)) : null].filter(Boolean));
       /* 4 · next steps: numbered orange circles; the team beside */
       const s4 = light(4, 'Next steps', X.nNow ? `${X.nNow === 1 ? 'One step is' : X.nNow + ' steps are'} due now, in priority order.` : X.steps.length ? 'In priority order.' : 'Nothing is due now.', [E('div', 'ov11-two', [
         E('div', 'ov11-card ov11-stepc', [E('span', 'ov11-tk', 'What to do'), X.steps.length ? E('ol', 'ov11-steps', X.steps.map((st, i) => E('li', null, [E('span', 'ov11-num', String(i + 1)),
@@ -61625,7 +61647,7 @@ function ov5Page(panel, A, R, dims, T0) {
         E('div', 'ov11-top', [E('span', 'ov11-brand', [dot(), E('b', null, 'Everpure')]), E('span', 'ov11-topk', `${N} / ${N}`)]),
         E('div', 'ov11-close', [E('span', 'ov11-eb on-dark', 'The priority'), E('h1', null, top ? top.head : 'Keep the account on track'),
           E('p', 'ov11-lede', top ? (X.steps.length > 1 ? `Then ${X.steps.slice(1, 3).map(st => st.head.charAt(0).toLowerCase() + st.head.slice(1)).join(', and ')}.` : 'The one step open on the account.') : 'No steps are open on the account.')]),
-        top ? E('div', 'ov11-meta', [['Owner', top.who || 'Not assigned'], ['Due', top.dueS || 'Not dated'], ['Section', top.s], ['Revenue at stake, 12 months', X.stake ? fmS(X.stake) : 'None']]
+        top ? E('div', 'ov11-meta', [['Owner', top.who || 'Not assigned'], ['Due', top.dueS || 'Not dated'], [X.unit === 'category' ? 'Category' : 'Section', top.s], ['Revenue at stake, 12 months', X.stake ? fmS(X.stake) : 'None']]
           .map(([k, v]) => E('div', null, [E('span', null, k), E('b', null, v)]))) : E('i'),
         E('p', 'ov11-conf', `${X.name} · Sentinel executive briefing · as of ${X.asOf} · account confidential`)]);
       return [s1, s2, s3, s4, s5]; };
@@ -62527,7 +62549,7 @@ const OVX_SECT = { Growth: { tab: ['deals', null, 'Deals'], wi: 'Growth', whoK: 
   Retention: { tab: ['revenue', 'Renewals', 'Renewals'], wi: 'Financial', nx: 'Financial', whoK: 'csm' }, Satisfaction: { tab: ['service', null, 'Service'], whoK: 'csm' },
   /* v7.2 · the recut: Adoption takes the features-to-enable list and its next step (the five sections' Customer); Value is the strip's detail */
   Adoption: { tab: ['install-base', 'Fleet', 'Install base'], wi: 'Customer', nx: 'Customer', whoK: 'csm' }, 'Install base': { tab: ['install-base', 'Install Base', 'Install base'], wi: 'Install base', whoK: 'se' },
-  Relationship: { tab: ['company', null, 'Company'], whoK: 'am' }, Value: { tab: ['revenue', 'CLV', 'Financials'], whoK: 'am' } };
+  Relationship: { tab: ['company', null, 'Company'], wi: 'Relationship', whoK: 'am' }, Value: { tab: ['revenue', 'CLV', 'Financials'], whoK: 'am' } };
 function ovxSections(A, R, dims, T0, allRows, extras) {
   const rows = {};
   allRows.forEach(el => { const id = OVX_ROWNAME[el.dataset.n]; if (id && !rows[id]) { el.dataset.ovx = id; rows[id] = el; } });
@@ -62594,6 +62616,37 @@ function ovxValueStrip(V, rowFacts, openM) {
   const b = E('button', 'ovx-val', [E('span', 'ovx-vh', [E('b', null, 'Value'), E('span', null, 'What the account is worth to us. Beside the score, not in it.')]), E('span', 'ovx-vcs', cells)], { type: 'button', onclick: () => openM(V) });
   iaTip(b, 'Value is what the account is worth to us: its lifetime value, the margin after the cost to serve, the discount it buys at and the bookings it has taken back. Each is judged on its own; none is in the account score, which is about the account’s health. Opens the detail.');
   return b;
+}
+/* v7.3 · How this is judged, for the recut: every measure under its category (and Value), with its bands and source, and the
+   rules that make the score, the status and the money gate. The 21 measures the scorecard already judged keep its bands (SC5_RULES). */
+const OVX_RULE_ID = { 'Bookings, last 12 months': 'bookings12', 'Lifetime value': 'ltv', 'Support coverage': 'supcov', 'Pricing: median discount': 'discount', 'Evergreen coverage': 'evergreen',
+  'Pipeline coverage of a typical year': 'pipecov', 'Advanced-stage pipeline': 'advpipe', 'White space': 'whitespace', 'Deals that went nowhere': 'nowhere', 'Arrays projected to run out within 12 months': 'runout',
+  'First-response SLA met': 'sla', 'Open Sev 1 and Sev 2 cases': 'sev12', 'Cases escalated, 12 months': 'escal', 'Median time to resolve': 'ttr', 'Customer-raised cases vs last year': 'casegrowth',
+  'Feature adoption against the industry': 'featadopt', 'Capacity in use': 'capuse', 'SafeMode coverage': 'safemode', 'Array load': 'arrayload', 'Fusion adoption': 'fusion', 'Data reduction': 'datared' };
+const OVX_RULES_NEW = {   /* [on track, watch, at risk, source]; the last six are provisional (14 Dec 2026) */
+  reversed: ['under 25%', '25% to 49%', '50% or more', 'Bookings reversed in the last 12 months, as a share of what was booked'],
+  noquote: ['none unquoted', 'any unquoted', 'one due within 90 days unquoted', 'Renewals due in 12 months with no quote started (the Renewals tab’s model)'],
+  margin: ['40% or more', '20% to 39%', 'under 20%', 'Net lifetime value over lifetime revenue, in-app CLV model with set cost rates (modelled)'],
+  nps: ['30 or more', '0 to 29', 'under 0', 'NPS, six months to the latest survey; scored on 3 or more responses'],
+  csat: ['4.5 or more', '4.0 to 4.49', 'under 4.0', 'Case CSAT, six months to the latest survey; scored on 3 or more responses'],
+  responses: ['context', 'context', 'context', 'Survey responses, 12 months to the latest survey'],
+  lapsed: ['none lapsed', '—', 'any lapsed', 'Renewals past their date without a renewal (the Renewals tab’s model); provisional'],
+  rendue: ['context', 'context', 'context', 'Renewals offered in the next 12 months, at their value'],
+  reporting: ['90% or more', '70% to 89%', 'under 70%', 'Arrays in the base that report their capacity (array master); provisional'],
+  swsup: ['95% or more', '85% to 94%', 'under 85%', 'Arrays on a supported software release (array master); provisional'],
+  sponsor: ['named, not negative, in touch within 180 days', 'named, but gone quiet or negative', 'none named', 'Contacts in the executive sponsor role, to the latest interaction on record; provisional'],
+  roles: ['all 4', '3 of 4', '2 or fewer', 'Contacts as executive sponsor, economic buyer, champion, technical decision maker; provisional'],
+  meetings: ['3 or more, not half the 90 days before', '1 or 2, or half the 90 days before', 'none', 'Meetings, reviews, executive sessions, site visits and workshops, 90 days to the latest on record; provisional'] };
+function ovxRulesPanel() {
+  const E = pl2E, by = {}, nm = {};
+  SC5_RULES.forEach(r => { const id = OVX_RULE_ID[r[1]]; if (id) { by[id] = r.slice(2); nm[id] = OV5_SHORT[r[1]] || r[1]; } });
+  Object.entries(OVX_RULES_NEW).forEach(([id, r]) => { by[id] = r; nm[id] = OVX_NEWNAME[id] || id; });
+  const rows = OVX_CATS.concat([OVX_VALUE]).flatMap(g => g.rows.concat(g.ctx).filter(id => by[id]).map(id => E('div', 'ov5-rr', [E('span', null, [E('i', null, g.k === 'Value' ? 'Value, not scored' : g.k), nm[id]]), ...by[id].map(x => E('span', null, x))])));
+  return E('section', 'ov5-rules', [E('h3', null, 'How this is judged'),
+    E('p', null, `Each measure is on track (100 points), watch (50) or at risk (0); context rows are not scored. A category averages its scored measures and needs ${OVX_FLOOR} with data to be scored; the account score averages the scored categories. Status from the score: under ${OVX_BANDS.lo} at risk, ${OVX_BANDS.lo} to ${OVX_BANDS.hi - 1} watch, ${OVX_BANDS.hi} and over on track (provisional bands).`),
+    OVX_GATE ? E('p', null, 'One rule outranks the score: when Retention is at risk and renewals are lapsed or unquoted, the account is at risk, whatever its average.') : null,
+    E('p', null, 'Value (lifetime value, net margin, median discount, bookings reversed) is judged measure by measure and is never in the score. The bands marked provisional were set on 14 Dec 2026 and have not been approved yet.'),
+    E('div', 'ov5-rt', [E('div', 'ov5-rh', ['Measure', 'On track', 'Watch', 'At risk', 'Source'].map(x => E('span', null, x))), ...rows])].filter(Boolean));
 }
 function ovxVerify10(X, root) {
   const f = [], S = X.S, q = s => root.querySelector(s), txt = s => ((q(s) || {}).textContent || '').trim();
