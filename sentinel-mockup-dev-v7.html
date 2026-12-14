@@ -20428,6 +20428,7 @@ html[data-theme] #panel .ov10-mo .ov10-md:focus, #panel .ov10-mo .ov10-md:focus 
 #panel .bkq-hb2 span { min-width: 0; padding-top: 5px; border-top: 1px solid var(--hair-strong); font: 600 10px/1 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); text-align: center; position: relative; }
 #panel .bkq-hb2 span:last-child { flex: 1 1 0; }
 #panel .bkq-hb2 span::before, #panel .bkq-hb2 span::after { content: ''; position: absolute; top: 0; width: 0; height: 4px; border-left: 1px solid var(--hair-strong); } #panel .bkq-hb2 span::before { left: 0; } #panel .bkq-hb2 span::after { right: 0; }
+#panel .bkq-chart.v2.solo .bkq-cols.v2 { min-height: 240px; }
 #panel .bkq-cols.v2 { position: relative; min-height: 172px; margin-left: 46px; gap: var(--g, 8px); align-items: flex-end; }
 #panel .bkq-cols.v2 .bkq-col { position: relative; z-index: 1; align-items: center; overflow: visible; border-radius: 0; }
 #panel .bkq-cols.v2 .bkq-col i { width: min(100%, 64px); transition: opacity .12s var(--ease, ease); } #panel .bkq-cols.v2 .bkq-col i:last-child { border-radius: 4px 4px 0 0; }
@@ -62934,6 +62935,7 @@ function ovxVerify10(X, root) {
 }
 
 /* every account that has bookings gets the question-led page, the real ones and the made-up ones (their bookings carry a modelled way of buying, no opportunity id and no created date) */
+const BKQ_HALVES = false;   /* v7.10 · true: Q1–Q3 compare the first half of the window with the second (the two bars and brackets, the 'went from … to …' sentence, Q1's Move column). Read only when BKQ_VIZ2 is on; the v7.8 cards keep it */
 const BKQ_VIZ2 = true;   /* v7.9 · false: the five questions drawn as in v7.8 (100% columns for Q1 and Q3, the two-scale Pareto, the question repeated in the card) */
 const bkqHas = A => OV4_ENABLED && fin3On() && forAccount('bookings', A).length > 0;
 const BKQ_QS = [
@@ -63050,8 +63052,9 @@ function bkqCard(i, X, M) {
   if (d.id === 'what' || d.id === 'how' || d.id === 'who') {
     const C = d.id === 'what' ? X.what : d.id === 'how' ? X.how : X.who, all = C.all, nD = X.deals.length;
     const lead = C.cats.slice().sort((a, b) => (C.V.get(b[0]) || 0) - (C.V.get(a[0]) || 0))[0], lv = lead ? C.V.get(lead[0]) || 0 : 0;
-    if (d.id === 'what') answer = C.cats.length === 1 ? `All of the ${fm(all)} booked in the ${wl} is ${lead[0]}.` : `${lead[0]} carries ${pct(lv, all)} of the ${fm(all)} booked in the ${wl}.${bkqShift(C)}`;
-    if (d.id === 'how') answer = C.cats.length === 1 ? `All of the ${fm(all)} booked in the ${wl} came as ${lead[0].toLowerCase()}.` : `${lead[0]} brings ${pct(lv, all)} of the ${fm(all)} booked in the ${wl}.${bkqShift(C)}`;
+    const noHalves = BKQ_VIZ2 && !BKQ_HALVES, shiftS = noHalves ? '' : bkqShift(C);
+    if (d.id === 'what') answer = C.cats.length === 1 ? `All of the ${fm(all)} booked in the ${wl} is ${lead[0]}.` : `${lead[0]} carries ${pct(lv, all)} of the ${fm(all)} booked in the ${wl}.${shiftS}`;
+    if (d.id === 'how') answer = C.cats.length === 1 ? `All of the ${fm(all)} booked in the ${wl} came as ${lead[0].toLowerCase()}.` : `${lead[0]} brings ${pct(lv, all)} of the ${fm(all)} booked in the ${wl}.${shiftS}`;
     if (d.id === 'who') {
       const P = ['Channel', 'Partner'].reduce((s, c) => s + Math.max(0, C.V.get(c) || 0), 0), PN = ['Channel', 'Partner'].reduce((s, c) => s + (C.N.get(c) || 0), 0), S = Math.max(0, C.V.get('Sales') || 0);
       const md = c => { const a = [].concat(...[].concat(c).map(x => X.dtc.get(x) || [])); return a.length ? Math.round(median(a)) : null; }, dP = md(['Channel', 'Partner']), dS = md('Sales');
@@ -63061,10 +63064,10 @@ function bkqCard(i, X, M) {
     if (d.id !== 'who') ctrl = toggle();
     const share = d.id !== 'how' && BKQ.m !== 'n', label = `${d.q} ${BKQ.m === 'n' && d.id !== 'who' ? 'Deals' : 'Booked value'} by quarter`;
     chart = X.thin ? bkqThin(M, X, d.id === 'who' ? 'a split by quarter' : 'a split by quarter') : BKQ_VIZ2 ? bkqCols2(X, C, d.id === 'who' ? 'v' : BKQ.m, label) : bkqCols(X, C, d.id === 'who' ? 'v' : BKQ.m, d.id === 'who' ? true : (BKQ.m === 'n' ? false : share), label);
-    const dealsM = BKQ.m === 'n' && d.id !== 'who', twoHalves = BKQ_VIZ2 && !X.thin && X.ks.length >= 4 && C.cats.length > 1;
+    const dealsM = BKQ.m === 'n' && d.id !== 'who', twoHalves = BKQ_VIZ2 && BKQ_HALVES && !X.thin && X.ks.length >= 4 && C.cats.length > 1;
     if (twoHalves) cKick = `Share of ${dealsM ? 'deals' : 'booked value'}, first half against second`;
     else if (BKQ_VIZ2 && !X.thin) cKick = `${dealsM ? 'Deals' : 'Booked value'}, each quarter`;
-    const head = d.id === 'what' ? [['Product line', 0, 34], ['Booked', 1, 18], ['Share', 1, 14], ['Deals', 1, 14], ['Move', 1, 20]]
+    const head = d.id === 'what' ? (noHalves ? [['Product line', 0, 40], ['Booked', 1, 22], ['Share', 1, 18], ['Deals', 1, 20]] : [['Product line', 0, 34], ['Booked', 1, 18], ['Share', 1, 14], ['Deals', 1, 14], ['Move', 1, 20]])
       : d.id === 'how' ? [['Way of buying', 0, 34], ['Booked', 1, 18], ['Share', 1, 14], ['Deals', 1, 14], ['Avg deal', 1, 20]]
       : [['Source', 0, 26], ['Booked', 1, 18], ['Share', 1, 12], ['Deals', 1, 12], ['Avg deal', 1, 16], ['Days to close', 1, 16]];
     const hN = Math.floor(X.ks.length / 2), shN = (ks, c) => { let t = 0, x = 0; ks.forEach(k => (C.QN.get(k) || new Map()).forEach((v, nm) => { t += v; if (nm === c) x += v; })); return t > 0 ? x / t * 100 : null; };
@@ -63072,21 +63075,21 @@ function bkqCard(i, X, M) {
     const body = C.cats.slice().sort((a, b) => (C.V.get(b[0]) || 0) - (C.V.get(a[0]) || 0)).map(([c, col]) => { const v = C.V.get(c) || 0, n = C.N.get(c) || 0;
       const nameC = pl2E('span', 'bkq-nm', [pl2E('i', null, null, { style: `background:${col}` }), c]);
       const cells = [nameC, fm(v), pct(Math.max(0, v), all), fmtNum(n)];
-      if (d.id === 'what') cells.push(bkqPts(bkqMv(BKQ_VIZ2 && BKQ.m === 'n' ? mvN(c) : C.mv.get(c))));
+      if (d.id === 'what') { if (!noHalves) cells.push(bkqPts(bkqMv(BKQ_VIZ2 && BKQ.m === 'n' ? mvN(c) : C.mv.get(c)))); }
       else if (d.id === 'how') cells.push(n ? fm(v / n) : '—');
       else { const a = X.dtc.get(c) || []; cells.push(n ? fm(v / n) : '—', a.length ? fmtNum(Math.round(median(a))) : '—'); }
       return { cells, c: String(C.cats.findIndex(x => x[0] === c)) }; });
-    const foot = ['Total', fm(all), '100%', fmtNum(nD)].concat(d.id === 'what' ? [''] : d.id === 'how' ? [nD ? fm(all / nD) : '—'] : [nD ? fm(all / nD) : '—', (() => { const a = [].concat(...X.dtc.values()); return a.length ? fmtNum(Math.round(median(a))) : '—'; })()]);
+    const foot = ['Total', fm(all), '100%', fmtNum(nD)].concat(d.id === 'what' ? (noHalves ? [] : ['']) : d.id === 'how' ? [nD ? fm(all / nD) : '—'] : [nD ? fm(all / nD) : '—', (() => { const a = [].concat(...X.dtc.values()); return a.length ? fmtNum(Math.round(median(a))) : '—'; })()]);
     table = bkqTable(head, body, foot);
     csv = () => bkqCsv(`bookings-${d.id}-${M.W}m.csv`, head, body);
-    note = d.id === 'what' ? 'Move: the line’s share in the second half of the window against the first half. Deals are counted under their largest line.'
+    note = d.id === 'what' ? (noHalves ? 'Deals are counted under their largest line.' : 'Move: the line’s share in the second half of the window against the first half. Deals are counted under their largest line.')
       : d.id === 'how' ? 'Deals are counted under their largest line.' : (X.dtcOpp ? 'Days to close: from the opportunities register, created to close, the median of the opportunities won in the window; it is not linked to these bookings. Deals are counted under their largest line.' : 'Days to close: from the deal’s created date to its booking, the median. Deals are counted under their largest line.');
     how = d.id === 'what' ? (BKQ.m === 'n' ? 'Each column is one quarter’s deals, split by the product line each was mostly for.' : 'Each column is one quarter, split by what was sold, as a share of that quarter’s bookings.')
       : d.id === 'how' ? (BKQ.m === 'n' ? 'Each column is one quarter’s deals, stacked by how the customer bought.' : 'Each column is one quarter’s bookings, stacked by how the customer bought.')
       : 'Each column is one quarter, split by who brought the deal, as a share of that quarter’s bookings.';
     if (BKQ_VIZ2 && !X.thin) { const by = d.id === 'what' ? (dealsM ? 'the product line each was mostly for' : 'what was sold') : d.id === 'how' ? 'how the customer bought' : 'who brought the deal';
       how = (twoHalves ? 'The two bars compare the first half of the window with the second. ' : '') + `Each column ${twoHalves ? 'below ' : ''}is one quarter’s ${dealsM ? 'deals' : 'bookings'}, split by ${by}.`;
-      if (d.id === 'what' && dealsM) note = 'Move: the line’s share of deals in the second half of the window against the first half. Deals are counted under their largest line.'; }
+      if (d.id === 'what' && dealsM && !noHalves) note = 'Move: the line’s share of deals in the second half of the window against the first half. Deals are counted under their largest line.'; }
     if (BKQ_VIZ2 && X.thin) how = '';   /* no chart, so nothing to explain */
     link = d.id === 'what' ? ledgerLink() : d.id === 'how' ? goTo('Lifetime value in CLV ›', 'revenue', 'CLV') : goTo('Discounts in Pricing ›', 'deals', 'Pricing');
   }
@@ -63175,14 +63178,15 @@ function bkqPareto(R, t) {
 /* ── v7.9 · the five questions, redrawn (15 Dec 2026). BKQ_VIZ2 false: every chart and the card head as they were in v7.8.
    What changed, and why:
    Q1–Q3  The 100% columns gave a $50K quarter the height of a $3M one, and with three or four deals a quarter the mix read as noise.
-          Now two bars compare the mix in the first half of the window with the second (what the answer line and the Move column
-          talk about), and the quarters below are drawn in dollars (or deals) on one scale, with a 2px gap between the parts.
+          Now the quarters are drawn in dollars (or deals) on one scale, with gridlines and a 2px gap between the parts.
+          v7.10: the first half of the window against the second is off (BKQ_HALVES): two unequal, arbitrary spans, the second
+          with an unfinished quarter. Off, it takes with it the two bars and brackets, the 'went from … to …' sentence and Q1's Move column.
    Q4     The bridge: rises first, then falls; narrower bars joined at the running total; the change in percent on the last total.
    Q5     The Pareto had two scales. Now one bar is the window, a block a deal, with the half-way point marked, and the deals
           below are on one dollar scale.
    Card   The question is in the tab above, so the card opens on its answer. A row of the table, a key entry or a mark under the
           pointer picks out the same series (or deal) everywhere in the card. ── */
-function bkqNice(hi) { if (!(hi > 0)) return 1; const p = Math.pow(10, Math.floor(Math.log10(hi))), m = hi / p; return ([1, 1.2, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10].find(s => m <= s * 1.0001) || 10) * p; }
+function bkqNice(hi) { if (!(hi > 0)) return 1; const p = Math.pow(10, Math.floor(Math.log10(hi))), m = hi / p; return ([1, 1.2, 1.5, 2, 3, 4, 5, 6, 8, 10].find(s => m <= s * 1.0001) || 10) * p; }   /* no 2.5: its half-way label would round ($1.25M shown as $1.3M) */
 /* a mark, a key entry or a table row under the pointer: its series (data-c) is picked out across the card */
 function bkqLink(card) {
   const set = c => { let inChart = false; card.querySelectorAll('[data-c]').forEach(e => { const on = c != null && e.getAttribute('data-c') === c; e.classList.toggle('hl', on); if (on && e.closest('.bkq-chart')) inChart = true; }); card.classList.toggle('hl', inChart); };
@@ -63203,7 +63207,7 @@ function bkqCols2(X, cutD, mode, label) {
   const E = pl2E, fm = finMoney, Q = mode === 'n' ? cutD.QN : cutD.QV, cats = cutD.cats, n = X.ks.length, last = X.ks[n - 1];
   const f = v => (mode === 'n' ? _pl(Math.round(v), 'deal') : fm(v)), val = (k, c) => Math.max(0, (Q.get(k) || new Map()).get(c) || 0);
   const tots = X.ks.map(k => cats.reduce((s, [c]) => s + val(k, c), 0)), hi = Math.max(1e-9, ...tots), top = mode === 'n' ? Math.max(2, Math.ceil(hi / 2) * 2) : bkqNice(hi);
-  const half = Math.floor(n / 2), parts = half >= 2 && cats.length > 1 ? [['First half', X.ks.slice(0, half)], ['Second half', X.ks.slice(half)]] : [];   /* one series has no mix to compare */
+  const half = Math.floor(n / 2), parts = BKQ_HALVES && half >= 2 && cats.length > 1 ? [['First half', X.ks.slice(0, half)], ['Second half', X.ks.slice(half)]] : [];   /* one series has no mix to compare */
   const halves = parts.length ? E('div', 'bkq-hf', [].concat(...parts.map(([nm, ks]) => { const t = ks.reduce((s, k) => s + cats.reduce((a, [c]) => a + val(k, c), 0), 0);
     const bar = E('div', 'bkq-hfb', t > 0 ? cats.map(([c, color], j) => { const v = ks.reduce((s, k) => s + val(k, c), 0); if (!v) return null;
       const seg = E('i', null, [E('span', null, [E('em', null, c), E('b', null, bk4Pct(v / t * 100))])], { style: `flex-grow:${(v / t * 1000).toFixed(1)};background:${color}`, 'data-c': String(j) });
@@ -63218,7 +63222,7 @@ function bkqCols2(X, cutD, mode, label) {
   const brackets = parts.length ? E('div', 'bkq-hb2', [E('span', null, 'First half', { style: `flex:0 0 calc((100% + ${gap}px) * ${(half / n).toFixed(5)} - ${gap}px)` }), E('span', null, 'Second half')], { 'aria-hidden': 'true' }) : null;
   const qls = E('div', 'bkq-qls v2', X.ks.map((k, i) => { const l = bkqQLab(k, i); if (k === last) l.append(E('small', null, 'so far')); return l; }), { 'aria-hidden': 'true' });
   const key = E('div', 'bkq-key', cats.map(([c, col], j) => E('span', null, [E('i', null, null, { style: `background:${col}` }), c], { 'data-c': String(j) })));
-  const root = E('div', 'bkq-chart v2', [halves, halves ? E('span', 'bkq-phk', `${mode === 'n' ? 'Deals' : 'Booked value'}, each quarter`) : null, brackets,
+  const root = E('div', 'bkq-chart v2' + (halves ? '' : ' solo'), [halves, halves ? E('span', 'bkq-phk', `${mode === 'n' ? 'Deals' : 'Booked value'}, each quarter`) : null, brackets,
     E('div', 'bkq-cols v2', [...grid, ...cols], { role: 'img', 'aria-label': label }), qls, cats.length > 1 ? key : null].filter(Boolean), { style: `--g:${gap}px` });
   requestAnimationFrame(() => bkqFitHalves(root));
   return root;

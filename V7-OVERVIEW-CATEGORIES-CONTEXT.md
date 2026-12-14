@@ -1,13 +1,13 @@
 # Sentinel v7: Overview account health categories and the account health panel, merge context
 
 For Ankur (and his Claude), to merge Ayushman's account health work into the main mockup.
-File: `sentinel-mockup-dev-v7.html`. Workbook: `c360-registers.xlsx` beside it. Written 14 Dec 2026, updated the same day for the panel (v7.5 to v7.8) and on 15 Dec for the Bookings questions (v7.9).
+File: `sentinel-mockup-dev-v7.html`. Workbook: `c360-registers.xlsx` beside it. Written 14 Dec 2026, updated the same day for the panel (v7.5 to v7.8) and on 15 Dec for the Bookings questions (v7.9, v7.10).
 
 There are three pieces of work, in this order:
 
 1. **The Overview categories** (v7.2 to v7.4): the six health categories and how the status is set.
 2. **The account health panel** (v7.5 to v7.8): a compact row on every tab that shows where the account stands and how that tab moves the score.
-3. **The Bookings questions, redrawn** (v7.9): the five question cards on Revenue › Bookings (Question-led layout). It is separate from the health work; section 3 below.
+3. **The Bookings questions, redrawn** (v7.9, v7.10): the five question cards on Revenue › Bookings (Question-led layout). It is separate from the health work; section 3 below.
 
 ## 1. The Overview categories
 
@@ -82,20 +82,22 @@ Every scored measure belongs to exactly one tab (checked). Lifetime value has no
 | Every other tab | the `renderPanel` wrapper that follows `ahpPanel`; it inserts the panel after `.viewtabs`, and skips a page that already has one |
 | Styles | the `.ahp*` rules at the end of the main style block, before the `@media (max-width: 900px) { #panel .ahp-body … }` line. `#panel .ahp` carries its own Everpure colour tokens so it also draws on the older theme (Company), and `html[data-theme="everpure"] #panel > .ahp` lifts the 1104px content cap so it matches the sub-tab line |
 
-## 3. Bookings, the five questions redrawn (v7.9)
+## 3. Bookings, the five questions redrawn (v7.9, v7.10)
 
-Only the drawing changed; the figures, the answer sentences, the tables and the CSV exports are as they were.
+The figures are as they were. The drawing changed, and in v7.10 the first-half-against-second-half comparison was taken out of Q1 to Q3 (see below).
 
 | Question | Before | Now | Why |
 |---|---|---|---|
-| Q1 What are they buying, Q2 How are they buying, Q3 Who brings the deals | Q1 and Q3: columns that each fill 100% of their quarter. Q2: stacked dollars, no scale | Two bars compare the mix in the first half of the window with the second; below them each quarter in dollars (or deals) on one scale with gridlines, and a 2px gap between the parts | A $50K quarter stood as tall as a $3M one, and with three or four deals a quarter the mix read as noise. The answer line and the Move column talk about the two halves, which the chart did not show |
+| Q1 What are they buying, Q2 How are they buying, Q3 Who brings the deals | Q1 and Q3: columns that each fill 100% of their quarter. Q2: stacked dollars, no scale | Each quarter in dollars (or deals) on one scale with gridlines, and a 2px gap between the parts | A $50K quarter stood as tall as a $3M one, and with three or four deals a quarter the mix read as noise |
 | Q4 Where is the growth coming from | A bridge with wide bars in register order | Rises first, then falls, largest first; narrower bars joined at the running total; the change in percent on the last total | Reads left to right as one sum |
 | Q5 How much rests on a few deals | A Pareto: deal bars on a dollar scale and a running-share line on a percent scale | One bar is the window and a block is a deal, with the half-way point marked ("half of the $11M sits in the 10 largest deals"); below it the deals on one dollar scale | Two scales on one chart invite reading the line against the wrong axis |
 | The card | The tab's label and question repeated inside the card, then the answer | The card opens on the answer (first sentence as the heading, the rest under it). A table row, a key entry or a mark under the pointer picks out the same series or deal everywhere in the card | The question is already in the tab directly above |
 
-Also: in Deals mode the Move column of Q1 now follows deals, not value, so it agrees with the chart beside it. A question with one series only (every dollar through direct sales) skips the two half bars and the key. The thin state (fewer than 4 deals) and the no-history state of Q4 are unchanged.
+**The first half of the window against the second is off (v7.10, Ayushman's call).** v7 as received said "X went from 16% in the first half of the window to 0% in the second" and carried a Move column in Q1; v7.9 added two bars that drew that comparison. It does not hold up: the halves are not a fiscal period, they are unequal (6 quarters against 7 in a 36-month window), and the second includes an unfinished quarter. With `BKQ_HALVES = false` the cards drop the two bars and their brackets, the "went from … to …" sentence and the Move column. If a comparison over time is wanted later, fiscal years or the last 12 months against the 12 before are the sound cuts.
 
-- Switch: `BKQ_VIZ2 = false` draws everything as in v7.8.
+Also: a question with one series only (every dollar through direct sales) shows no key. The thin state (fewer than 4 deals) and the no-history state of Q4 are unchanged.
+
+- Switches: `BKQ_VIZ2 = false` draws everything as in v7.8 (half comparison included, as received). `BKQ_HALVES = true` brings the half comparison back into the redrawn cards, as in v7.9.
 - Code: `bkqNice`, `bkqLink`, `bkqFitHalves`, `bkqCols2`, `bkqBridge2`, `bkqConc`, placed just before `bkqRail`; the old `bkqCols`, `bkqBridge` and `bkqPareto` are kept. The branches are in `bkqCard` and `bkqShell` (search `BKQ_VIZ2`).
 - Styles: `v7.9 · Bookings, the five questions redrawn`, after the last `.bkq-pls` rule; everything hangs off `.v2`.
 - Colours are the app's own for each product line, way of buying and source; none were changed.
@@ -151,7 +153,8 @@ Also: in Deals mode the Move column of Q1 now follows deals, not value, so it ag
 | `9f7c935` | v7.6 Bookings: the account health panel above the KPI strip |
 | `d85218d` | v7.7 the panel on every tab |
 | `318a53c` | v7.8 panel wording, and this note brought up to date |
-| latest (`git log --oneline`) | v7.9 Bookings, the five questions redrawn |
+| `017345c` | v7.9 Bookings, the five questions redrawn |
+| latest (`git log --oneline`) | v7.10 Bookings, the first-half/second-half comparison off |
 
 To merge, take `git diff 6cf69fc HEAD` (the v7.1 pair cancels out). `git revert <commit>` undoes any single step; reverting `d85218d` removes the panel from every tab except Bookings, and `AHP.on = false` removes it everywhere without touching the code. `BKQ_VIZ2 = false` restores the v7.8 drawing of the Bookings questions.
 
