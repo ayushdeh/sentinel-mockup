@@ -1,13 +1,20 @@
-# Sentinel v7: Overview account health categories, merge context
+# Sentinel v7: Overview account health categories and the account health panel, merge context
 
-For Ankur (and his Claude), to merge Ayushman's Overview category work into the main mockup.
-File: `sentinel-mockup-dev-v7.html`. Workbook: `c360-registers.xlsx` beside it. Written 14 Dec 2026.
+For Ankur (and his Claude), to merge Ayushman's account health work into the main mockup.
+File: `sentinel-mockup-dev-v7.html`. Workbook: `c360-registers.xlsx` beside it. Written 14 Dec 2026, updated the same day for the panel (v7.5 to v7.8).
 
-## What changed, in one paragraph
+There are two pieces of work, in this order:
+
+1. **The Overview categories** (v7.2 to v7.4): the six health categories and how the status is set.
+2. **The account health panel** (v7.5 to v7.8): a compact row on every tab that shows where the account stands and how that tab moves the score.
+
+## 1. The Overview categories
+
+### What changed, in one paragraph
 
 The Overview layout is unchanged (the v10 page: score, radar, category table, What to watch, four tiles, About). What changed is the set of six health categories and how the status is set. Profit moved out of the score into **Value** (shown in How this is judged and on the Present slides; the on-page strip is off), **Adoption** and **Relationship** are new, **Footprint** is renamed **Install base**, Retention is narrowed to renewals, and a **money gate** makes an account At risk when renewals are at risk, whatever its average.
 
-## The categories
+### The categories
 
 | Category | Scored measures | Context (not scored) |
 |---|---|---|
@@ -21,7 +28,7 @@ The Overview layout is unchanged (the v10 page: score, radar, category table, Wh
 
 Detractors is still computed but not shown.
 
-## Decisions and why
+### Decisions and why
 
 1. **Health is what the account does; value is what it is worth.** Profit lifted profitable-but-leaving accounts (Sample Account 01: Profit 83 pulled a 38 Retention up to 61 Watch).
 2. **Satisfaction was too thin for a sixth of the score.** It was three views of one survey stream, often with too few responses. Relationship adds who we know and how often we meet them, from the contacts and interactions sheets.
@@ -30,7 +37,51 @@ Detractors is still computed but not shown.
 5. **Money gate:** when Retention is At risk and renewals are lapsed or unquoted, the account is At risk. A plain average let $3M at stake read Watch (Kentworth Group, 59).
 6. **Scoring rules are otherwise unchanged:** 100 / 50 / 0 a measure, a category needs 2 scored measures, the account score is the mean of the scored categories, bands under 55 / 55–69 / 70+.
 
-## Where it lives (search for these; line numbers shift)
+## 2. The account health panel on every tab
+
+### What it is
+
+One row directly under a tab's sub-tab line and above its KPI strip: the account's score and status, the categories this tab feeds, and this tab's weakest scored measures as chips. Anything that does not fit on the one line goes into a "+N more" button. A toggle opens the detail in three columns:
+
+1. **Account health, by category:** the six categories with their scores, this tab's marked, and the money gate when it applies.
+2. **What the tab contributes:** each scored measure the tab owns, with its bands (on track / watch / at risk and the points each gives), its weight in the account score and what the score would be if it moved. A tab with more than two measures gets one line a measure, worst first, and a summary line ("with all on track the account would score 60; with all at risk, 47").
+3. **Also on this tab, not scored here:** context rows, Value rows, and measures read on the tab but scored on another (for example NPS and CSAT are read on Company and scored on Service).
+
+The panel reads everything from `ovxHealth`, which builds the Overview once off-screen, so the panel cannot disagree with the Overview. The score button opens the Overview. The open or closed state (`AHP.open`) is carried from tab to tab. Nothing is drawn on the Overview itself or on the contact page.
+
+### Which tab owns which measures
+
+A tab owns the scored measures whose next step in `OVX_STEPS` opens that section (and that view, for the keys that name one).
+
+| Tab (key in `AHP_TABS`) | Feeds | Scored measures it owns |
+|---|---|---|
+| Revenue › Bookings (`revenue/Bookings`) | Growth | Bookings 12 months |
+| Revenue › Renewals (`revenue/Renewals`) | Retention | Renewals without a quote, renewals lapsed |
+| Revenue › CLV (`revenue/CLV`) | Nothing: CLV is Value | None (net margin is Value) |
+| Deals, all four views (`deals`) | Growth | Pipeline coverage, advanced-stage pipeline, white space, deals that went nowhere |
+| Install base, all four views (`install-base`) | Retention, Adoption, Install base | Support coverage, feature adoption, Fusion, SafeMode, run-out, capacity in use, array load, arrays reporting, software in support |
+| Service (`service`) | Support, Relationship | SLA, open Sev 1/2, escalations, case growth, NPS, CSAT |
+| Company (`company`) | Relationship | Executive sponsor, buying roles, meetings |
+
+Every scored measure belongs to exactly one tab (checked). Lifetime value has no next step; it shows as context on CLV.
+
+### How to turn it off or change it
+
+- `AHP.on = false` removes the panel from every tab.
+- `AHP_TABS` sets each tab's name, its context rows (`ctx`) and the measures read there but scored elsewhere (`also`: id and a note). Add a key there and the panel appears on that tab.
+- `ovxScore(T, money)` is a pure function, so the "if it moved" scores are recalculated, not stored.
+
+### Where it lives (search for these; line numbers shift)
+
+| What | Anchor |
+|---|---|
+| Reading the account's health from any tab | `ovxHealth`, `ovxRuleMap`, `ovxHealthOf` (cached per account and as-of date in `window.__ovxHealthCache`; about 100 ms the first time) |
+| The panel, its tab table and the flag | `const AHP`, `AHP_TABS`, `ahpTab`, `ahpPanel`, placed just before `ovxVerify10` |
+| Bookings placement | `ahpPanel(A, 'revenue', 'Bookings')` before `bkWindowBand` in `bk4Page` and `bkqPage`, and before `if (BK_V2) bkWindowBand(…)` in the older `revBookings` |
+| Every other tab | the `renderPanel` wrapper that follows `ahpPanel`; it inserts the panel after `.viewtabs`, and skips a page that already has one |
+| Styles | the `.ahp*` rules at the end of the main style block, before the `@media (max-width: 900px) { #panel .ahp-body … }` line. `#panel .ahp` carries its own Everpure colour tokens so it also draws on the older theme (Company), and `html[data-theme="everpure"] #panel > .ahp` lifts the 1104px content cap so it matches the sub-tab line |
+
+## Where the Overview work lives (search for these; line numbers shift)
 
 | What | Anchor |
 |---|---|
@@ -47,21 +98,24 @@ Detractors is still computed but not shown.
 
 ## Switches
 
-- `OVX_RECUT = false` brings back the old six (Growth, Profit, Footprint, Support, Retention, Satisfaction) everywhere.
+- `OVX_RECUT = false` brings back the old six (Growth, Profit, Footprint, Support, Retention, Satisfaction) everywhere. The panel follows, because it reads the categories from the Overview.
 - `OVX_GATE = false` lets the status follow the score alone.
 - `OVX_VALUE_STRIP = true` shows the Value strip under the health card (removed at Ayushman's request: it repeated the Lifetime value tile).
+- `AHP.on = false` removes the account health panel from every tab.
 
 ## Provisional, needs sign-off (George)
 
 - Bands for the new measures: renewals lapsed (any = at risk), arrays reporting (90% / 70%), software in support (95% / 85%), executive sponsor (named, not negative, contact within 180 days), buying roles (all 4 / 3 / 2 or fewer), meetings (3+ and not halved / 1–2 / none).
 - The money gate rule itself.
 - Whether Detractors should come back.
+- How much one measure is worth. Each measure is worth 100 ÷ (measures in its category) ÷ (scored categories) points of the account score, so Bookings 12 months is up to 3 points and a measure in a two-measure category is worth more. The panel prints this on every tab, so the sign-off should look at it there.
 
 ## Data notes
 
 - Contacts and meetings are measured to the latest interaction on record, not to the as-of date, because the interaction data stops about 90 days before 14 Nov 2026.
 - The Relationship list in What to watch shows contact names from the workbook.
 - `c360-registers-scrubbed.xlsx` is not fully scrubbed: `company.what_they_do` still names real customers. The workbook is kept out of git.
+- Deals › Win/loss logs a console error for Sample Account 01 (`wl2:section: Cannot read properties of undefined (reading 'v')`, from `wl2WhySay`). It is in v7 as received and is not touched by this work.
 
 ## History (local git in the Sentinel folder)
 
@@ -72,10 +126,15 @@ Detractors is still computed but not shown.
 | `28061d5` | Revert of v7.1 |
 | `d1743c7` | v7.2 categories recut, Value strip, money gate |
 | `8f957a4` | v7.3 rules panel, Relationship in What to watch, Present wording |
-| (next) | v7.4 Value strip removed from the page |
+| `9ddf88c` | v7.3 this note |
+| `f901cd9` | v7.4 Value strip removed from the page |
+| `a79aa9b` | v7.5 `ovxHealth`: the account's health readable from any tab |
+| `9f7c935` | v7.6 Bookings: the account health panel above the KPI strip |
+| `d85218d` | v7.7 the panel on every tab |
+| latest (`git log --oneline`) | v7.8 panel wording, and this note brought up to date |
 
-To merge, take `git diff 6cf69fc HEAD` (the v7.1 pair cancels out).
+To merge, take `git diff 6cf69fc HEAD` (the v7.1 pair cancels out). `git revert <commit>` undoes any single step; reverting `d85218d` removes the panel from every tab except Bookings, and `AHP.on = false` removes it everywhere without touching the code.
 
 ## Checks run
 
-Syntax check of the app script. Renders at 1440×900 of Sample Account 01, Kentworth Group (A-0005) and the group (P-RT10): no page errors, `__c360Errors` empty, and the page's own score check (`ovxVerify10`) passes. Both switches were rendered off and restore the earlier behaviour. Present slide 3 fits its 1280×720 frame.
+Syntax check of the app script. Renders at 1440×900 of Sample Account 01 (R-0001), Kentworth Group (A-0005) and the group (P-RT10): no page errors, `__c360Errors` empty, and the page's own score check (`ovxVerify10`) passes. Both Overview switches were rendered off and restore the earlier behaviour. Present slide 3 fits its 1280×720 frame. The panel was rendered on all 14 tab views for R-0001 and A-0005: exactly one panel on each, after the sub-tab line, on one line, with the open state carried from tab to tab; the only console error is the Win/loss one noted above.

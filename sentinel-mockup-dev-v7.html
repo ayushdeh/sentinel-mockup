@@ -62752,7 +62752,7 @@ function ovxHealth(A) {
   let H = null; try { H = X ? ovxHealthOf(X) : null; } catch (e) { c360Err(e, 'ovx:health'); }
   return (C[key] = H);
 }
-/* ── v7.6 / v7.7 · the account health panel (14 Dec 2026). One row under a tab's sub-tab line, above its KPI strip: where the
+/* ── v7.6 / v7.7 / v7.8 · the account health panel (14 Dec 2026; v7.8 wording only). One row under a tab's sub-tab line, above its KPI strip: where the
    account stands, which categories this tab feeds, and the tab's own scored measures (the weakest three, and how many more). It
    opens to three columns: the six categories (this tab's marked); what the tab contributes (each measure with its bands, its weight
    in the score and what the score would be if it moved; one line a measure when the tab owns more than two); and what else is
@@ -62781,7 +62781,7 @@ function ahpPanel(A, sec, view) {
   const value = mine.filter(id => !catOf(id) && inValue(id)), ctx = (tab.ctx || []).filter(id => H.rows[id]);
   const feeds = H.cats.filter(c => scored.some(id => catOf(id) === c)), nSc = H.cats.filter(c => c.score != null).length;
   const nameOf = id => H.rows[id].nm || (RM[id] && RM[id].nm) || id, openOv = () => hmOpenView(A, 'overview');
-  const weight = c => c && c.score != null && c.judged && nSc ? 100 / c.judged / nSc : null, pts = w => `${w < 1.5 ? w.toFixed(1) : Math.round(w)} points`;
+  const weight = c => c && c.score != null && c.judged && nSc ? 100 / c.judged / nSc : null, pts = w => { const n = Number(w < 1.5 ? w.toFixed(1) : Math.round(w)); return n + (n === 1 ? ' point' : ' points'); };
   const alt = T2 => ovxScore(Object.assign({}, H.T, T2), H.money), say = x => x.score == null ? 'not be scored' : x.status !== H.status ? `score ${x.score} (${low(tn(x.status))})` : `score ${x.score}`;
   const short = x => x.score == null ? 'not scored' : `${x.score}${x.status !== H.status ? ' (' + low(tn(x.status)) + ')' : ''}`;
   /* the row */
@@ -62807,7 +62807,7 @@ function ahpPanel(A, sec, view) {
     H.gate ? E('p', 'ahp-note gate', `At risk because ${finMoney(H.gate.v)} of renewals are lapsed or unquoted; the score alone would read ${low(tn(H.gate.from))}.`) : null].filter(Boolean));
   /* 2: what this tab contributes */
   const liveIds = scored.filter(id => LIVE.includes(H.rows[id].t)), all = t => alt(Object.fromEntries(liveIds.map(id => [id, t])));
-  const lead = liveIds.length > 1 ? E('p', 'ahp-w8 ahp-lead', [`${_pl(liveIds.length, 'scored measure')} here with data. With all of them on track the account would `, E('b', null, say(all('good'))), '; with all at risk it would ', E('b', null, say(all('bad'))), '.']) : null;
+  const lead = liveIds.length > 1 ? E('p', 'ahp-w8 ahp-lead', [`${liveIds.length} measures on ${tab.name} have data. With all on track the account would `, E('b', null, say(all('good'))), '; with all at risk, it would ', E('b', null, say(all('bad'))), '.']) : null;
   const mBlock = id => { const r = H.rows[id], rule = RM[id] || {}, c = catOf(id), w = weight(c), live = LIVE.includes(r.t), one = t => alt({ [id]: t });
     const what = !live ? 'It has no data yet, so it is not counted.'
       : r.t === 'good' ? `If it slipped to watch, the account would ${say(one('warn'))}; at risk, it would ${say(one('bad'))}.`
@@ -62816,7 +62816,7 @@ function ahpPanel(A, sec, view) {
     return E('div', 'ahp-m', [E('div', 'ahp-mh', [E('i', 'ov5-sh ' + r.t), E('b', null, nameOf(id)), E('span', 'ahp-mv', r.fig)]), r.ac ? E('p', 'ahp-ms', r.ac) : null,
       E('div', 'ahp-bands', [['good', rule.good], ['warn', rule.warn], ['bad', rule.bad]].filter(x => x[1] && x[1] !== '—').map(([t, txt]) => E('div', 'ahp-band' + (r.t === t ? ' on' : ''), [E('i', 'ov5-sh ' + t), E('span', null, tn(t)), E('span', null, txt), E('span', 'p', `${OVX_PTS[t]} points`)]))),
       !live ? null : w == null ? E('p', 'ahp-w8', `${c.k} is not scored yet: too little data.`)
-        : E('p', 'ahp-w8', ['It is ', E('b', null, `1 of the ${c.judged} scored measures in ${c.k}`), `, and ${c.k} is 1 of the ${nSc} scored categories: worth up to `, E('b', null, pts(w)), ' of the account score.']),
+        : E('p', 'ahp-w8', ['It is ', E('b', null, c.judged === 1 ? `the only scored measure in ${c.k}` : `1 of ${c.judged} scored measures in ${c.k}`), `, and ${c.k} is ${nSc === 1 ? 'the only scored category' : '1 of ' + nSc + ' scored categories'}. It can move the account score by up to `, E('b', null, pts(w)), '.']),
       E('p', 'ahp-w8', what)].filter(Boolean)); };
   /* one line a measure, when the tab owns more than two: its status and band, its category, its weight, and the score if it moved */
   const cRow = id => { const r = H.rows[id], rule = RM[id] || {}, c = catOf(id), w = weight(c), live = LIVE.includes(r.t);
