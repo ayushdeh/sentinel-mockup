@@ -20406,6 +20406,109 @@ html[data-theme] #panel .ov10-mo .ov10-md:focus, #panel .ov10-mo .ov10-md:focus 
 #panel .bkq-gl.z em { top: -9px; }
 #panel .bkq-pls { margin: 0 52px; }
 @media (max-width: 760px) { #panel .bkq-cols, #panel .bkq-bridge, #panel .bkq-par { min-height: 170px; } #panel .bkq-par { margin: 0 40px; } #panel .bkq-pls { margin: 0 40px; } }
+/* ════ v7.1 · Overview, the executive first screen (OV12, 14 Dec 2026). Read top down: who the account is, the verdict, the money,
+   then health by category beside the next steps. Scale: 12.5 notes · 13 labels · 14 body · 15 row names · 17 card titles ·
+   20 the verdict · 26 money · 44 the score. Status colour only on status (the shape, the bar, the verdict's tint); figures in ink.
+   The rows carry the v7 hooks (ov10-sr, ov10-sn, ov10-sv, ov10-hs, ov10-hw, ov10-tot) so the page can still check itself; their
+   own styles are cleared here and set again. ════ */
+#panel .ov12 { --warn-text: #8A6A1F; --good-text: #2A7468; --block-text: #B8343B; display: grid; gap: 12px; min-width: 0; font: 400 14px/1.45 var(--font-sans); color: var(--ink); }
+#panel .ov12 button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+/* who: segment, industry and region; the account team; Present */
+#panel .ov12-id { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; }
+#panel .ov12-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-right: auto; }
+#panel .ov12-tags span { padding: 5px 11px; border-radius: 999px; background: var(--hover, #EFEDE8); font: 400 13px/1.2 var(--font-sans); color: var(--ink-2); }
+#panel .ov12-team { display: flex; flex-wrap: wrap; gap: 6px 24px; }
+#panel .ov12-pp { display: inline-flex; align-items: center; gap: 8px; }
+#panel .ov12-pp > i { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--ink); color: #fff; font: 600 10.5px/1 var(--font-sans); font-style: normal; letter-spacing: .02em; }
+#panel .ov12-pp > span { display: flex; flex-direction: column; font: 400 12.5px/1.25 var(--font-sans); color: var(--ink-3); }
+#panel .ov12-pp b { font: 600 14px/1.25 var(--font-sans); color: var(--ink); }
+#panel .ov12-pp.nr > i { background: color-mix(in srgb, var(--ink) 12%, transparent); color: var(--ink-3); } #panel .ov12-pp.nr b { font-weight: 400; color: var(--ink-3); }
+#panel .ov12 .ov10-present { display: inline-flex; align-items: center; gap: 8px; padding: 8px 15px; border: 0; border-radius: 999px; background: var(--ink); color: var(--paper, #fff); font: 600 13px/1 var(--font-sans); cursor: pointer; }
+#panel .ov12 .ov10-present .ic { font-size: 9px; transform: translateY(-.5px); } #panel .ov12 .ov10-present:hover { opacity: .88; }
+/* the verdict, and the money under it, in one frame */
+#panel .ov12-lead { border: 1px solid var(--hair); border-radius: 14px; background: var(--paper, #fff); overflow: hidden; }
+#panel .ov12-v { display: grid; grid-template-columns: auto minmax(0, 1fr); }
+#panel .ov12-vs { display: flex; flex-direction: column; justify-content: center; gap: 5px; min-width: 200px; padding: 11px 30px 11px 22px; background: color-mix(in srgb, var(--hair) 32%, var(--paper, #fff)); }
+#panel .ov12-lead[data-tone="bad"] .ov12-vs { background: color-mix(in srgb, var(--block) 10%, var(--paper, #fff)); }
+#panel .ov12-lead[data-tone="warn"] .ov12-vs { background: color-mix(in srgb, var(--warn) 20%, var(--paper, #fff)); }
+#panel .ov12-lead[data-tone="good"] .ov12-vs { background: color-mix(in srgb, var(--good) 13%, var(--paper, #fff)); }
+#panel .ov12 .ov12-vw { all: unset; display: inline-flex; align-items: center; gap: 10px; font: 700 24px/1.1 var(--font-sans); letter-spacing: -.015em; color: var(--ink); white-space: nowrap; }
+#panel .ov12 .ov12-vw.bad { color: var(--block-text); } #panel .ov12 .ov12-vw.warn { color: var(--warn-text); } #panel .ov12 .ov12-vw.good { color: var(--good-text); }
+#panel .ov12 .ov12-vw .ov5-sh { width: 13px; height: 13px; } #panel .ov12 .ov12-vw .ov5-sh.warn { width: 12px; height: 12px; }
+#panel .ov12-vd { font: 400 13px/1.3 var(--font-sans); color: var(--ink-2); white-space: nowrap; }
+#panel .ov12-vd b { font-weight: 600; color: var(--ink); } #panel .ov12-vd b.dn { color: var(--block-text); } #panel .ov12-vd b.up { color: var(--good-text); }
+#panel .ov12-vt { margin: 0; align-self: center; padding: 11px 24px; font: 400 20px/1.35 var(--font-sans); letter-spacing: -.01em; color: var(--ink); }
+#panel .ov12-vt b { font-weight: 700; }
+#panel .ov12-kpis { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-top: 1px solid var(--hair); }
+#panel .ov12 .ov12-kpi { all: unset; box-sizing: border-box; display: flex; flex-direction: column; gap: 3px; min-width: 0; padding: 11px 16px 12px 22px; border-left: 1px solid var(--hair); cursor: pointer; }
+#panel .ov12 .ov12-kpi:first-child { border-left: 0; }
+#panel .ov12 .ov12-kpi:hover { background: color-mix(in srgb, var(--ink) 3%, transparent); }
+#panel .ov12 .ov12-kpi:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; }
+#panel .ov12-kk { font: 400 13px/1.3 var(--font-sans); color: var(--ink-3); }
+#panel .ov12-kv { display: flex; align-items: baseline; gap: 9px; font: 700 26px/1.12 var(--font-sans); letter-spacing: -.02em; color: var(--ink); }
+#panel .ov12-kpi.stake .ov12-kv { color: var(--block-text); }
+#panel .ov12-kd { font: 600 13px/1.2 var(--font-sans); letter-spacing: 0; color: var(--ink-3); } #panel .ov12-kd.up { color: var(--good-text); } #panel .ov12-kd.dn { color: var(--block-text); }
+#panel .ov12-ks { font: 400 12.5px/1.35 var(--font-sans); color: var(--ink-2); }
+/* health beside the next steps */
+#panel .ov12-main { display: grid; grid-template-columns: minmax(0, 1.72fr) minmax(0, 1fr); gap: 12px; align-items: stretch; }
+#panel .ov12-card { display: flex; flex-direction: column; min-width: 0; padding: 14px 22px 12px; border: 1px solid var(--hair); border-radius: 14px; background: var(--paper, #fff); }
+#panel .ov12-ch { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 10px; }
+#panel .ov12-ch h3 { margin: 0; font: 600 17px/1.25 var(--font-sans); letter-spacing: -.01em; color: var(--ink); }
+#panel .ov12-ch p { margin: 2px 0 0; font: 400 13px/1.35 var(--font-sans); color: var(--ink-3); }
+#panel .ov12-sc { display: flex; align-items: flex-end; gap: 18px; }
+#panel .ov12-s1 { display: inline-flex; align-items: baseline; gap: 7px; }
+#panel .ov12 .ov12-score { all: unset; font: 700 44px/.86 var(--font-sans); letter-spacing: -.035em; color: var(--ink); }
+#panel .ov12-of { font: 400 13px/1 var(--font-sans); color: var(--ink-3); }
+#panel .ov12-s2 { display: inline-flex; flex-direction: column; gap: 2px; }
+#panel .ov12-spark { display: block; width: 132px; height: 34px; overflow: visible; }
+#panel .ov12-spark .l { fill: none; stroke: var(--ink-3); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+#panel .ov12-spark .a { fill: var(--ink-3); opacity: .1; }
+#panel .ov12-spark .p { fill: var(--ink); stroke: var(--paper, #fff); stroke-width: 2; }
+#panel .ov12-sl { display: flex; justify-content: space-between; font: 400 11.5px/1 var(--font-sans); color: var(--ink-3); }
+#panel .ov12-rh { display: grid; grid-template-columns: 132px minmax(110px, 1fr) 30px 84px minmax(0, 1.35fr); column-gap: 14px; align-items: end; padding-bottom: 7px; border-bottom: 1px solid var(--hair-strong); font: 400 12.5px/1.2 var(--font-sans); color: var(--ink-3); white-space: nowrap; }
+#panel .ov12-rh span:nth-child(2) { grid-column: span 2; }
+#panel .ov12 .ov12-row { all: unset; box-sizing: border-box; display: grid; grid-template-columns: 132px minmax(110px, 1fr) 30px 84px minmax(0, 1.35fr); column-gap: 14px; align-items: center; width: 100%; min-height: 44px; padding: 4px 0; border-bottom: 1px solid var(--hair); cursor: pointer; }
+#panel .ov12 .ov12-row:hover { background: color-mix(in srgb, var(--ink) 3%, transparent); }
+#panel .ov12 .ov12-row:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; }
+#panel .ov12 .ov12-row .ov12-rn { all: unset; display: flex; align-items: center; gap: 10px; min-width: 0; }
+#panel .ov12 .ov12-row .ov12-rn b { font: 600 15px/1.25 var(--font-sans); color: var(--ink); }
+#panel .ov12-bar { position: relative; height: 8px; border-radius: 999px; background: color-mix(in srgb, var(--ink) 9%, transparent); }
+#panel .ov12-row[data-tone="bad"] .ov12-bar { background: color-mix(in srgb, var(--block) 16%, var(--paper, #fff)); }
+#panel .ov12-row[data-tone="warn"] .ov12-bar { background: color-mix(in srgb, var(--warn) 28%, var(--paper, #fff)); }
+#panel .ov12-row[data-tone="good"] .ov12-bar { background: color-mix(in srgb, var(--good) 18%, var(--paper, #fff)); }
+#panel .ov12-fill { position: absolute; left: 0; top: 0; bottom: 0; min-width: 8px; border-radius: 999px; background: var(--hair-strong); }
+#panel .ov12-fill.bad { background: var(--block); } #panel .ov12-fill.warn { background: var(--warn); } #panel .ov12-fill.good { background: var(--good); }
+#panel .ov12-med { position: absolute; top: -5px; bottom: -5px; width: 2px; margin-left: -1px; border-radius: 1px; background: var(--ink); box-shadow: 0 0 0 2px var(--paper, #fff); }
+#panel .ov12 .ov12-row .ov12-rv { all: unset; font: 700 17px/1 var(--font-sans); letter-spacing: -.01em; color: var(--ink); text-align: right; font-variant-numeric: tabular-nums; }
+#panel .ov12-rd { font: 600 13px/1 var(--font-sans); font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--ink-3); }
+#panel .ov12-rd.dn { color: var(--block-text); } #panel .ov12-rd.up { color: var(--good-text); }
+#panel .ov12-rf { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+#panel .ov12-rf span { font: 400 14px/1.3 var(--font-sans); color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#panel .ov12-rf em { font: 400 12.5px/1.3 var(--font-sans); font-style: normal; color: var(--ink-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#panel .ov12-rf.ok span { color: var(--ink-3); }
+#panel .ov12 .ov12-avg { all: unset; display: block; margin-top: 10px; font: 400 12.5px/1.45 var(--font-sans); color: var(--ink-3); }
+#panel .ov12 .ov12-avg .ov10-sv, #panel .ov12 .ov12-avg .ov10-tn { all: unset; }
+#panel .ov12 .ov12-avg .ov10-sv { font-weight: 600; color: var(--ink-2); }
+#panel .ov12-mk { display: inline-block; width: 2px; height: 11px; margin: 0 6px 0 2px; background: var(--ink); vertical-align: -1px; }
+#panel .ov12-steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+#panel .ov12-steps li { border-top: 1px solid var(--hair); } #panel .ov12-steps li:first-child { border-top-color: var(--hair-strong); }
+#panel .ov12 .ov12-step { all: unset; box-sizing: border-box; display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; column-gap: 12px; align-items: start; width: 100%; padding: 13px 0 14px; cursor: pointer; }
+#panel .ov12 .ov12-step:hover { background: color-mix(in srgb, var(--ink) 3%, transparent); } #panel .ov12 .ov12-step:hover .ov12-sb b { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--hair-strong); }
+#panel .ov12 .ov12-step:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; }
+#panel .ov12-sn { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; border: 1.5px solid var(--ink); box-sizing: border-box; font: 700 13px/1 var(--font-sans); color: var(--ink); }
+#panel .ov12-steps li:first-child .ov12-sn { background: var(--ink); color: var(--paper, #fff); }
+#panel .ov12-sb { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+#panel .ov12-sb b { font: 600 15px/1.3 var(--font-sans); color: var(--ink); }
+#panel .ov12-sm { font: 400 13px/1.35 var(--font-sans); color: var(--ink-2); }
+#panel .ov12-sm .now { font-weight: 600; color: var(--block-text); }
+#panel .ov12-sa { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; padding-top: 1px; }
+#panel .ov12-sa b { font: 700 17px/1.2 var(--font-sans); letter-spacing: -.01em; color: var(--block-text); }
+#panel .ov12-sa span { font: 400 12.5px/1.2 var(--font-sans); color: var(--ink-3); }
+#panel .ov12-none { margin: 0; padding: 14px 0; border-top: 1px solid var(--hair-strong); font: 400 14px/1.4 var(--font-sans); color: var(--ink-3); }
+#panel .ov12 .ov12-all { align-self: flex-start; margin-top: auto; padding-top: 12px; font-size: 13px; }
+#panel .ov12-rest { margin-top: 6px; }
+@media (max-width: 1100px) { #panel .ov12-main { grid-template-columns: minmax(0, 1fr); } #panel .ov12-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } #panel .ov12 .ov12-kpi { border-top: 1px solid var(--hair); } #panel .ov12-v { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 760px) { #panel .ov12-rh { display: none; } #panel .ov12 .ov12-row { grid-template-columns: minmax(0, 1fr) 30px 84px; row-gap: 6px; } #panel .ov12-bar, #panel .ov12-rf { grid-column: 1 / -1; } #panel .ov12-vt { font-size: 17px; } }
 </style>
 </head>
 <body>
@@ -61485,7 +61588,8 @@ function ov5Page(panel, A, R, dims, T0) {
       const own = nx ? { head: nx.head, due: nx.due, detail: nx.detail, fn: nx.fn, who: { Financial: 'am', Operations: 'se', Customer: 'csm' }[d.nx || d.s] || 'am' } : W && W.next ? Object.assign({ fn: go(tab[0], tab[1]), who: 'am' }, W.next) : fromM;
       const step = quiet ? null : own, who = step ? (step.owner || TM[step.who] || TM.am || M.owner || 'Account team') : null;
       const dueS = step ? (step.due === 'now' ? 'Due now' : step.due ? 'Due ' + step.due : 'By ' + qEndS) : '';
-      if (step) STEPS.push({ s: d.s, t: d.t, due: step.due, head: step.head, who, dueS });
+      if (step) STEPS.push({ s: d.s, t: d.t, due: step.due, head: step.head, who, dueS, fn: step.fn || go(tab[0], tab[1]), detail: step.detail || '',
+        amt: (d.wi || d.s) === 'Financial' && W9.atStake ? (W9.lapV ? [W9.lapV, 'lapsed'] : [W9.nqV, 'unquoted']) : null });   /* v7.1: where the step opens and the money behind it, for Do next */
       const nextB = E('button', 'ov10-wx', step ? [E('span', 'h', [E('b', null, 'Next: '), step.head.charAt(0).toLowerCase() + step.head.slice(1), ' →']), E('span', 'm', `${dueS} · ${who}`)] : [E('span', 'h', `Open ${tab[2]} →`)],
         { type: 'button', onclick: e => { e.stopPropagation(); (step && step.fn ? step.fn : go(tab[0], tab[1]))(); } });
       if (step) iaTip(nextB, `${step.detail || step.head} · ${dueS.toLowerCase()} · owner ${who}`);
@@ -61654,7 +61758,10 @@ function ov5Page(panel, A, R, dims, T0) {
     };
     window.__ov11Open = openDeck;
     const aboutC = E('section', 'ov10-card ov10-one ov10-about', [about]), healthC2 = E('section', 'ov10-card ov10-one ov10-hcard', [verdict, E('div', 'ov10-two', [healthB, right])]);
-    const page = E('div', 'ov10' + (OVXN ? ' ovx6' : ''), [aboutC, healthC2, tiles, watch, key, rules, srcP].filter(Boolean));
+    /* v7.1 · the executive first screen (ov12Page); OV12.on false, or a failure in it, draws the layout below as before */
+    const ov12 = OV12.on && OVXN && !window.__ov6Peer ? (() => { try { return ov12Page({ A, acc, M, P10, SEC, overall, ot, peerMed, peerL, myRank, ranked, VERD, W9, STEPS, TM, T0, fm, go, openM, rowFacts, presentB, watch, tiles, aboutC, key, rules, srcP }); } catch (e) { c360Err(e, 'ov12'); return null; } })() : null;
+    const page = ov12 || E('div', 'ov10' + (OVXN ? ' ovx6' : ''), [aboutC, healthC2, tiles, watch, key, rules, srcP].filter(Boolean));
+    if (OVXN && !window.__ov6Peer) ov12Link(key, !!ov12);
     if (OVXN && !window.__ov6Peer) { window.__ovxX = OVXN; const fails = ovxVerify10(OVXN, page); if (window.__ovxLast) window.__ovxLast.verify = fails;   /* phase 6: the page checks itself */
       if (fails.length) { c360Err(new Error('ovx verify: ' + fails.join('; ')), 'ovx:verify'); page.prepend(E('p', 'ovx-fail', `This page failed ${_pl(fails.length, 'of its own checks', 'of its own checks')}: ${fails.slice(0, 3).join('; ')}. Read its figures with care until it is fixed.`)); } }
     return page;
@@ -62508,6 +62615,124 @@ function ovxVerify10(X, root) {
     if (!txt('.ov10-tot .ov10-tn').includes(`average of ${v.length}`)) f.push('the total names another count of categories'); } }
   const wl = [...root.querySelectorAll('.ov10-w1')]; if (wl.length && wl.length !== OVX_CATS.length) f.push('What to watch does not have one row per category');
   return f;
+}
+
+/* ── v7.1 · Overview, the executive first screen (14 Dec 2026). Step 2 of the plan "Overview for a C-level reader".
+   The first screen reads top down as an executive reads it: who the account is, in a line; the verdict (the status, its direction, the
+   money sentence); five money figures; then health as one row a category, weakest first (a bar against the group's median, the change
+   since last quarter, the first measure to fix) beside the three next steps. What to watch, the four figures and About the account
+   follow below, as they were. Every figure comes from the same models and rules as before (ovxSections, ovxScore, the verdict, the
+   steps), and the page still checks itself: ovxVerify10 reads this layout's own rows, which carry its hooks.
+   OV12.on false brings back the Overview as it was, everywhere; the footer's "Previous layout" does the same for the visit.
+   Not real yet: the score's history. The workbook keeps no score by quarter, so the trend line and every "since last quarter" figure
+   are illustrative (ov12Hist draws them from the account id, the same on every visit); the page says so under the rows.
+   OV12_HIST false hides them. ── */
+const OV12 = { on: true };   /* false: the Overview as it was before the executive first screen, everywhere */
+const OV12_HIST = true;      /* false: no trend line and no "since last quarter" figures */
+/* the fiscal quarter `back` quarters before the one T0 falls in (Pure's year starts 1 Feb), as "FY27 Q3" */
+const ov12Q = (T0, back) => { const n = pl4FYOf(T0) * 4 + Math.floor(((new Date(T0).getUTCMonth() + 11) % 12) / 3) - back; return `FY${String(Math.floor(n / 4)).slice(-2)} Q${n % 4 + 1}`; };
+/* illustrative history: a change since last quarter for each scored category (a falling one for a category at risk, a rising one
+   for one on track, on the whole), the account's change as the average of those, and six quarters before that. Seeded by the
+   account id, so a visit never redraws it. Replace with the kept scores when there are some. */
+function ov12Hist(A, secs, overall) {
+  let h = 2166136261; for (const ch of String(A)) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); }
+  const rnd = () => { h ^= h << 13; h ^= h >>> 17; h ^= h << 5; return ((h >>> 0) % 10007) / 10007; };
+  const SPAN = { bad: [-12, -3], warn: [-7, 3], good: [-2, 8] }, cat = {};
+  secs.forEach(d => { if (d.score == null) { cat[d.k] = null; return; } const s = SPAN[d.t] || [-4, 4]; cat[d.k] = Math.max(d.score - 100, Math.min(d.score, Math.round(s[0] + rnd() * (s[1] - s[0])))); });
+  const sc = secs.filter(d => d.score != null);
+  if (overall == null || !sc.length) return { cat, d: null, series: [] };
+  const prev = Math.floor(sc.reduce((t, d) => t + d.score - cat[d.k], 0) / sc.length + 0.5), bias = overall < prev ? 0.38 : overall > prev ? 0.62 : 0.5;
+  const back = [prev]; let v = prev; for (let i = 0; i < 6; i++) { v = Math.max(4, Math.min(98, v + Math.round((rnd() - bias) * 9))); back.push(v); }
+  return { cat, d: overall - prev, series: back.reverse().concat([overall]) };
+}
+/* the footer's layout link: on the executive layout "Previous layout" goes back to the Overview as it was; there, "New layout" returns */
+function ov12Link(key, on) {
+  const fl = key && key.querySelector('.ov5-fl'); if (!fl) return;
+  const prev = [...fl.querySelectorAll('button')].find(b => b.textContent === 'Previous layout');
+  if (on) { if (prev) prev.onclick = () => { OV12.on = false; render(); }; }
+  else fl.prepend(pl2E('button', 'linkbtn', 'New layout', { type: 'button', onclick: () => { OV12.on = true; render(); } }));
+}
+/* the page. X is what ov10Build has already worked out: the categories and their scores, the verdict, the money at stake, the steps,
+   the account team, the modal a category opens, and the sections kept below (What to watch, the four figures, About, the footer). */
+function ov12Page(X) {
+  const E = pl2E, { A, acc, M, P10, SEC, overall, ot, peerMed, peerL, myRank, ranked, VERD, W9, STEPS, TM, T0, fm, go, openM, rowFacts, presentB, watch, tiles, aboutC, key, rules, srcP } = X;
+  const tn = t => (OV5_TONE[t] || OV5_TONE.none)[0], par = isParent(A), NS = 'http://www.w3.org/2000/svg';
+  const S = (tg, a) => { const n = document.createElementNS(NS, tg); for (const k in a) n.setAttribute(k, a[k]); return n; };
+  const ord = n => n + (n % 100 >= 11 && n % 100 <= 13 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th');
+  const H = OV12_HIST ? ov12Hist(A, SEC, overall) : { cat: {}, d: null, series: [] }, qPrev = ov12Q(T0, 1);
+  /* who: segment, industry and region on the left; the account team and Present on the right */
+  const ini = nm => String(nm || '').split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase();
+  const person = (role, nm) => E('span', 'ov12-pp' + (nm ? '' : ' nr'), [E('i', null, nm ? ini(nm) : '?', { 'aria-hidden': 'true' }), E('span', null, [E('b', null, nm || 'Not recorded'), role])]);
+  const tags = [acc.segment, acc.industry, [acc.theatre, acc.region].filter(Boolean).join(' · ')].filter(Boolean);
+  const idLine = E('div', 'ov12-id', [E('div', 'ov12-tags', tags.map(t => E('span', null, t))),
+    E('div', 'ov12-team', [person('Account manager', TM.am), person('Customer success', TM.csm), person('Systems engineer', TM.se)]), presentB].filter(Boolean));
+  /* the verdict: the status and its direction, then the sentence, its first money figure in bold */
+  const dv = H.d == null ? null : H.d === 0 ? E('span', 'ov12-vd', `Level with ${qPrev}`) : E('span', 'ov12-vd', [E('b', H.d < 0 ? 'dn' : 'up', `${H.d < 0 ? '▼' : '▲'} ${_pl(Math.abs(H.d), 'point')}`), ` since ${qPrev}`]);
+  const vs = E('div', 'ov12-vs', [E('b', 'ov12-vw ov10-hw ' + ot, [E('i', 'ov5-sh ' + ot), VERD.lead || tn(ot)]), dv].filter(Boolean));
+  iaTip(vs, `The status follows the account score: under ${OVX_BANDS.lo} at risk, ${OVX_BANDS.lo} to ${OVX_BANDS.hi - 1} watch, ${OVX_BANDS.hi} and over on track (provisional bands).` + (dv ? ` The change since ${qPrev} is illustrative: the score’s history is not kept yet.` : ''));
+  const vm = /^(.*?)(\$[\d.,]+[KMB]?)(.*)$/.exec(VERD.txt || '');
+  const vt = E('p', 'ov12-vt', vm ? [vm[1], E('b', null, vm[2]), vm[3]] : (VERD.txt || ''));
+  /* five money figures, each opening its tab */
+  const due = M.due12 || [], dueV = due.reduce((t, r) => t + (Number(r.value) || 0), 0), nextD = M.next ? fmtDate(new Date(M.next.t).toISOString().slice(0, 10)) : '';
+  const bkP = M.bk && M.bk.pri > 0 ? (M.bk.cur - M.bk.pri) / M.bk.pri * 100 : null;
+  const lvT = [...(P10.stats ? P10.stats.querySelectorAll('.ov7p-st') : [])].find(x => /^lifetime value$/i.test(((x.querySelector('.ov7p-sk') || {}).textContent || '').trim()));
+  const lvV = lvT ? ((lvT.querySelector('.ov7p-sv') || {}).textContent || '—') : '—', rkE = P10.standing && P10.standing.querySelector('.ov7p-sn'), rkN = P10.standing && P10.standing.querySelector('.ov7p-none');
+  const kpi = (cls, k, v, dl, sub, tip, fn) => { const b = E('button', 'ov12-kpi' + (cls ? ' ' + cls : ''), [E('span', 'ov12-kk', k), E('span', 'ov12-kv', [v, dl ? E('span', 'ov12-kd ' + dl[0], dl[1]) : null].filter(Boolean)), sub ? E('span', 'ov12-ks', sub) : null].filter(Boolean), { type: 'button', onclick: fn });
+    iaTip(b, tip); return b; };
+  const kpis = E('div', 'ov12-kpis', [
+    kpi(W9.atStake ? 'stake' : '', 'Revenue at stake, 12 months', W9.atStake ? fm(W9.atStake) : 'None', null,
+      W9.atStake ? [W9.lapV ? `${fm(W9.lapV)} lapsed` : null, W9.nqV ? `${fm(W9.nqV)} unquoted` : null].filter(Boolean).join(' · ') : 'Nothing lapsed or unquoted',
+      'Renewals already lapsed, plus renewals due in the next 12 months with no quote yet, at their renewal value. Opens Renewals.', go('revenue', 'Renewals')),
+    kpi('', 'Renewals due, 12 months', due.length ? fm(dueV) : 'None', null, due.length ? `${_pl(due.length, 'renewal')}${nextD ? ' · next ' + nextD : ''}` : 'Nothing due',
+      'Renewals offered in the next 12 months, at their renewal value (the Renewals tab’s model). Opens Renewals.', go('revenue', 'Renewals')),
+    kpi('', 'Open pipeline', M.adv && M.adv.n ? fm(M.adv.tot) : 'None', null, M.adv && M.adv.n ? `${_pl(M.adv.n, 'open deal')} · ${M.adv.tot ? Math.round(M.adv.advV / M.adv.tot * 100) : 0}% late stage` : 'No open deals',
+      'Open deals at their value; late stage is stage 4 or later. Opens Pipeline.', go('deals', 'Pipeline')),
+    kpi('', 'Bookings, last 12 months', M.bk ? fm(M.bk.cur) : '—', bkP == null ? null : Math.abs(bkP) < 0.5 ? ['flat', 'level'] : [bkP > 0 ? 'up' : 'dn', `${bkP > 0 ? '▲' : '▼'} ${Math.abs(Math.round(bkP))}%`],
+      bkP == null ? (M.bk && M.bk.cur > 0 ? 'none the year before' : 'no bookings on record') : 'vs the 12 months before',
+      `Net bookings in the last 12 months, against the 12 months before${M.pv ? `; ${fm(M.pv)} over the account’s lifetime` : ''}. Opens Bookings.`, go('revenue', 'Bookings')),
+    kpi('', 'Lifetime value', lvV, null, rkE ? `Rank ${rkE.textContent} of the top 500` : rkN ? rkN.textContent : '',
+      'Net lifetime value, from the CLV model where the account is in it; the rank is among Pure’s top 500 by lifetime value. Opens CLV.', go('revenue', 'CLV'))]);
+  const lead = E('section', 'ov12-lead', [E('div', 'ov12-v', [vs, vt]), kpis], { 'data-tone': ot });
+  /* health: the score and its trend, then a row a category, the weakest first; a category without a score goes last */
+  const spark = (() => { const v = H.series; if (v.length < 2) return null;
+    const W = 132, Ht = 34, lo = Math.min(...v), hi = Math.max(...v), pad = Math.max(5, (hi - lo) * .2), y0 = Math.max(0, lo - pad), y1 = Math.min(100, hi + pad);
+    const Xp = i => 5 + i * (W - 10) / (v.length - 1), Y = n => Ht - 5 - (n - y0) / Math.max(1, y1 - y0) * (Ht - 10), d = v.map((n, i) => `${i ? 'L' : 'M'}${Xp(i).toFixed(1)},${Y(n).toFixed(1)}`).join('');
+    const svg = S('svg', { viewBox: `0 0 ${W} ${Ht}`, class: 'ov12-spark', role: 'img', 'aria-label': `Account score by quarter, ${ov12Q(T0, v.length - 1)} to now: ${v.join(', ')}` });
+    svg.append(S('path', { d: `${d}L${Xp(v.length - 1).toFixed(1)},${Ht}L${Xp(0).toFixed(1)},${Ht}Z`, class: 'a' }), S('path', { d, class: 'l' }), S('circle', { cx: Xp(v.length - 1).toFixed(1), cy: Y(v[v.length - 1]).toFixed(1), r: 4, class: 'p' }));
+    const w = E('span', 'ov12-s2', [svg, E('span', 'ov12-sl', [E('span', null, ov12Q(T0, v.length - 1)), E('span', null, 'now')])]);
+    iaTip(w, `Account score by quarter, ${ov12Q(T0, v.length - 1)} to now: ${v.join(', ')}. Illustrative: the score’s history is not kept yet.`); return w; })();
+  const scB = E('b', 'ov12-score ov10-hs', overall == null ? '—' : String(overall));
+  iaTip(scB, 'The account score is the average of the scored categories, each rounded to a whole number first; a category averages its judged measures (on track 100, watch 50, at risk 0) and needs 2 with data to be scored.');
+  const scE = E('div', 'ov12-sc', [E('span', 'ov12-s1', [scB, E('span', 'ov12-of', 'of 100')]), spark].filter(Boolean));
+  const order = SEC.map((d, i) => ({ d, i })).sort((a, b) => ((a.d.score == null) - (b.d.score == null)) || (a.d.score - b.d.score) || (a.i - b.i));
+  const rows = order.map(({ d, i }) => { const rs = d.rows.map(rowFacts), first = rs.find(r => r.t === 'bad') || rs.find(r => r.t === 'warn'), med = peerMed ? peerMed[i] : null, dl = H.cat[d.k], thin = d.score == null;
+    const dE = thin || dl == null ? E('span', 'ov12-rd', '') : dl === 0 ? E('span', 'ov12-rd', 'level') : E('span', 'ov12-rd ' + (dl < 0 ? 'dn' : 'up'), `${dl < 0 ? '▼' : '▲'} ${Math.abs(dl)}`);
+    const fE = thin ? E('span', 'ov12-rf ok', [E('span', null, 'Not scored yet'), E('em', null, d.rows.length ? `${_pl(d.judged || 0, 'measure')} with data, ${OVX_FLOOR} needed` : 'nothing on record')])
+      : first ? E('span', 'ov12-rf', [E('span', null, first.nm), E('em', null, first.fig)]) : E('span', 'ov12-rf ok', [E('span', null, 'Every measure on track')]);
+    const b = E('button', 'ov12-row ov10-sr', [E('span', 'ov12-rn ov10-sn', [E('i', 'ov5-sh ' + d.t), E('b', null, d.s)]),
+      E('span', 'ov12-bar', [thin ? null : E('i', 'ov12-fill ' + d.t, null, { style: `width:${Math.max(0, Math.min(100, d.score))}%` }), med != null ? E('i', 'ov12-med', null, { style: `left:${Math.max(0, Math.min(100, med))}%` }) : null].filter(Boolean)),
+      E('span', 'ov12-rv ov10-sv', thin ? '—' : String(d.score)), dE, fE], { type: 'button', onclick: () => openM(d), 'data-tone': d.t });
+    iaTip(b, `${d.k}: ${d.q} ${thin ? 'Not scored yet: too little data.' : `Score ${d.score} of 100, ${tn(d.t).toLowerCase()}${med != null ? `; the ${par ? 'accounts’' : 'group’s'} median is ${med}` : ''}.`}${first ? ` First to fix: ${first.nm} ${first.fig}${first.ac ? ' · ' + first.ac : ''}.` : ''} Opens the detail.`); return b; });
+  const scN = SEC.filter(d => d.score != null), outN = SEC.filter(d => d.score == null);
+  const avg = E('p', 'ov12-avg ov10-tot', [overall == null ? ['No category has enough data to score.'] : [E('b', 'ov10-sv', String(overall)), ' is the ', E('span', 'ov10-tn', `average of ${scN.length}`), ` scored ${scN.length === 1 ? 'category' : 'categories'}`, outN.length ? `; ${outN.map(d => d.s).join(' and ')} ${outN.length === 1 ? 'is' : 'are'} not scored yet.` : '.'],
+    peerMed ? [' ', E('i', 'ov12-mk', null, { 'aria-hidden': 'true' }), `the median of ${par ? 'its' : 'the group’s'} ${_pl(peerL.length, 'account')}.`] : [], H.d != null ? [` Trend and change since ${qPrev} are illustrative.`] : []].flat());
+  iaTip(avg, ovxSumLine(SEC, overall));
+  const hSub = `${SEC.length === 6 ? 'Six' : SEC.length} categories, weakest first${myRank ? ` · ${ord(myRank)} of ${ranked.length} in the group` : ''}`;
+  const health = E('section', 'ov12-card ov12-health', [E('div', 'ov12-ch', [E('div', null, [E('h3', null, 'Account health'), E('p', null, hSub)]), scE]),
+    E('div', 'ov12-rh', ['Category', 'Score', H.d != null ? `Since ${qPrev}` : '', 'First to fix'].map(x => E('span', null, x))), E('div', 'ov12-rows', rows), avg]);
+  /* do next: the three most urgent steps (due now first, then the weaker category), each with its owner, its date and the money behind it */
+  const RK = { bad: 0, warn: 1, none: 2, good: 3 };
+  const steps = STEPS.slice().sort((a, b) => ((a.due === 'now' ? 0 : 1) - (b.due === 'now' ? 0 : 1)) || ((RK[a.t] ?? 2) - (RK[b.t] ?? 2)));
+  const stepE = (st, i) => { const b = E('button', 'ov12-step', [E('span', 'ov12-sn', String(i + 1)),
+      E('span', 'ov12-sb', [E('b', null, st.head), E('span', 'ov12-sm', [E('span', st.due === 'now' ? 'now' : null, st.dueS), [st.who, st.s].filter(Boolean).map(x => ' · ' + x).join('')])]),
+      st.amt ? E('span', 'ov12-sa', [E('b', null, fm(st.amt[0])), E('span', null, st.amt[1])]) : null].filter(Boolean), { type: 'button', onclick: st.fn });
+    iaTip(b, `${st.detail || st.head} · ${String(st.dueS || '').toLowerCase()} · owner ${st.who}`); return E('li', null, [b]); };
+  const allB = steps.length > 3 && watch ? E('button', 'linkbtn ov12-all', `All ${steps.length} steps, by category`, { type: 'button', onclick: () => watch.scrollIntoView({ behavior: 'smooth', block: 'start' }) }) : null;
+  const next = E('section', 'ov12-card ov12-next', [E('div', 'ov12-ch', [E('div', null, [E('h3', null, 'Do next'), E('p', null, steps.length ? `${_pl(steps.length, 'open step')}, most urgent first` : 'Nothing is open')])]),
+    steps.length ? E('ol', 'ov12-steps', steps.slice(0, 3).map(stepE)) : E('p', 'ov12-none', 'No steps are open on the account.'), allB].filter(Boolean));
+  /* below the first screen, as they were: What to watch, the four figures, About the account, the footer */
+  const rest = E('div', 'ov10 ovx6 ov12-rest', [watch, tiles, aboutC, key, rules, srcP].filter(Boolean));
+  return E('div', 'ov12', [idLine, lead, E('div', 'ov12-main', [health, next]), rest]);
 }
 
 /* every account that has bookings gets the question-led page, the real ones and the made-up ones (their bookings carry a modelled way of buying, no opportunity id and no created date) */
