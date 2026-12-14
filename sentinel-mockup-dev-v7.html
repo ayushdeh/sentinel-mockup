@@ -61696,7 +61696,7 @@ function ov5Page(panel, A, R, dims, T0) {
       cur = 0; SL[0].classList.add('on'); pos.textContent = `1 / ${SL.length}`; bPrev.disabled = true; fit(); ov.focus({ preventScroll: true });
     };
     window.__ov11Open = openDeck;
-    const aboutC = E('section', 'ov10-card ov10-one ov10-about', [about]), healthC2 = E('section', 'ov10-card ov10-one ov10-hcard', [verdict, E('div', 'ov10-two', [healthB, right]), OVXN && OVXN.val ? ovxValueStrip(OVXN.val, rowFacts, openM) : null].filter(Boolean));   /* v7.2: the Value strip under the score and the categories */
+    const aboutC = E('section', 'ov10-card ov10-one ov10-about', [about]), healthC2 = E('section', 'ov10-card ov10-one ov10-hcard', [verdict, E('div', 'ov10-two', [healthB, right]), OVX_VALUE_STRIP && OVXN && OVXN.val ? ovxValueStrip(OVXN.val, rowFacts, openM) : null].filter(Boolean));   /* v7.2: the Value strip under the score and the categories */
     const page = E('div', 'ov10' + (OVXN ? ' ovx6' : ''), [aboutC, healthC2, tiles, watch, key, rules, srcP].filter(Boolean));
     if (OVXN && !window.__ov6Peer) { window.__ovxX = OVXN; const fails = ovxVerify10(OVXN, page); if (window.__ovxLast) window.__ovxLast.verify = fails;   /* phase 6: the page checks itself */
       if (fails.length) { c360Err(new Error('ovx verify: ' + fails.join('; ')), 'ovx:verify'); page.prepend(E('p', 'ovx-fail', `This page failed ${_pl(fails.length, 'of its own checks', 'of its own checks')}: ${fails.slice(0, 3).join('; ')}. Read its figures with care until it is fixed.`)); } }
@@ -62389,6 +62389,7 @@ const OVX_FLOOR = 2, OVX_BANDS = { lo: 55, hi: 70 }, OVX_PTS = { good: 100, warn
    Detractors is not shown on the recut (NPS and CSAT carry the survey); it is still worked out. ── */
 const OVX_RECUT = true;   /* false: Growth, Profit, Footprint, Support, Retention, Satisfaction, as before */
 const OVX_GATE = true;    /* false: no money gate */
+const OVX_VALUE_STRIP = false;   /* v7.4 (14 Dec 2026): the Value strip under the health card is off; Value stays in How this is judged and on the Present slides. true brings the strip back */
 const OVX_CATS_V1 = [
   { k: 'Growth', q: 'Is the account buying more from us?', who: 'Account manager', rows: ['bookings12', 'pipecov', 'advpipe', 'whitespace', 'nowhere'], ctx: [] },
   { k: 'Profit', q: 'Is what we sell them worth keeping?', who: 'Account manager, deal desk', rows: ['discount', 'reversed', 'margin'], ctx: ['ltv'] },

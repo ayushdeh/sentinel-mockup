@@ -5,7 +5,7 @@ File: `sentinel-mockup-dev-v7.html`. Workbook: `c360-registers.xlsx` beside it. 
 
 ## What changed, in one paragraph
 
-The Overview layout is unchanged (the v10 page: score, radar, category table, What to watch, four tiles, About). What changed is the set of six health categories and how the status is set. Profit moved out of the score into a **Value** strip, **Adoption** and **Relationship** are new, **Footprint** is renamed **Install base**, Retention is narrowed to renewals, and a **money gate** makes an account At risk when renewals are at risk, whatever its average.
+The Overview layout is unchanged (the v10 page: score, radar, category table, What to watch, four tiles, About). What changed is the set of six health categories and how the status is set. Profit moved out of the score into **Value** (shown in How this is judged and on the Present slides; the on-page strip is off), **Adoption** and **Relationship** are new, **Footprint** is renamed **Install base**, Retention is narrowed to renewals, and a **money gate** makes an account At risk when renewals are at risk, whatever its average.
 
 ## The categories
 
@@ -38,7 +38,7 @@ Detractors is still computed but not shown.
 | The six categories (old set kept) | `OVX_CATS`, `OVX_CATS_V1`, `OVX_VALUE` |
 | New measures | the `if (OVX_RECUT)` block at the end of `ovxNewRows` |
 | Money gate | end of `ovxScore` (returns `gate`) |
-| Value strip | `ovxValueStrip`, called beside `healthC2` in `ov10Build` |
+| Value strip (off) | `ovxValueStrip`, called beside `healthC2` in `ov10Build`; shown only when `OVX_VALUE_STRIP` is true |
 | Category routing (tab, What to watch list, owner) | `OVX_SECT` |
 | What to watch, Relationship list | `Relationship: () =>` inside `WI` in `ov10Build` |
 | How this is judged | `ovxRulesPanel`, `OVX_RULE_ID`, `OVX_RULES_NEW` |
@@ -49,6 +49,7 @@ Detractors is still computed but not shown.
 
 - `OVX_RECUT = false` brings back the old six (Growth, Profit, Footprint, Support, Retention, Satisfaction) everywhere.
 - `OVX_GATE = false` lets the status follow the score alone.
+- `OVX_VALUE_STRIP = true` shows the Value strip under the health card (removed at Ayushman's request: it repeated the Lifetime value tile).
 
 ## Provisional, needs sign-off (George)
 
@@ -71,8 +72,9 @@ Detractors is still computed but not shown.
 | `28061d5` | Revert of v7.1 |
 | `d1743c7` | v7.2 categories recut, Value strip, money gate |
 | `8f957a4` | v7.3 rules panel, Relationship in What to watch, Present wording |
+| (next) | v7.4 Value strip removed from the page |
 
-To merge, take `git diff 6cf69fc 8f957a4` (the v7.1 pair cancels out).
+To merge, take `git diff 6cf69fc HEAD` (the v7.1 pair cancels out).
 
 ## Checks run
 
