@@ -20607,46 +20607,126 @@ html[data-theme="everpure"] #panel > .ahp { max-width: none; }
 @media (max-width: 900px) { #panel .ahp-body { grid-template-columns: minmax(0, 1fr); } #panel .ahp .ahp-tg { margin-left: 0; } #panel .ahp-sep { display: none; } }
 </style>
 <style id="sentinel-v8-overview">
-/* Sentinel v8 (21 Dec 2026) · the Overview as a one-pager: About the account and the four figures in the main column, the alert rail
-   on the right. Below 1180px the rail sits between About and the figures. */
-#panel .ovp1-grid { display: grid; grid-template-columns: minmax(0, 1fr) 340px; grid-template-areas: "about rail" "tiles rail"; gap: 16px; align-items: start; }
-#panel .ovp1-grid > .ov10-about { grid-area: about; }
-#panel .ovp1-grid > .ov10-tiles { grid-area: tiles; min-width: 0; }
-#panel .ovp1-grid > .ovp1-rail { grid-area: rail; align-self: stretch; }
-#panel .ovp1 .ov7p-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-#panel .ovp1 .ov7p-st > .ov8lv-ch, #panel .ovp1 .ov7p-st > .ov10-svl { height: auto; max-height: 72px; }   /* the wider tiles: line charts fill the width */
-#panel .ovp1 .ov7p-st > .ov7p-bars { height: 58px; }
-#panel .ovp1 .ov10-abh .ov10-tags { margin-left: auto; }
-#panel .ovp1 .ovp1-nodesc { margin: 0; font: 400 13px/1.45 var(--font-sans); color: var(--ink-3); }
-#panel .ovp1-rail { gap: 12px; padding: 20px 20px 18px; }
-#panel .ovp1-rh { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
-#panel .ovp1-rh h3 { margin: 0; font: 600 17px/1.25 var(--font-sans); letter-spacing: -.01em; color: var(--ink); }
-#panel .ovp1-rh span { font: 400 12.5px/1.3 var(--font-sans); color: var(--ink-3); }
-#panel .ovp1-al { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; border-top: 1px solid var(--hair); }
-#panel .ovp1-al > li { border-bottom: 1px solid var(--hair); }
-#panel .ovp1-a { all: unset; box-sizing: border-box; display: flex; flex-direction: column; gap: 4px; width: 100%; padding: 12px 8px 12px 0; cursor: pointer; border-radius: 6px; }
-#panel .ovp1-a:hover .ovp1-ago { text-decoration-thickness: 2px; }
-#panel .ovp1-a:hover .ovp1-ah b { text-decoration: underline; text-underline-offset: 3px; }
-#panel .ovp1-a:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
-#panel .ovp1-ah { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
-#panel .ovp1-ah b { font: 600 14px/1.3 var(--font-sans); color: var(--ink); }
-#panel .ovp1-av { flex: none; font: 600 17px/1.2 var(--font-sans); color: var(--ink); font-variant-numeric: tabular-nums; }
-#panel .ovp1-ad { font: 400 13px/1.45 var(--font-sans); color: var(--ink-2); }
-#panel .ovp1-ago { align-self: flex-start; margin-top: 2px; font: 500 12.5px/1.3 var(--font-sans); color: var(--ink); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
-#panel .ovp1-none { margin: 0; padding: 12px 0; border-top: 1px solid var(--hair); border-bottom: 1px solid var(--hair); font: 400 13px/1.45 var(--font-sans); color: var(--ink-2); }
-#panel .ovp1-rules { margin: auto 0 0; padding-top: 4px; font: 400 12px/1.45 var(--font-sans); color: var(--ink-3); }
+/* Sentinel v8 (21 Dec 2026, revised) · the Overview as a strategic brief: no charts. Ankur's exhibit grammar: the page's one raised
+   card (--r-card, --shadow-hero) with its one 72px figure, the second ink for headings, hairlines rather than boxes, the alerts on
+   the desk tint. Below 1180px the alerts sit under the card; below 900px the three questions stack. */
+#panel .ovs { display: grid; grid-template-columns: minmax(0, 1fr) 360px; grid-template-areas: "card rail" "who who" "foot foot" "src src"; column-gap: 20px; row-gap: 14px; align-items: stretch; }
+#panel .ovs > .ovs-mast { display: none; }
+#panel .ovs > .ovs-card { grid-area: card; } #panel .ovs > .ovs-rail { grid-area: rail; } #panel .ovs > .ovs-who { grid-area: who; }
+#panel .ovs > .ovp1-foot { grid-area: foot; } #panel .ovs > .ov5-srcp { grid-area: src; }
+#panel .ovs .ovs-kick { display: inline-flex; align-items: center; gap: 9px; margin: 0; font: 700 11px/1.2 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-accent, #71584C); }
+#panel .ovs .ovs-kick::before { content: ''; flex: none; width: 8px; height: 8px; background: var(--brand, #FF7023); }
+#panel .ovs .ovs-q { margin: 0; font: 600 15px/1.3 var(--font-sans); color: var(--ink-accent, #71584C); }
+
+/* ── the card ── */
+#panel .ovs-card { display: flex; flex-direction: column; min-width: 0; padding: 16px 32px 18px; border: 1px solid var(--hair); border-radius: var(--r-card, 20px); background: var(--panel, #fff); }
+html[data-theme="everpure"] #panel .ovs-card { box-shadow: var(--shadow-hero) !important; }
+#panel .ovs-hh { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; min-height: 28px; }
+#panel .ovs-hh .ov7p-tags { margin-left: auto; }
+#panel .ovs-dl { all: unset; box-sizing: border-box; display: inline-flex; align-items: center; gap: 7px; height: 28px; padding: 0 12px 0 10px; border: 1px solid var(--hair-strong); border-radius: 999px;
+  font: 600 12px/1 var(--font-sans); color: var(--ink); cursor: pointer; white-space: nowrap; }
+#panel .ovs-dl:hover { background: var(--hover); }
+#panel .ovs-dl .ic { display: inline-flex; } #panel .ovs-dl svg { width: 13px; height: 13px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+#panel .ovs-lead { margin: 14px 0 0; max-width: 74ch; font: 400 18px/1.45 var(--font-sans); letter-spacing: -.005em; color: var(--ink); }
+#panel .ovs-src { margin: 5px 0 0; font: 400 12px/1.4 var(--font-sans); color: var(--ink-3); }
+#panel .ovs-lanes { flex: 1 1 auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto auto auto 1fr; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--hair); }
+#panel .ovs-lanes.top { margin-top: 12px; }
+#panel .ovs-lane { display: grid; grid-row: span 4; grid-template-rows: subgrid; min-width: 0; padding: 0 26px; border-left: 1px solid var(--hair); }
+#panel .ovs-lane:first-child { padding-left: 0; border-left: 0; } #panel .ovs-lane:last-child { padding-right: 0; }
+#panel .ovs-a { display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end; min-width: 0; margin-top: 8px; }
+#panel .ovs-a + .ovs-a { justify-content: flex-start; margin-top: 18px; }
+#panel .ovs .ovs-f { display: inline-flex; align-items: baseline; font: 600 40px/1 var(--font-sans); letter-spacing: -.02em; color: var(--ink); white-space: nowrap; font-variant-numeric: normal !important; }
+#panel .ovs .ovs-f.hero { font-size: 72px; line-height: .9; }
+#panel .ovs .ovs-f .c { align-self: flex-start; margin: .1em .06em 0 0; font-size: .42em; line-height: 1; letter-spacing: 0; font-variant-numeric: normal !important; }
+#panel .ovs .ovs-f .u { margin-left: .05em; font-size: .45em; line-height: 1; letter-spacing: 0; }
+#panel .ovs .ovs-f .w { margin-left: .3em; font-size: .45em; line-height: 1; letter-spacing: -.005em; }
+#panel .ovs-w { margin: 8px 0 0; font: 400 15px/1.35 var(--font-sans); color: var(--ink); }
+#panel .ovs-d { margin: 3px 0 0; font: 400 13px/1.35 var(--font-sans); color: var(--ink-3); }
+#panel .ovs-d.up { font-weight: 600; color: var(--good-text); } #panel .ovs-d.dn { font-weight: 600; color: var(--block-text); }
+#panel .ovs-go { align-self: end; display: flex; flex-wrap: wrap; gap: 4px 18px; padding-top: 16px; }
+#panel .ovs-go .linkbtn { font-size: 12.5px; }
+
+/* ── the alerts ── */
+#panel .ovs-rail { display: flex; flex-direction: column; min-width: 0; padding: 16px 22px 10px; border-radius: 16px; background: var(--desk, #F6F4F1); }
+#panel .ovs-rh { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 28px; }
+#panel .ovs-ri { all: unset; box-sizing: border-box; display: inline-grid; place-items: center; width: 18px; height: 18px; border: 1px solid var(--ink-3); border-radius: 50%;
+  font: 700 10.5px/1 var(--font-sans); color: var(--ink-3); cursor: help; }
+#panel .ovs-ri:hover { color: var(--ink); border-color: var(--ink); }
+#panel .ovs-al { list-style: none; margin: 8px 0 0; padding: 0; }
+#panel .ovs-al > li { border-top: 1px solid var(--hair); }
+#panel .ovs-ab { all: unset; box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; row-gap: 2px; width: 100%; padding: 11px 0 12px; cursor: pointer; }
+#panel .ovs-ab b { font: 600 14px/1.35 var(--font-sans); color: var(--ink); }
+#panel .ovs-ab .v { font: 600 18px/1.1 var(--font-sans); letter-spacing: -.01em; color: var(--ink); white-space: nowrap; font-variant-numeric: normal !important; }
+#panel .ovs-ab .v::after { content: '›'; margin-left: 8px; font-weight: 400; color: var(--hair-strong); }
+#panel .ovs-ab .d { grid-column: 1 / -1; font: 400 13px/1.4 var(--font-sans); color: var(--ink-2); }
+#panel .ovs-ab:hover b { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--hair-strong); }
+#panel .ovs-ab:hover .v::after { color: var(--ink); }
+#panel :is(.ovs-ab, .ovs-ri, .ovs-dl):focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+#panel .ovs-none { margin: 8px 0 0; padding: 12px 0; border-top: 1px solid var(--hair); font: 400 13px/1.4 var(--font-sans); color: var(--ink-2); }
+#panel .ovs-rn { display: none; }
+
+/* ── who is on it ── */
+#panel .ovs-who { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px; padding: 4px 4px 2px; }
+#panel .ovs-who .ovs-q { flex: none; }
+#panel .ovs-who .ov7p-team { display: flex; flex-wrap: wrap; gap: 10px 26px; }
+
 #panel .ovp1-foot { padding-top: 12px; border-top: 1px solid var(--hair); }
 #panel .ovp1-fail { margin: 0; padding: 16px 0; font: 400 14px/1.5 var(--font-sans); color: var(--ink-2); }
+
 @media (max-width: 1180px) {
-  #panel .ovp1-grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "about" "rail" "tiles"; }
-  #panel .ovp1-grid > .ovp1-rail { align-self: start; }
+  #panel .ovs { grid-template-columns: minmax(0, 1fr); grid-template-areas: "card" "rail" "who" "foot" "src"; }
 }
-@media (max-width: 560px) { #panel .ovp1 .ov7p-stats { grid-template-columns: minmax(0, 1fr); } }
-@media print {   /* print: the two columns, scaled to one landscape page (A4 or Letter) */
-  #panel .ovp1 { zoom: .7; }
-  #panel .ovp1-grid { grid-template-columns: minmax(0, 1fr) 340px; grid-template-areas: "about rail" "tiles rail"; }
-  #panel .ovp1-grid > .ovp1-rail { align-self: stretch; }
-  #panel .ovp1 .ov7p-st { break-inside: avoid; }
+@media (max-width: 900px) {
+  #panel .ovs-lanes { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
+  #panel .ovs-lane { grid-row: auto; grid-template-rows: none; padding: 16px 0; border-left: 0; border-top: 1px solid var(--hair); }
+  #panel .ovs-lane:first-child { padding-top: 0; border-top: 0; }
+  #panel .ovs-card { padding: 16px 20px 18px; }
+  #panel .ovs .ovs-f.hero { font-size: 56px; }
+}
+
+/* ── the arrival, once: the company line, each question in turn, then the alerts and the team ── */
+@media (prefers-reduced-motion: no-preference) {
+  #panel .ovs.go :is(.ovs-lead, .ovs-src) { animation: ovsUp .5s ease both; }
+  #panel .ovs.go .ovs-lane > * { animation: ovsUp .5s cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(var(--i, 0) * 180ms + 260ms); }
+  #panel .ovs.go .ovs-lane > .ovs-a + .ovs-a { animation-delay: calc(var(--i, 0) * 180ms + 360ms); }
+  #panel .ovs.go .ovs-lane > .ovs-go { animation-delay: calc(var(--i, 0) * 180ms + 460ms); }
+  #panel .ovs.go .ovs-al > li { animation: ovsUp .4s ease both; animation-delay: calc(var(--i, 0) * 70ms + 900ms); }
+  #panel .ovs.go .ovs-who { animation: ovsFade .5s ease both; animation-delay: 900ms; }
+}
+@keyframes ovsUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes ovsFade { from { opacity: 0; } to { opacity: 1; } }
+
+/* ── the one-pager: the page prints itself on one landscape sheet, A4 or Letter, under its own masthead ── */
+@page ovs-sheet { size: landscape; margin: 10mm; }
+@media print {
+  html[data-theme="everpure"] body:has(.ovs) { page: ovs-sheet; }
+  body:has(.ovs) :is(#topbar, #rechead, #nav, #ep-foot, .ep-strip, #scope) { display: none !important; }
+  body:has(.ovs)::after { content: none !important; display: none !important; }
+  html[data-theme="everpure"] body:has(.ovs) #panel { padding: 0 !important; }
+  #panel .ovs { zoom: .86; row-gap: 16px; grid-template-columns: minmax(0, 1fr) 360px; grid-template-areas: "mast mast" "card rail" "who who" "foot foot" "src src";
+    grid-template-rows: auto auto auto 1fr auto; min-height: calc(96vh / .86); }
+  #panel .ovs > .ovs-mast { grid-area: mast; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: end; column-gap: 20px; padding-bottom: 12px; border-bottom: 2px solid var(--ink); }
+  #panel .ovs-mast .lock { display: flex; align-items: center; gap: 9px; align-self: center; font: 400 12px/1.2 var(--font-sans); color: var(--ink-2); }
+  #panel .ovs-mast .lock svg { width: 22px; height: auto; fill: var(--brand); }
+  #panel .ovs-mast .lock b { font-weight: 600; color: var(--ink); }
+  #panel .ovs-mast h1 { margin: 0; font: 600 32px/1.05 var(--font-sans); letter-spacing: -.01em; color: var(--ink); }
+  #panel .ovs-mast .meta { display: flex; flex-direction: column; align-items: flex-end; gap: 3px; font: 400 11px/1.2 var(--font-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); }
+  #panel .ovs-mast .meta b { font-weight: 700; color: var(--ink); }
+  html[data-theme="everpure"] #panel .ovs-card { box-shadow: none !important; }
+  #panel .ovs-lanes { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto auto auto 1fr; }
+  #panel .ovs-lane { grid-row: span 4; grid-template-rows: subgrid; padding: 0 26px; border-top: 0; border-left: 1px solid var(--hair); }
+  #panel .ovs-lane:first-child { padding-left: 0; border-left: 0; }
+  #panel .ovs .ovs-f.hero { font-size: 72px; }
+  #panel :is(.ovs-card, .ovs-rail, .ovs-who) { break-inside: avoid; }
+  #panel :is(.ovs-dl, .ovs-go, .ovs-ri) { display: none !important; }
+  #panel .ovs-ab .v::after { content: none; }
+  #panel .ovs-rail { align-self: start; background: none; border: 1px solid var(--hair-strong); }
+  #panel .ovs-rn { display: block; margin: 0; padding: 10px 0 6px; border-top: 1px solid var(--hair); font: 400 12px/1.45 var(--font-sans); color: var(--ink-3); }
+  #panel .ovs > .ovp1-foot { align-self: end; padding-top: 8px; }
+  #panel .ovs > .ovp1-foot .ov5-fl { display: none; }
+  #panel .ovs > .ovp1-foot::after { content: 'Sources: the C360 registers  ·  Everpure Sentinel  ·  page 1 of 1'; white-space: pre; }
+  #panel .ovs * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  #panel .ovs.go * { animation: none !important; }
 }
 </style>
 </head>
@@ -61931,45 +62011,93 @@ function ov5Page(panel, A, R, dims, T0) {
       cur = 0; SL[0].classList.add('on'); pos.textContent = `1 / ${SL.length}`; bPrev.disabled = true; fit(); ov.focus({ preventScroll: true });
     };
     window.__ov11Open = openDeck;
-    /* ── Sentinel v8 (21 Dec 2026) · the alert rail, in place of What to watch and the health card (VP review: "condense into a
-       sidebar alert, contract expiry, deal near close, rather than AI-generated insights"). Five fixed rules, read from the same
-       models as the tabs they open: the Renewals tab's renewals, the open deals, the open escalations. A line appears only when
-       its rule fires; overdue first, then by how soon. Facts only: no advice, no owners, no status colours. For a group, its
-       accounts' records added together (forAccount rolls them up). ── */
-    const railP1 = () => { const DAYp = 86400000, C = OVP1_RAIL, val = xs => xs.reduce((t, r) => t + (Number(r.value) || 0), 0);
-      const dS = t => fmtDate(new Date(t).toISOString().slice(0, 10)), stg = o => String(o.stage || '').replace(/^\d+\.\s*/, '');
-      const due = (M.due12 || []).slice().sort((a, b) => a.t - b.t), lap = M.lapsedRen || [], nq = due.filter(r => r.status === 'Not started');
-      const exp = due.filter(r => r.t <= T0 + C.expiryDays * DAYp), expNq = exp.filter(r => r.status === 'Not started').length;
-      const dl = (R.open || []).filter(o => o.close_date && Date.parse(o.close_date)), cd = o => Date.parse(o.close_date);
-      const late = dl.filter(o => cd(o) < T0).sort((a, b) => cd(a) - cd(b));
-      const near = dl.filter(o => cd(o) >= T0 && cd(o) <= T0 + C.closeDays * DAYp).sort((a, b) => cd(a) - cd(b));
+    /* ── Sentinel v8 (21 Dec 2026, revised) · the Overview as a strategic brief. After the VP review and the owner's call: no charts
+       (they make the page analytical; the tabs hold them), no score, no written insight. One card: the company in a line (named
+       source only), then three questions, each answered by two figures with a line of facts and the tabs that hold the working.
+       The alerts beside it (five fixed rules), the account team under it. Every figure is read from the models the tabs use: the
+       four figures' tiles (P10.stats, not drawn), the Renewals tab's renewals, the open deals, the open escalations.
+       Print / the one-pager: a masthead, the same blocks, the alert rules as a footnote, one landscape page. ── */
+    const briefP1 = () => { const DAYp = 86400000, C = OVP1_RAIL, val = xs => xs.reduce((t, r) => t + (Number(r.value) || 0), 0);
+      const dS = t => new Date(t).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+      const dSy = t => new Date(t).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+      const mY = t => new Date(t).toLocaleDateString('en-GB', { month: 'short', year: 'numeric', timeZone: 'UTC' });
+      const tileOf = k => { const t = [...(P10.stats ? P10.stats.querySelectorAll('.ov7p-st') : [])].find(x => ((x.querySelector('.ov7p-sk') || {}).textContent || '').trim().toLowerCase() === k);
+        if (!t) return { v: '—', sub: '', dl: '', tone: '' };
+        const g = c => ((t.querySelector(c) || {}).textContent || '').trim(), dl = t.querySelector('.ov7p-dl');
+        return { v: g('.ov7p-sv') || '—', sub: g('.ov7p-ss'), dl: dl ? dl.textContent.trim().replace(/^■\s*/, '') : '', tone: dl ? (dl.classList.contains('up') ? 'up' : dl.classList.contains('dn') ? 'dn' : '') : '' }; };
+      /* a figure: the number large, its currency sign and unit small, as the theme's hero card sets them */
+      const figE = (txt, hero) => { const m = /^(\$?)([\d.,]+)\s*(\D.*)?$/.exec(String(txt).trim()), cls = 'ovs-f' + (hero ? ' hero' : '');
+        if (!m) return E('b', cls, String(txt)); const u = (m[3] || '').trim();
+        return E('b', cls, [m[1] ? E('span', 'c', m[1]) : null, m[2], u ? E('span', /^[KMB]$/.test(u) ? 'u' : 'w', u) : null].filter(Boolean)); };
+      const ans = (fig, what, line, tone, tip) => { const d = line ? E('p', 'ovs-d' + (tone ? ' ' + tone : ''), line) : null; if (d && tip) iaTip(d, tip);
+        return E('div', 'ovs-a', [fig, E('p', 'ovs-w', what), d].filter(Boolean)); };
+      const lane = (q, a1, a2, links) => E('section', 'ovs-lane', [E('h3', 'ovs-q', q), a1, a2,
+        E('div', 'ovs-go', links.map(([l, s, v]) => E('button', 'linkbtn', l + ' →', { type: 'button', onclick: go(s, v) })))]);
+
+      /* 1 · what are they worth to us? */
+      const since = ov5Since(A), lv = tileOf('lifetime value');
+      const yoy = M.bk && M.bk.pri > 0 ? (p => Math.abs(p) < 0.5 ? ['level year on year', ''] : [`${p > 0 ? '▲' : '▼'} ${Math.abs(Math.round(p))}% year on year`, p > 0 ? 'up' : 'dn'])((M.bk.cur - M.bk.pri) / M.bk.pri * 100)
+        : M.bk && M.bk.cur > 0 ? ['new bookings this year', 'up'] : ['', ''];
+      const L1 = lane('What are they worth to us?',
+        ans(figE(fm(M.pv || 0), true), since && since.since ? `booked since ${mY(since.since)}` : 'booked to date', yoy[0], yoy[1], 'Net bookings in the last 12 months against the 12 months before.'),
+        ans(figE(lv.v), /modelled/i.test(lv.sub) ? 'lifetime value, modelled' : 'lifetime value', lv.dl.replace(/ vs a year ago$/, ' on a year ago'), lv.tone),
+        [['Bookings', 'revenue', 'Bookings'], ['Lifetime value', 'revenue', 'CLV']]);
+      /* 2 · what do we look after? */
+      const ib = tileOf('install base'), sv = tileOf('service');
+      const L2 = lane('What do we look after?',
+        ans(figE(ib.v), isParent(A) ? ib.sub : `at ${ib.sub}`, ib.dl.replace(/^no arrays added in the last 12 months$/, 'none added in 12 months').replace(/ arrays? added in the last 12 months$/, ' added in 12 months'), ib.tone),
+        ans(figE(sv.v), [M.esc ? _pl(M.esc, 'escalation') : 'no escalations', M.sev1 ? `${M.sev1} Sev 1` : null, M.sev2 ? `${M.sev2} Sev 2` : null].filter(Boolean).join(' · '),
+          sv.dl.replace(/\s*\(\d[\d,]*\)\s*$/, '').replace(/ more than a year ago$/, ' on a year ago').replace(/ fewer than a year ago$/, ' on a year ago'), sv.tone),
+        [['Install base', 'install-base', 'Fleet'], ['Service', 'service', 'Cases']]);
+      /* 3 · what is coming up? */
+      const due = (M.due12 || []).slice().sort((a, b) => a.t - b.t), nq = due.filter(r => r.status === 'Not started'), lap = M.lapsedRen || [];
+      const op = R.open || [], cd = o => Date.parse(o.close_date), dated = op.filter(o => o.close_date && cd(o)), opIn = dated.filter(o => cd(o) >= T0 && cd(o) <= T0 + 365 * DAYp).length;
+      const L3 = lane('What is coming up?',
+        ans(figE(due.length ? fm(val(due)) : 'None'), 'renewals due in 12 months', due.length ? `${_pl(due.length, 'contract')} · ${nq.length ? fmtNum(nq.length) + ' unquoted' : 'all quoted'}` : ''),
+        ans(figE(op.length ? fm(val(op)) : 'None'), 'open deals', op.length ? `${_pl(op.length, 'deal')} · ${opIn ? fmtNum(opIn) + ' closing in 12 months' : 'none closing in 12 months'}` : ''),
+        [['Renewals', 'revenue', 'Renewals'], ['Deals', 'deals', 'Pipeline']]);
+
+      /* the company in a line, where it has a named source */
+      const co = P10.co || {}, srcL = showD ? `Source: ${co.source_name}${co.retrieved && Date.parse(co.retrieved) ? ', ' + mY(co.retrieved) : ''}${P10.grp ? ' · group profile' : ''}` : '';
+      const dlB = E('button', 'ovs-dl', [E('span', 'ic', null, { 'aria-hidden': 'true' }), 'Download one-pager'], { type: 'button', onclick: () => { const t0 = document.title; document.title = `${acc.name || A} - account brief - ${asOf}`; window.print(); document.title = t0; } });
+      dlB.querySelector('.ic').innerHTML = '<svg viewBox="0 0 16 16"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>';
+      const card = E('section', 'ovs-card', [E('div', 'ovs-hh', [E('h2', 'ovs-kick', 'Account brief'), P10.tags || null, dlB].filter(Boolean)),
+        showD ? E('p', 'ovs-lead', P10.txt) : null, showD ? E('p', 'ovs-src', srcL) : null, E('div', 'ovs-lanes' + (showD ? '' : ' top'), [L1, L2, L3])].filter(Boolean), { 'aria-label': 'Account brief' });
+
+      /* the alerts: the five rules, one line each, overdue first, then by how soon */
+      const late = dated.filter(o => cd(o) < T0).sort((a, b) => cd(a) - cd(b)), near = dated.filter(o => cd(o) >= T0 && cd(o) <= T0 + C.closeDays * DAYp).sort((a, b) => cd(a) - cd(b));
+      const exp = due.filter(r => r.t <= T0 + C.expiryDays * DAYp), expNq = exp.filter(r => r.status === 'Not started').length, stg = o => String(o.stage || '').replace(/^\d+\.\s*/, '');
       const esc = ov5Rows('escalations', A).filter(e => e.active).sort((a, b) => (Date.parse(a.opened || '') || 0) - (Date.parse(b.opened || '') || 0));
-      const L = [];
-      if (lap.length || nq.length) L.push({ k: 'Renewal lapsed or unquoted', v: fm(val(lap) + val(nq)), to: ['revenue', 'Renewals', 'Renewals'],
-        d: [lap.length ? `${fmtNum(lap.length)} lapsed (${fm(val(lap))})` : null, nq.length ? `${fmtNum(nq.length)} due within 12 months with no quote (${fm(val(nq))})` : null].filter(Boolean).join(' · ') });
-      if (late.length) { const o = late[0]; L.push({ k: 'Close date passed', v: fm(val(late)), to: ['deals', 'Pipeline', 'Pipeline'],
-        d: late.length === 1 ? `${dealName(o)}, ${stg(o)}, was due to close ${dS(cd(o))}` : `${fmtNum(late.length)} open deals; the earliest, ${dealName(o)}, was due to close ${dS(cd(o))}` }); }
-      if (esc.length) { const lv = new Map(); esc.forEach(e => lv.set(e.level || 'No level', (lv.get(e.level || 'No level') || 0) + 1));
-        const lvS = [...lv.entries()].sort((a, b) => b[1] - a[1]).map(([l, n]) => `${fmtNum(n)} at ${l}`).join(', '), o0 = esc[0].opened ? Date.parse(esc[0].opened) : null;
-        L.push({ k: 'Escalation open', v: fmtNum(esc.length), to: ['service', 'Escalations', 'Escalations'],
-          d: lvS + (o0 ? `; ${esc.length === 1 ? 'opened' : 'the oldest opened'} ${dS(o0)}` : '') }); }
-      if (near.length) { const o = near[0]; L.push({ k: 'Deal near close', v: fm(val(near)), to: ['deals', 'Pipeline', 'Pipeline'],
-        d: near.length === 1 ? `${dealName(o)}, ${stg(o)}, closes ${dS(cd(o))}` : `${fmtNum(near.length)} deals close within ${C.closeDays} days; the first, ${dealName(o)}, on ${dS(cd(o))}` }); }
-      if (exp.length) L.push({ k: 'Contract expiring', v: fm(val(exp)), to: ['revenue', 'Renewals', 'Renewals'],
-        d: `${_pl(exp.length, 'support or subscription contract')} end${exp.length === 1 ? 's' : ''} within ${C.expiryDays} days, the first on ${dS(exp[0].t)}` + (expNq ? `; ${fmtNum(expNq)} with no quote yet` : '') });
-      const items = L.slice(0, C.max).map(x => { const b = E('button', 'ovp1-a', [E('span', 'ovp1-ah', [E('b', null, x.k), E('span', 'ovp1-av', x.v)]), E('span', 'ovp1-ad', x.d), E('span', 'ovp1-ago', `${x.to[2]} →`)],
-          { type: 'button', onclick: go(x.to[0], x.to[1]), 'aria-label': `${x.k}: ${x.v}. ${x.d}. Opens ${x.to[2]}.` });
-        return E('li', null, [b]); });
-      const rules = `Five rules, checked as of ${asOf}: support or subscription contracts ending within ${C.expiryDays} days; renewals lapsed, or due within 12 months with no quote; open deals closing within ${C.closeDays} days, or past their close date; open escalations.` + (isParent(A) ? ` For the group, its ${_pl(subsOf(A).length, 'account')} added together.` : '');
-      return E('aside', 'ov10-card ovp1-rail', [E('div', 'ovp1-rh', [E('h3', null, 'Alerts')]),
-        items.length ? E('ol', 'ovp1-al', items) : E('p', 'ovp1-none', 'Nothing to flag: no renewal, deal, contract or escalation meets a rule.'),
-        E('p', 'ovp1-rules', rules)], { 'aria-label': 'Alerts on this account' }); };
-    const aboutC = E('section', 'ov10-card ov10-one ov10-about', [about]);
+      const AL = [];
+      if (lap.length || nq.length) AL.push(['Renewal lapsed or unquoted', fm(val(lap) + val(nq)), [lap.length ? `${fmtNum(lap.length)} lapsed (${fm(val(lap))})` : null, nq.length ? `${fmtNum(nq.length)} unquoted (${fm(val(nq))})` : null].filter(Boolean).join(' · '), ['revenue', 'Renewals', 'Renewals']]);
+      if (late.length) AL.push(['Close date passed', fm(val(late)), late.length === 1 ? `${dealName(late[0])} · ${stg(late[0])} · was due ${dS(cd(late[0]))}` : `${fmtNum(late.length)} open deals · earliest was due ${dS(cd(late[0]))}`, ['deals', 'Pipeline', 'Pipeline']]);
+      if (esc.length) { const lvl = new Map(); esc.forEach(e => lvl.set(e.level || 'no level', (lvl.get(e.level || 'no level') || 0) + 1));
+        AL.push(['Escalation open', fmtNum(esc.length), [...lvl.entries()].sort((a, b) => b[1] - a[1]).map(([l, n]) => `${fmtNum(n)} at ${l}`).join(', ') + (esc[0].opened && Date.parse(esc[0].opened) ? ` · oldest from ${dSy(Date.parse(esc[0].opened))}` : ''), ['service', 'Escalations', 'Escalations']]); }
+      if (near.length) AL.push(['Deal near close', fm(val(near)), near.length === 1 ? `${dealName(near[0])} · closes ${dS(cd(near[0]))}` : `${fmtNum(near.length)} deals in ${C.closeDays} days · first ${dS(cd(near[0]))}`, ['deals', 'Pipeline', 'Pipeline']]);
+      if (exp.length) AL.push(['Contract expiring', fm(val(exp)), `${_pl(exp.length, 'contract')} in ${C.expiryDays} days · first ${dS(exp[0].t)}${expNq ? ` · ${fmtNum(expNq)} unquoted` : ''}`, ['revenue', 'Renewals', 'Renewals']]);
+      const rulesT = `Five rules, as of ${asOf}: renewals lapsed, or due within 12 months with no quote; open deals past their close date, or closing within ${C.closeDays} days; open escalations; support or subscription contracts ending within ${C.expiryDays} days.` + (isParent(A) ? ` For the group, its ${_pl(subsOf(A).length, 'account')} added together.` : '');
+      const ri = E('button', 'ovs-ri', 'i', { type: 'button', 'aria-label': 'The alert rules' }); iaTip(ri, rulesT);
+      const rail = E('aside', 'ovs-rail', [E('div', 'ovs-rh', [E('h2', 'ovs-kick', 'Alerts'), ri]),
+        AL.length ? E('ol', 'ovs-al', AL.slice(0, C.max).map(([k, v, d, to], i) => E('li', null, [E('button', 'ovs-ab', [E('b', null, k), E('span', 'v', v), E('span', 'd', d)],
+          { type: 'button', onclick: go(to[0], to[1]), 'aria-label': `${k}: ${v}. ${d}. Opens ${to[2]}.` })], { style: `--i:${i}` }))) : E('p', 'ovs-none', 'Nothing to flag.'),
+        E('p', 'ovs-rn', rulesT)], { 'aria-label': 'Alerts' });
+
+      /* who looks after them */
+      const who = P10.teamEl ? E('section', 'ovs-who', [E('h3', 'ovs-q', 'Who is on it?'), P10.teamEl]) : null;
+      /* the masthead: printed only */
+      const mk = document.querySelector('.ep-foot .ep-mark'), d0 = new Date(T0), fyq = `FY${String(pl4FYOf(T0)).slice(-2)} Q${Math.floor(((d0.getUTCMonth() + 11) % 12) / 3) + 1}`;
+      const mast = E('header', 'ovs-mast', [E('div', 'lock', [mk ? mk.cloneNode(true) : null, E('span', null, [E('b', null, 'Sentinel'), ' · Account brief'])].filter(Boolean)), E('h1', null, acc.name || A),
+        E('div', 'meta', [E('b', null, `As of ${asOf} · ${fyq}`), E('span', null, 'Internal · confidential')])], { 'aria-hidden': 'true' });
+      return { mast, card, rail, who }; };
     const footP1 = E('footer', 'ov5-foot ovp1-foot', [E('span', null, `Figures as of ${asOf}`), E('span', 'ov5-fl', [tog('src', 'Sources', 'Hide sources', '.ov5-srcp')])]);
-    let railE = null; try { railE = railP1(); } catch (e) { c360Err(e, 'ovp1:rail'); railE = E('aside', 'ov10-card ovp1-rail', [E('div', 'ovp1-rh', [E('h3', null, 'Alerts')]), E('p', 'ovp1-none', 'The alerts could not be read for this account.')]); }
-    /* the health score, the six categories, What to watch, the status key, How this is judged and Present are not drawn: their code
-       above still runs, so Phase 2 can bring the score back */
-    const page = E('div', 'ov10 ovp1', [E('div', 'ovp1-grid', [aboutC, railE, tiles].filter(Boolean)), footP1, srcP].filter(Boolean));
+    let B1 = null; try { B1 = briefP1(); } catch (e) { c360Err(e, 'ovp1:brief'); }
+    /* the health score, the six categories, What to watch, the status key, How this is judged, Present and the four figures' tiles
+       are not drawn: their code above still runs, so Phase 2 can bring the score back */
+    const page = B1 ? E('div', 'ov10 ovp1 ovs', [B1.mast, B1.card, B1.rail, B1.who, footP1, srcP].filter(Boolean))
+      : E('div', 'ov10 ovp1', [E('p', 'ovp1-fail', 'The Overview could not be drawn for this account; the error is in the console. The other tabs are not affected.')]);
+    /* the arrival: once per account in a visit (the company line, each question in turn, then the alerts and the team); not for the
+       Overviews drawn off screen to read peers (__ov6Peer), so the first one a person sees still arrives */
+    if (B1 && !window.__ov6Peer) { page.querySelectorAll('.ovs-lane').forEach((l, i) => l.style.setProperty('--i', i)); const seen = window.__ovsSeen = window.__ovsSeen || new Set(); if (!seen.has(A)) { seen.add(A); page.classList.add('go'); } }
     return page;
   };
   let v10 = null; if (!OV10.off) { try { v10 = ov10Build(); } catch (e) { c360Err(e, 'ov10'); v10 = null; } }
