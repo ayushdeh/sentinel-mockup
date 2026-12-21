@@ -1,7 +1,7 @@
 # Sentinel v8: the Overview as a strategic brief, context to continue from
 
 For whoever picks this up next: Ayushman in another chat, Ankur, or either one's Claude.
-File: `sentinel-mockup-dev-v8.html` (opens the same way as v7, workbook beside it). Written 21 Dec 2026; updated the same day, from the Sentinel thread, for v8.1 and v8.2.
+File: `sentinel-mockup-dev-v8.html` (opens the same way as v7, workbook beside it). Written 21 Dec 2026; updated the same day, from the Sentinel thread, for v8.1 to v8.3.
 
 All of the v8 work was done on 21 Dec 2026 in a chat thread that was not the Sentinel thread. This note carries what that chat knew, so the work can continue anywhere. Nothing else is needed from that chat except the two option images named under "Open decision".
 
@@ -11,7 +11,8 @@ All of the v8 work was done on 21 Dec 2026 in a chat thread that was not the Sen
   - `647fe28` v8 as first built (About, four figures with small charts, an alert rail). Kept as a revert point.
   - `e02abb5` v8 with the Overview as a strategic brief (three questions, the alerts in a column on the right).
   - `456d70e` v8.1: the alerts as one bar across the top (option B below). `OVS_ALERT_BAR = false` restores the column.
-  - `d11f314` v8.2: a try, the brief as eight questions on the score's six categories, with Feature adoption. `OVS_SIX = false` restores the three questions. This is the current file; whether the try stays is Ayushman's call.
+  - `d11f314` v8.2: a try, the brief as eight questions on the score's six categories, with Feature adoption. `OVS_SIX = false` restores the three questions. Ayushman's verdict: "grid is good", but it looked like a table.
+  - v8.3 (see `git log --oneline`): the same grid restyled so it no longer reads as a table. This is the current file.
 - `sentinel-mockup-dev-v7.html` still has its own uncommitted edits (the health-panel detail work and `OVX_WATCH_RANKED`). They were not touched or committed.
 - The alerts layout is decided: option B, built in v8.1. See "Decided: the alerts as a bar".
 
@@ -83,6 +84,17 @@ What each category could also carry, from measures that already exist (none of i
 
 To weigh: the VP found "What to watch" too close to a one-to-one map of the scoring categories. This layout is organised by the same six, as facts and not as judgements, and it is denser than three questions. The category names are not printed on the page.
 
+### How the grid is styled (v8.3)
+
+v8.2 put a hairline on every side of every cell, and Ayushman said it had "a tabular look". v8.3 keeps the eight questions where they are and changes only the drawing:
+
+- **Worth is one panel down the left.** Its two questions share a rounded block in Ash (`--ink`) with the figures in white: the page's one dark block, and the first thing the eye lands on. `OVS_WORTH = 'stone'` sets it on the stone tint of the alerts bar, the quieter version. Both were shown to Ayushman; which stays is his call.
+- **The six category questions are open entries.** Each sits under its own exhibit top rule (`--hair-strong`), with a 36px gutter between entries and no vertical rules.
+- **Under the pointer** an entry's rule turns to ink, its question underlines and its chevron steps forward.
+- The panel prints as it shows.
+
+`OVS_SIX_RULED = true` brings the ruled lattice of v8.2 back. The styles are the last block of the style element (`.ovs-six.open`, `.ovs-six.open.ash`).
+
 ### The alerts
 
 Fixed rules, as of `D.meta.today`. At most five lines, overdue first. A line appears only when its rule fires; each opens its tab.
@@ -120,7 +132,7 @@ The thresholds are in `OVP1_RAIL` (`expiryDays: 120`, `closeDays: 30`, `max: 5`)
 - `const briefP1` : inside `ov5Page`; builds the card, the alerts, the team row and the masthead. The page is assembled just under it.
 - `const OVP1_RAIL` : the alert thresholds.
 - `const ASK_ON`, `const AHP` : the two switches above.
-- `const OVS_ALERT_BAR`, `const OVS_SIX` : beside `OVP1_RAIL`. The bar is built next to the rail in `briefP1` (`const bar`), the eight cells in the block marked `Sentinel v8.2` (`let SIX`). Their styles are the last two blocks of the style element (`.ovs-bar`, `.ovs-six`, `.ovs-cell`).
+- `const OVS_ALERT_BAR`, `const OVS_SIX`, `const OVS_SIX_RULED`, `const OVS_WORTH` : beside `OVP1_RAIL`. The bar is built next to the rail in `briefP1` (`const bar`), the eight cells in the block marked `Sentinel v8.2` (`let SIX`). Their styles are the last two blocks of the style element (`.ovs-bar`, `.ovs-six`, `.ovs-cell`).
 
 ## Decided: the alerts as a bar (option B, built in v8.1)
 
@@ -148,14 +160,14 @@ With few alerts the column was mostly empty tint and still took a third of the w
 - Print: one page on A4 and on Letter for all six accounts.
 - Not checked: a screen reader, a real printer, Safari or Firefox.
 
-## Checks run on `d11f314`
+## Checks run on `d11f314`, and again on v8.3
 
-- Kentworth Group, Alderman Digital, Sample Account 01, a group (Alderman Brands), an account with no alerts and one with no feature telemetry at 1440×900: no script errors, no clipped text, no sideways scroll. The page is 6px taller than v8.1 and 64px taller than `e02abb5`.
+- Kentworth Group, Alderman Digital, Sample Account 01, a group (Alderman Brands), an account with no alerts and one with no feature telemetry at 1440×900: no script errors, no clipped text, no sideways scroll. v8.2 was 6px taller than v8.1; v8.3 is 16px taller again (80px over `e02abb5`), so with a company line the "Figures as of" foot line sits at the fold at 900px high.
 - Sixty accounts opened in turn: none to five alerts, the bar always one line at 1440.
 - Every question and every alert opens its tab by mouse; the questions follow the download button in keyboard order. The three tooltips show.
 - Print: one landscape page on A4 and on Letter for four accounts, the facts line under each alert.
 - 1180, 1024 and 768 wide: the bar wraps, the questions go to two columns. Looked at once, not tuned.
-- Each switch off draws the earlier page (same size, same text).
+- Each switch off draws the earlier page (same size, same text); `OVS_SIX_RULED = true` draws v8.2 to the pixel. The Ash panel's text colours all clear 4.5:1 on Ash.
 - Ten other tab views for two accounts: no errors.
 
 ## How Ayushman works on this file
