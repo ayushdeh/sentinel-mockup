@@ -88,7 +88,7 @@ To weigh: the VP found "What to watch" too close to a one-to-one map of the scor
 
 v8.2 put a hairline on every side of every cell, and Ayushman said it had "a tabular look". v8.3 keeps the eight questions where they are and changes only the drawing:
 
-- **Worth is one panel down the left.** Its two questions share a rounded block in Ash (`--ink`) with the figures in white: the page's one dark block, and the first thing the eye lands on. `OVS_WORTH = 'stone'` sets it on the stone tint of the alerts bar, the quieter version. Both were shown to Ayushman; which stays is his call.
+- **Worth is one panel down the left.** Its two questions share a rounded block on the stone tint of the alerts bar (`--desk`). An Ash version with the figures in white was built first and shown beside it; Ayushman chose stone. `OVS_WORTH = 'ash'` draws the dark one.
 - **The six category questions are open entries.** Each sits under its own exhibit top rule (`--hair-strong`), with a 36px gutter between entries and no vertical rules.
 - **Under the pointer** an entry's rule turns to ink, its question underlines and its chevron steps forward.
 - The panel prints as it shows.
