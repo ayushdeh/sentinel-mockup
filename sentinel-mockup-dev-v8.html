@@ -20767,6 +20767,50 @@ html[data-theme="everpure"] #panel .ovs-card { box-shadow: var(--shadow-hero) !i
   #panel .ovs-bar .ovs-none { padding: 0; border-left: 0; }
   #panel .ovs-bar .ovs-rn { grid-column: 1 / -1; padding: 8px 0 0; }
 }
+
+/* ── Sentinel v8.2 (21 Dec 2026) · the brief as eight questions (OVS_SIX): what the account is worth, twice, then one question for
+   each of the score's six categories (Retention, Growth, Adoption / Install base, Support, Relationship). One grammar throughout:
+   the question (it opens the tab that holds the working), one figure, what it is, one line of facts. Only the first figure is
+   72px. A row's figures share a line. Below 1180px two columns, below 640px one. ── */
+#panel .ovs-six { flex: 1 1 auto; display: grid; grid-template-columns: minmax(0, 1.14fr) repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(2, auto auto auto auto); margin-top: 16px; }
+#panel .ovs-six.top { margin-top: 12px; }
+#panel .ovs-cell { position: relative; display: grid; grid-row: span 4; grid-template-rows: subgrid; justify-items: start; min-width: 0; padding: 16px 24px 18px; border-top: 1px solid var(--hair); border-left: 1px solid var(--hair); }
+#panel .ovs-cell:is([data-k="worth"], [data-k="life"]) { padding-left: 0; border-left: 0; }
+#panel .ovs-cell:is([data-k="ado"], [data-k="rel"]) { padding-right: 0; }
+#panel .ovs-cell:is([data-k="life"], [data-k="ib"], [data-k="sup"], [data-k="rel"]) { padding-bottom: 2px; }
+#panel .ovs-cell .ovs-q { align-self: start; }
+#panel .ovs-qb { all: unset; cursor: pointer; }
+#panel .ovs-qb::before { content: ''; position: absolute; inset: 0; }
+#panel .ovs-qb::after { content: '›'; display: inline-block; margin-left: 7px; font-weight: 400; color: var(--hair-strong); }
+#panel .ovs-cell:hover .ovs-qb { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--hair-strong); }
+#panel .ovs-cell:hover .ovs-qb::after { color: var(--ink); }
+#panel .ovs-qb:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 3px; }
+#panel .ovs .ovs-cell .ovs-f { align-self: end; margin-top: 10px; font-size: 34px; }
+#panel .ovs .ovs-cell.hero .ovs-f { margin-top: 8px; font-size: 72px; }
+#panel .ovs-cell .ovs-w { margin: 7px 0 0; font-size: 14.5px; }
+#panel .ovs-cell .ovs-d { position: relative; margin: 2px 0 0; min-height: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  #panel .ovs.go .ovs-cell > * { animation: ovsUp .5s cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(var(--i, 0) * 80ms + 300ms); }
+}
+@media screen and (max-width: 1180px) {
+  #panel .ovs-six { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: none; }
+  #panel .ovs-cell[data-k="worth"] { grid-area: 1 / 1 / span 4 / auto; } #panel .ovs-cell[data-k="life"] { grid-area: 1 / 2 / span 4 / auto; }
+  #panel .ovs-cell[data-k="ret"] { grid-area: 5 / 1 / span 4 / auto; } #panel .ovs-cell[data-k="gro"] { grid-area: 5 / 2 / span 4 / auto; }
+  #panel .ovs-cell[data-k="ado"] { grid-area: 9 / 1 / span 4 / auto; } #panel .ovs-cell[data-k="ib"] { grid-area: 9 / 2 / span 4 / auto; }
+  #panel .ovs-cell[data-k="sup"] { grid-area: 13 / 1 / span 4 / auto; } #panel .ovs-cell[data-k="rel"] { grid-area: 13 / 2 / span 4 / auto; }
+  #panel .ovs-cell:is([data-k="worth"], [data-k="ret"], [data-k="ado"], [data-k="sup"]) { padding: 16px 24px 18px 0; border-left: 0; }
+  #panel .ovs-cell:is([data-k="life"], [data-k="gro"], [data-k="ib"], [data-k="rel"]) { padding: 16px 0 18px 24px; border-left: 1px solid var(--hair); }
+  #panel .ovs .ovs-cell.hero .ovs-f { font-size: 56px; }
+}
+@media screen and (max-width: 640px) {
+  #panel .ovs-six { grid-template-columns: minmax(0, 1fr); }
+  #panel .ovs-six > .ovs-cell { grid-column: 1; padding: 14px 0 16px; border-left: 0; }
+  #panel .ovs-cell[data-k="worth"] { grid-row: 1 / span 4; } #panel .ovs-cell[data-k="life"] { grid-row: 5 / span 4; } #panel .ovs-cell[data-k="ret"] { grid-row: 9 / span 4; } #panel .ovs-cell[data-k="gro"] { grid-row: 13 / span 4; }
+  #panel .ovs-cell[data-k="ado"] { grid-row: 17 / span 4; } #panel .ovs-cell[data-k="ib"] { grid-row: 21 / span 4; } #panel .ovs-cell[data-k="sup"] { grid-row: 25 / span 4; } #panel .ovs-cell[data-k="rel"] { grid-row: 29 / span 4; }
+}
+@media print {
+  #panel .ovs-qb::after { content: none; }
+}
 </style>
 </head>
 <body>
@@ -60979,6 +61023,7 @@ let OV5_OPEN = null;
    many days; closeDays: open deals closing within this many days. */
 const OVP1_RAIL = { expiryDays: 120, closeDays: 30, max: 5 };
 const OVS_ALERT_BAR = true;   /* Sentinel v8.1 (21 Dec 2026): the alerts as one bar across the top of the Overview and the card at full width (the facts line on hover, and in print). false: the column on the right, as first built */
+const OVS_SIX = true;   /* Sentinel v8.2 (21 Dec 2026): the brief as eight questions, the two on what the account is worth and one for each of the score's six categories (Adoption and Relationship are new on the page). false: the three questions, as in v8.1. Needs OVS_ALERT_BAR */
 const OV10 = { off: false };   /* v10 (26 Nov 2026): the Overview top as profile + health on the left, the five sections on the right, the four figures, What to watch; off: the v8.7 layout */   /* phone: which quadrants are open (null: the worst one) */
 /* short names on the page; the full name stays in the tooltip and the rules table's source */
 const OV5_SHORT = { 'Pipeline coverage of a typical year': 'Pipeline coverage', 'Arrays projected to run out within 12 months': 'Capacity run-out, 12 months',
@@ -62068,7 +62113,7 @@ function ov5Page(panel, A, R, dims, T0) {
       /* a figure: the number large, its currency sign and unit small, as the theme's hero card sets them */
       const figE = (txt, hero) => { const m = /^(\$?)([\d.,]+)\s*(\D.*)?$/.exec(String(txt).trim()), cls = 'ovs-f' + (hero ? ' hero' : '');
         if (!m) return E('b', cls, String(txt)); const u = (m[3] || '').trim();
-        return E('b', cls, [m[1] ? E('span', 'c', m[1]) : null, m[2], u ? E('span', /^[KMB]$/.test(u) ? 'u' : 'w', u) : null].filter(Boolean)); };
+        return E('b', cls, [m[1] ? E('span', 'c', m[1]) : null, m[2], u ? E('span', /^[KMB%]$/.test(u) ? 'u' : 'w', u) : null].filter(Boolean)); };
       const ans = (fig, what, line, tone, tip) => { const d = line ? E('p', 'ovs-d' + (tone ? ' ' + tone : ''), line) : null; if (d && tip) iaTip(d, tip);
         return E('div', 'ovs-a', [fig, E('p', 'ovs-w', what), d].filter(Boolean)); };
       const lane = (q, a1, a2, links) => E('section', 'ovs-lane', [E('h3', 'ovs-q', q), a1, a2,
@@ -62097,12 +62142,36 @@ function ov5Page(panel, A, R, dims, T0) {
         ans(figE(op.length ? fm(val(op)) : 'None'), 'open deals', op.length ? `${_pl(op.length, 'deal')} · ${opIn ? fmtNum(opIn) + ' closing in 12 months' : 'none closing in 12 months'}` : ''),
         [['Renewals', 'revenue', 'Renewals'], ['Deals', 'deals', 'Pipeline']]);
 
+      /* ── Sentinel v8.2 (21 Dec 2026) · OVS_SIX: the same answers regrouped. The two on what the account is worth, then one question
+         for each of the score's six categories: Retention, Growth, Adoption / Install base, Support, Relationship. Adoption (feature
+         adoption) and Relationship (buying roles, meetings) are new on the page; their figures are read from the measures the score
+         is built on (ovxHealthOf), shown as facts with no band and no colour. A question opens the tab that holds its working. ── */
+      let SIX = null;
+      if (OVS_SIX && OVS_ALERT_BAR) { let HF = {}; try { HF = OVXN ? ovxHealthOf(OVXN).rows : {}; } catch (e) { c360Err(e, 'ovp1:six'); }
+        const got = id => !!(HF[id] && HF[id].fig && !/^(no data|too few)/i.test(HF[id].fig));
+        const cell = (k, q, to, fig, what, line, tone, tip) => { const qb = E('button', 'ovs-qb', q, { type: 'button', onclick: go(to[0], to[1]), 'aria-label': `${q} Opens ${to[2]}.` });
+          const d = E('p', 'ovs-d' + (tone ? ' ' + tone : ''), line || ''); if (line && tip) iaTip(d, tip);
+          return E('section', 'ovs-cell' + (k === 'worth' ? ' hero' : ''), [E('h3', 'ovs-q', [qb]), fig, E('p', 'ovs-w', what), d], { 'data-k': k }); };
+        const fa = HF.featadopt || {}, ind = /^industry\s+(\S+)$/.exec(fa.ac || ''), rl = HF.roles || {}, mt = HF.meetings || {}, nM = Number(mt.fig);
+        const cells = [
+          cell('worth', 'What are they worth to us?', ['revenue', 'Bookings', 'Bookings'], figE(fm(M.pv || 0), true), since && since.since ? `booked since ${mY(since.since)}` : 'booked to date', yoy[0], yoy[1], 'Net bookings in the last 12 months against the 12 months before.'),
+          cell('ret', 'Will they renew?', ['revenue', 'Renewals', 'Renewals'], figE(due.length ? fm(val(due)) : 'None'), 'renewals due in 12 months', due.length ? `${_pl(due.length, 'contract')} · ${nq.length ? fmtNum(nq.length) + ' unquoted' : 'all quoted'}` : ''),
+          cell('gro', 'What is in the pipeline?', ['deals', 'Pipeline', 'Deals'], figE(op.length ? fm(val(op)) : 'None'), 'open deals', op.length ? `${_pl(op.length, 'deal')} · ${opIn ? fmtNum(opIn) + ' closing in 12 months' : 'none closing in 12 months'}` : ''),
+          cell('ado', 'Are they using what they bought?', ['install-base', 'Fleet', 'Install base'], figE(got('featadopt') ? fa.fig : '—'), 'feature adoption', got('featadopt') ? (ind ? `against ${ind[1]} across the industry` : fa.ac) : 'no feature telemetry'),
+          cell('life', 'And over their lifetime?', ['revenue', 'CLV', 'Lifetime value'], figE(lv.v), /modelled/i.test(lv.sub) ? 'lifetime value, modelled' : 'lifetime value', lv.dl.replace(/ vs a year ago$/, ' on a year ago'), lv.tone),
+          cell('ib', 'What do we look after?', ['install-base', 'Fleet', 'Install base'], figE(ib.v), isParent(A) ? ib.sub : `at ${ib.sub}`, ib.dl.replace(/^no arrays added in the last 12 months$/, 'none added in 12 months').replace(/ arrays? added in the last 12 months$/, ' added in 12 months'), ib.tone),
+          cell('sup', 'What is open with support?', ['service', 'Cases', 'Service'], figE(sv.v), [M.esc ? _pl(M.esc, 'escalation') : 'no escalations', M.sev1 ? `${M.sev1} Sev 1` : null, M.sev2 ? `${M.sev2} Sev 2` : null].filter(Boolean).join(' · '),
+            sv.dl.replace(/\s*\(\d[\d,]*\)\s*$/, '').replace(/ more than a year ago$/, ' on a year ago').replace(/ fewer than a year ago$/, ' on a year ago'), sv.tone),
+          cell('rel', 'Do we know the right people?', ['company', 'Company profile', 'Company'], figE(got('roles') ? rl.fig : '—'), 'buying roles covered', got('meetings') ? (isFinite(nM) ? `${_pl(nM, 'meeting')} in the last 90 days` : `meetings in the last 90 days: ${mt.fig}`) : 'no meetings on record')];
+        cells.forEach((c, i) => c.style.setProperty('--i', i));
+        SIX = E('div', 'ovs-six' + (showD ? '' : ' top'), cells); }
+
       /* the company in a line, where it has a named source */
       const co = P10.co || {}, srcL = showD ? `Source: ${co.source_name}${co.retrieved && Date.parse(co.retrieved) ? ', ' + mY(co.retrieved) : ''}${P10.grp ? ' · group profile' : ''}` : '';
       const dlB = E('button', 'ovs-dl', [E('span', 'ic', null, { 'aria-hidden': 'true' }), 'Download one-pager'], { type: 'button', onclick: () => { const t0 = document.title; document.title = `${acc.name || A} - account brief - ${asOf}`; window.print(); document.title = t0; } });
       dlB.querySelector('.ic').innerHTML = '<svg viewBox="0 0 16 16"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>';
       const card = E('section', 'ovs-card', [E('div', 'ovs-hh', [E('h2', 'ovs-kick', 'Account brief'), P10.tags || null, dlB].filter(Boolean)),
-        showD ? E('p', 'ovs-lead', P10.txt) : null, showD ? E('p', 'ovs-src', srcL) : null, E('div', 'ovs-lanes' + (showD ? '' : ' top'), [L1, L2, L3])].filter(Boolean), { 'aria-label': 'Account brief' });
+        showD ? E('p', 'ovs-lead', P10.txt) : null, showD ? E('p', 'ovs-src', srcL) : null, SIX || E('div', 'ovs-lanes' + (showD ? '' : ' top'), [L1, L2, L3])].filter(Boolean), { 'aria-label': 'Account brief' });
 
       /* the alerts: the five rules, one line each, overdue first, then by how soon */
       const late = dated.filter(o => cd(o) < T0).sort((a, b) => cd(a) - cd(b)), near = dated.filter(o => cd(o) >= T0 && cd(o) <= T0 + C.closeDays * DAYp).sort((a, b) => cd(a) - cd(b));
