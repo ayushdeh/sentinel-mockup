@@ -20851,6 +20851,13 @@ html[data-theme="everpure"] #panel .ovs-card { box-shadow: var(--shadow-hero) !i
   #panel .ovs-six.open > .ovs-cell[data-k="life"] { border-radius: 0 0 16px 16px; background-image: linear-gradient(var(--hair), var(--hair)); }
   #panel .ovs-six.open.ash > .ovs-cell[data-k="life"] { background-image: linear-gradient(#5A554E, #5A554E); }
 }
+
+/* ── Sentinel v8.5 (21 Dec 2026) · the company line across the card (OVS_LEAD_WIDE). With the alerts in a bar the card is full
+   width, and the 74ch cap left a third of it empty. The line now runs the card's width at 24px, about 90 characters a line, and
+   reads as the card's headline. Smaller on narrow screens; the print sheet keeps it at its zoomed size. ── */
+#panel .ovs-lead.wide { max-width: none; margin-top: 12px; font-size: 24px; line-height: 1.38; letter-spacing: -.012em; text-wrap: pretty; }
+@media screen and (max-width: 900px) { #panel .ovs-lead.wide { font-size: 21px; } }
+@media screen and (max-width: 640px) { #panel .ovs-lead.wide { font-size: 18px; letter-spacing: -.005em; } }
 </style>
 </head>
 <body>
@@ -61065,6 +61072,7 @@ const OVP1_RAIL = { expiryDays: 120, closeDays: 30, max: 5 };
 const OVS_ALERT_BAR = true;   /* Sentinel v8.1 (21 Dec 2026): the alerts as one bar across the top of the Overview and the card at full width (the facts line on hover, and in print). false: the column on the right, as first built */
 const OVS_SIX = true;   /* Sentinel v8.2 (21 Dec 2026): the brief as eight questions, the two on what the account is worth and one for each of the score's six categories (Adoption and Relationship are new on the page). false: the three questions, as in v8.1. Needs OVS_ALERT_BAR */
 const OVS_SIX_RULED = false;   /* Sentinel v8.3 (21 Dec 2026): true draws the eight questions as the ruled lattice of v8.2 (a hairline on every side of every cell). false: worth as one flat step of stone on the left, the six category questions as open entries under a top rule */
+const OVS_LEAD_WIDE = true;   /* Sentinel v8.5 (21 Dec 2026): the company line across the card's full width at 24px. false: capped at 74ch at 18px, as before */
 const OVS_WORTH = 'stone';   /* Sentinel v8.3: 'ash' sets the worth panel in Ash with white figures, the page's one dark block; 'stone' keeps it on the stone tint */
 const OV10 = { off: false };   /* v10 (26 Nov 2026): the Overview top as profile + health on the left, the five sections on the right, the four figures, What to watch; off: the v8.7 layout */   /* phone: which quadrants are open (null: the worst one) */
 /* short names on the page; the full name stays in the tooltip and the rules table's source */
@@ -62213,7 +62221,7 @@ function ov5Page(panel, A, R, dims, T0) {
       const dlB = E('button', 'ovs-dl', [E('span', 'ic', null, { 'aria-hidden': 'true' }), 'Download one-pager'], { type: 'button', onclick: () => { const t0 = document.title; document.title = `${acc.name || A} - account brief - ${asOf}`; window.print(); document.title = t0; } });
       dlB.querySelector('.ic').innerHTML = '<svg viewBox="0 0 16 16"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>';
       const card = E('section', 'ovs-card', [E('div', 'ovs-hh', [E('h2', 'ovs-kick', 'Account brief'), P10.tags || null, dlB].filter(Boolean)),
-        showD ? E('p', 'ovs-lead', P10.txt) : null, showD ? E('p', 'ovs-src', srcL) : null, SIX || E('div', 'ovs-lanes' + (showD ? '' : ' top'), [L1, L2, L3])].filter(Boolean), { 'aria-label': 'Account brief' });
+        showD ? E('p', 'ovs-lead' + (OVS_LEAD_WIDE ? ' wide' : ''), P10.txt) : null, showD ? E('p', 'ovs-src', srcL) : null, SIX || E('div', 'ovs-lanes' + (showD ? '' : ' top'), [L1, L2, L3])].filter(Boolean), { 'aria-label': 'Account brief' });
 
       /* the alerts: the five rules, one line each, overdue first, then by how soon */
       const late = dated.filter(o => cd(o) < T0).sort((a, b) => cd(a) - cd(b)), near = dated.filter(o => cd(o) >= T0 && cd(o) <= T0 + C.closeDays * DAYp).sort((a, b) => cd(a) - cd(b));

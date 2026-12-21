@@ -1,7 +1,7 @@
 # Sentinel v8: the Overview as a strategic brief, context to continue from
 
 For whoever picks this up next: Ayushman in another chat, Ankur, or either one's Claude.
-File: `sentinel-mockup-dev-v8.html` (opens the same way as v7, workbook beside it). Written 21 Dec 2026; updated the same day, from the Sentinel thread, for v8.1 to v8.3.
+File: `sentinel-mockup-dev-v8.html` (opens the same way as v7, workbook beside it). Written 21 Dec 2026; updated the same day, from the Sentinel thread, for v8.1 to v8.5.
 
 All of the v8 work was done on 21 Dec 2026 in a chat thread that was not the Sentinel thread. This note carries what that chat knew, so the work can continue anywhere. Nothing else is needed from that chat except the two option images named under "Open decision".
 
@@ -41,7 +41,7 @@ Ayushman's decisions on top of that, same day:
 One raised card, "Account brief", in Ankur's exhibit grammar (the page's one `--r-card` card with `--shadow-hero`, one 72px figure, the second ink for headings, hairlines rather than boxes).
 
 - **Header row:** the kicker, the segment tags, a "Download one-pager" button.
-- **The company in a line**, only when the company row has `source_name`. Under it: "Source: <name>, <month year>", plus "group profile" when the text is the parent's.
+- **The company in a line**, only when the company row has `source_name`. Since v8.5 it runs the card's full width at 24px (`OVS_LEAD_WIDE`), about 90 characters a line, two lines for every account that has one; before, it was capped at 74ch at 18px, which left a third of the full-width card empty. Under it: "Source: <name>, <month year>", plus "group profile" when the text is the parent's.
 - **Eight questions** in a 4 × 2 grid (v8.2, see the next section). Before v8.2, and with `OVS_SIX = false`: **three questions**, side by side, each with two answers (a figure, what it is, one line of facts) and links to the tabs:
 
 | Question | First answer | Second answer | Links |
@@ -132,7 +132,7 @@ The thresholds are in `OVP1_RAIL` (`expiryDays: 120`, `closeDays: 30`, `max: 5`)
 - `const briefP1` : inside `ov5Page`; builds the card, the alerts, the team row and the masthead. The page is assembled just under it.
 - `const OVP1_RAIL` : the alert thresholds.
 - `const ASK_ON`, `const AHP` : the two switches above.
-- `const OVS_ALERT_BAR`, `const OVS_SIX`, `const OVS_SIX_RULED`, `const OVS_WORTH` : beside `OVP1_RAIL`. The bar is built next to the rail in `briefP1` (`const bar`), the eight cells in the block marked `Sentinel v8.2` (`let SIX`). Their styles are the last two blocks of the style element (`.ovs-bar`, `.ovs-six`, `.ovs-cell`).
+- `const OVS_ALERT_BAR`, `const OVS_SIX`, `const OVS_SIX_RULED`, `const OVS_LEAD_WIDE`, `const OVS_WORTH` : beside `OVP1_RAIL`. The bar is built next to the rail in `briefP1` (`const bar`), the eight cells in the block marked `Sentinel v8.2` (`let SIX`). Their styles are the last two blocks of the style element (`.ovs-bar`, `.ovs-six`, `.ovs-cell`).
 
 ## Decided: the alerts as a bar (option B, built in v8.1)
 
