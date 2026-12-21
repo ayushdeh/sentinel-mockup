@@ -1,7 +1,7 @@
 # Sentinel v8: the Overview as a strategic brief, context to continue from
 
 For whoever picks this up next: Ayushman in another chat, Ankur, or either one's Claude.
-File: `sentinel-mockup-dev-v8.html` (opens the same way as v7, workbook beside it). Written 21 Dec 2026.
+File: `sentinel-mockup-dev-v8.html` (opens the same way as v7, workbook beside it). Written 21 Dec 2026; updated the same day, from the Sentinel thread, for v8.1 and v8.2.
 
 All of the v8 work was done on 21 Dec 2026 in a chat thread that was not the Sentinel thread. This note carries what that chat knew, so the work can continue anywhere. Nothing else is needed from that chat except the two option images named under "Open decision".
 
@@ -9,9 +9,11 @@ All of the v8 work was done on 21 Dec 2026 in a chat thread that was not the Sen
 
 - `sentinel-mockup-dev-v8.html` is committed in the local git of this folder:
   - `647fe28` v8 as first built (About, four figures with small charts, an alert rail). Kept as a revert point.
-  - `e02abb5` v8 with the Overview as a strategic brief. This is the current file.
+  - `e02abb5` v8 with the Overview as a strategic brief (three questions, the alerts in a column on the right).
+  - `456d70e` v8.1: the alerts as one bar across the top (option B below). `OVS_ALERT_BAR = false` restores the column.
+  - `d11f314` v8.2: a try, the brief as eight questions on the score's six categories, with Feature adoption. `OVS_SIX = false` restores the three questions. This is the current file; whether the try stays is Ayushman's call.
 - `sentinel-mockup-dev-v7.html` still has its own uncommitted edits (the health-panel detail work and `OVX_WATCH_RANKED`). They were not touched or committed.
-- One decision is open: how to lay out the alerts. See "Open decision".
+- The alerts layout is decided: option B, built in v8.1. See "Decided: the alerts as a bar".
 
 ## Why v8 exists
 
@@ -39,7 +41,7 @@ One raised card, "Account brief", in Ankur's exhibit grammar (the page's one `--
 
 - **Header row:** the kicker, the segment tags, a "Download one-pager" button.
 - **The company in a line**, only when the company row has `source_name`. Under it: "Source: <name>, <month year>", plus "group profile" when the text is the parent's.
-- **Three questions**, side by side, each with two answers (a figure, what it is, one line of facts) and links to the tabs:
+- **Eight questions** in a 4 × 2 grid (v8.2, see the next section). Before v8.2, and with `OVS_SIX = false`: **three questions**, side by side, each with two answers (a figure, what it is, one line of facts) and links to the tabs:
 
 | Question | First answer | Second answer | Links |
 |---|---|---|---|
@@ -47,11 +49,39 @@ One raised card, "Account brief", in Ankur's exhibit grammar (the page's one `--
 | What do we look after? | Arrays, sites, added in 12 months | Open cases, escalations and Sev 1 / Sev 2, change on a year ago | Install base, Service |
 | What is coming up? | Renewals due in 12 months, contracts, unquoted | Open deals, count, closing in 12 months | Renewals, Deals |
 
-- **Alerts** in a 360px column on the right (see "Open decision").
-- **"Who is on it?"** under the card: account manager, customer success, systems engineer.
+- **Alerts** as one bar between the tabs and the card (v8.1). Before v8.1, and with `OVS_ALERT_BAR = false`: a 360px column on the right.
+- **"Who is on it?"** as a row under the card: account manager, customer success, systems engineer. Ayushman does not want it as a fourth column of the card.
 - A foot line: "Figures as of <date>" and Sources.
 
 Every figure is read from the models the tabs use. The four tiles of v7 (`P10.stats`) are still built and are read for their values, but not drawn. "Year on year" is net bookings in the last 12 months against the 12 before; the hover says so.
+
+### The eight questions (v8.2, a try)
+
+Asked for on 21 Dec: regroup the cards by the score's six categories, see what can be added, and get Feature adoption onto the page. One grammar for every cell: the question (it is the door to the tab; the link rows are gone), one figure, what it is, one line of facts. Only the first figure is 72px. No score, no band, no status colour.
+
+| Cell | Category | Figure | Facts | Opens |
+|---|---|---|---|---|
+| What are they worth to us? | Value | Lifetime net bookings, "booked since <month year>" | year on year | Financials › Bookings |
+| Will they renew? | Retention | Renewals due in 12 months | contracts, unquoted | Financials › Renewals |
+| What is in the pipeline? | Growth | Open deals | count, closing in 12 months | Deals › Pipeline |
+| Are they using what they bought? | Adoption (new) | Feature adoption, % | "against <x>% across the industry" | Install base › Fleet |
+| And over their lifetime? | Value | Lifetime value, "modelled" where it is | change on a year ago | Financials › CLV |
+| What do we look after? | Install base | Arrays, sites | added in 12 months | Install base › Fleet |
+| What is open with support? | Support | Open cases; escalations and Sev 1 / Sev 2 | change on a year ago | Service › Cases |
+| Do we know the right people? | Relationship (new) | Buying roles covered, "n of 4" | meetings in the last 90 days | Company › Company profile |
+
+The six answers of the three-question layout are all still there, re-homed. The two new figures are read from the measures the score is built on (`ovxHealthOf(OVXN).rows`: `featadopt`, `roles`, `meetings`), so they agree with the tabs and with the score when it returns. Where a measure has no data the cell shows a dash and says so ("no feature telemetry").
+
+What each category could also carry, from measures that already exist (none of it is on the page; Ayushman picks):
+
+- Retention: renewals lapsed, renewals without a quote, support coverage.
+- Growth: bookings in the last 12 months with the change, advanced-stage pipeline, white space ("n features behind peers").
+- Adoption: SafeMode coverage, Fusion, Evergreen coverage.
+- Install base: capacity in use, arrays running out of capacity within 12 months, software in support.
+- Support: first-response SLA met, median time to resolve.
+- Relationship: executive sponsor and last contact, NPS and CSAT (often too few responses). The cell names no customer person.
+
+To weigh: the VP found "What to watch" too close to a one-to-one map of the scoring categories. This layout is organised by the same six, as facts and not as judgements, and it is denser than three questions. The category names are not printed on the page.
 
 ### The alerts
 
@@ -61,7 +91,7 @@ Fixed rules, as of `D.meta.today`. At most five lines, overdue first. A line app
 |---|---|---|
 | Renewal lapsed or unquoted | a renewal is lapsed, or due within 12 months with status "Not started" | Financials › Renewals |
 | Close date passed | an open deal's close date is before today | Deals › Pipeline |
-| Escalation open | an escalation is active | Service › Escalations |
+| Escalation open | an escalation is active | Service › Cases (the Escalations view is hidden in this build, so the tab opens on Cases) |
 | Deal near close | an open deal closes within 30 days | Deals › Pipeline |
 | Contract expiring | a renewal falls due within 120 days | Financials › Renewals |
 
@@ -90,16 +120,16 @@ The thresholds are in `OVP1_RAIL` (`expiryDays: 120`, `closeDays: 30`, `max: 5`)
 - `const briefP1` : inside `ov5Page`; builds the card, the alerts, the team row and the masthead. The page is assembled just under it.
 - `const OVP1_RAIL` : the alert thresholds.
 - `const ASK_ON`, `const AHP` : the two switches above.
+- `const OVS_ALERT_BAR`, `const OVS_SIX` : beside `OVP1_RAIL`. The bar is built next to the rail in `briefP1` (`const bar`), the eight cells in the block marked `Sentinel v8.2` (`let SIX`). Their styles are the last two blocks of the style element (`.ovs-bar`, `.ovs-six`, `.ovs-cell`).
 
-## Open decision: the alerts take too much room
+## Decided: the alerts as a bar (option B, built in v8.1)
 
-With few alerts the column is mostly empty tint and still takes a third of the width (seen on Alderman Digital, `A-0003`, two alerts). Two fixes were mocked on 21 Dec, not built. Ayushman has the two images ("Alerts option A - fourth question", "Alerts option B - bar across the top").
+With few alerts the column was mostly empty tint and still took a third of the width (seen on Alderman Digital, `A-0003`, two alerts). Two fixes were mocked on 21 Dec; Ayushman chose B the same day. As built: with no alerts the bar stays and says "Nothing to flag."; the facts line shows on hover and on keyboard focus (on a touch screen a tap opens the tab, which shows them); on arrival the bar fades in first. Each of those is a small change if he wants it otherwise. The two options, as they were put:
 
-- **Option B, recommended: a bar across the top.** One tinted bar, about 44px, between the tabs and the card: the kicker "Alerts", then each alert as its label and figure with a hairline between, the (i) at the right. The line of facts moves to hover, and prints under each alert on the one-pager. The card takes the full width and "Who is on it?" becomes its fourth column, people stacked. The page stays the same height (about 808px at 1440 wide) whatever the number of alerts. Five alerts fit on one line at 1440; below about 1180 the bar wraps.
+- **Option B, chosen: a bar across the top.** One tinted bar, about 44px, between the tabs and the card: the kicker "Alerts", then each alert as its label and figure with a hairline between, the (i) at the right. The line of facts moves to hover, and prints under each alert on the one-pager. The card takes the full width. (The mock made "Who is on it?" the card's fourth column; Ayushman did not want that, so it stays a row under the card.) The page stays the same height (about 808px at 1440 wide) whatever the number of alerts. Five alerts fit on one line at 1440; below about 1180 the bar wraps.
 - **Option A: a fourth question in the card.** The alerts move into the card as "What needs attention?", keeping their line of facts; the team row stays below. With two alerts the column is half empty, though white rather than grey. With five the card grows by about 85px and gaps open above the links in the other columns.
 - To weigh: the VP's words were "sidebar alert". A still reads as a column on the right; B does not.
 
-Still to settle when building B: the no-alerts state ("Nothing to flag." or no bar), the facts line on touch screens, the arrival order.
 
 ## Known issues, not fixed
 
@@ -117,6 +147,16 @@ Still to settle when building B: the no-alerts state ("Nothing to flag." or no b
 - Eight other tabs: no errors, no health row, no Ask button. George's older look also draws the brief on the Overview.
 - Print: one page on A4 and on Letter for all six accounts.
 - Not checked: a screen reader, a real printer, Safari or Firefox.
+
+## Checks run on `d11f314`
+
+- Kentworth Group, Alderman Digital, Sample Account 01, a group (Alderman Brands), an account with no alerts and one with no feature telemetry at 1440×900: no script errors, no clipped text, no sideways scroll. The page is 6px taller than v8.1 and 64px taller than `e02abb5`.
+- Sixty accounts opened in turn: none to five alerts, the bar always one line at 1440.
+- Every question and every alert opens its tab by mouse; the questions follow the download button in keyboard order. The three tooltips show.
+- Print: one landscape page on A4 and on Letter for four accounts, the facts line under each alert.
+- 1180, 1024 and 768 wide: the bar wraps, the questions go to two columns. Looked at once, not tuned.
+- Each switch off draws the earlier page (same size, same text).
+- Ten other tab views for two accounts: no errors.
 
 ## How Ayushman works on this file
 
