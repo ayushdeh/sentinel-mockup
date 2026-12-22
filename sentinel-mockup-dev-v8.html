@@ -20858,6 +20858,94 @@ html[data-theme="everpure"] #panel .ovs-card { box-shadow: var(--shadow-hero) !i
 #panel .ovs-lead.wide { max-width: none; margin-top: 12px; font-size: 24px; line-height: 1.38; letter-spacing: -.012em; text-wrap: pretty; }
 @media screen and (max-width: 900px) { #panel .ovs-lead.wide { font-size: 21px; } }
 @media screen and (max-width: 640px) { #panel .ovs-lead.wide { font-size: 18px; letter-spacing: -.005em; } }
+
+/* ── Sentinel v8.6 (22 Dec 2026) · a second arrangement of the brief, chosen with the Grid | Lifecycle toggle in the card's header
+   (OVS_LAYOUT). The same eight answers, set out in the order of the account's life with us. What it is worth sits on one band of
+   stone across the card: booked so far, then lifetime value (the band bleeds into the card's padding so its text lines up with
+   the stops, lifetime value over the fourth). Under it one line runs through five stops: what we look after, whether they use
+   it, what is open with support, what renews, what is in the pipeline. The people question joins the team row. The line carries
+   order, not data, so the page still has no chart; it does not run from bookings to lifetime value, which are different measures
+   (lifetime value can be the smaller). On arrival the line is drawn stop by stop. Below 1180px the stops wrap three across. ── */
+#panel .ovs-lt { flex: none; display: flex; box-sizing: border-box; height: 28px; margin-left: auto; padding: 2px; border: 1px solid var(--hair-strong); border-radius: 999px; }
+#panel .ovs-hh > .ov7p-tags + .ovs-lt { margin-left: 0; }
+#panel .ovs-lt button { all: unset; box-sizing: border-box; display: inline-flex; align-items: center; padding: 0 11px; border-radius: 999px; font: 500 12px/1 var(--font-sans); color: var(--ink-2); cursor: pointer; white-space: nowrap; }
+#panel .ovs-lt button:not([aria-pressed="true"]):hover { color: var(--ink); }
+#panel .ovs-lt button[aria-pressed="true"] { background: var(--ink); color: var(--paper, #fff); font-weight: 600; }
+#panel .ovs-lt button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+#panel .ovs-lc { flex: 1 1 auto; display: flex; flex-direction: column; margin-top: 16px; }
+#panel .ovs-lc.top { margin-top: 12px; }
+#panel .ovs-st { position: relative; min-width: 0; }
+#panel .ovs-st .ovs-q { align-self: start; }
+#panel .ovs-st:hover .ovs-qb { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--hair-strong); }
+#panel .ovs-st:hover .ovs-qb::after { color: var(--ink); transform: translateX(3px); }
+#panel .ovs-st .ovs-w { margin: 7px 0 0; font-size: 14.5px; }
+#panel .ovs-st .ovs-d { position: relative; margin: 2px 0 0; }
+/* what it is worth: one band, each figure with its two lines of text beside it */
+#panel .ovs-ends { --bl: 24px; display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); align-items: stretch; margin: 0 calc(-1 * var(--bl)); padding: 15px var(--bl) 17px; border-radius: 16px; background: var(--desk, #F6F4F1); }
+#panel .ovs-ends > .ovs-st { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto 1fr auto auto; grid-template-areas: "q q" "f ." "f w" "f d"; column-gap: 18px; }
+#panel .ovs-ends .ovs-q { grid-area: q; }
+#panel .ovs-ends .ovs-w { grid-area: w; margin: 0; }
+#panel .ovs-ends .ovs-d { grid-area: d; margin: 2px 0 6px; }
+#panel .ovs .ovs-ends .ovs-f { grid-area: f; align-self: end; margin-top: 8px; font-size: 48px; line-height: .9; }
+#panel .ovs .ovs-ends .ovs-f.hero { font-size: 72px; }
+#panel .ovs-ends > .ovs-st[data-k="life"] .ovs-d { margin-bottom: 3px; }
+/* the line and its five stops */
+#panel .ovs-path { position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); grid-template-rows: auto auto auto auto; margin-top: 28px; padding-bottom: 6px; }
+#panel .ovs-path > .ovs-st { display: grid; grid-row: span 4; grid-template-rows: subgrid; justify-items: start; padding: 20px 24px 0 0; }
+#panel .ovs-path > .ovs-st:last-child { padding-right: 0; }
+#panel .ovs-path > .ovs-st::after { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: var(--hair-strong); transform-origin: 0 50%; }
+#panel .ovs-path > .ovs-st::before { content: ''; position: absolute; z-index: 1; left: 0; top: -4px; box-sizing: border-box; width: 9px; height: 9px; border: 1.5px solid var(--ink); border-radius: 50%; background: var(--panel, #fff); }
+#panel .ovs-path > .ovs-st:hover::before { background: var(--ink); }
+#panel .ovs-path > .ovs-st:hover::after { background: var(--ink); }
+#panel .ovs-path::after { content: ''; position: absolute; right: 0; top: -4px; box-sizing: border-box; width: 9px; height: 9px; border-top: 1.5px solid var(--ink); border-right: 1.5px solid var(--ink); transform: rotate(45deg); }
+#panel .ovs .ovs-path .ovs-f { align-self: end; margin-top: 10px; font-size: 34px; }
+/* the people question, at the end of the team row */
+#panel .ovs-who > .ovs-rel { display: grid; grid-template-columns: repeat(3, auto); justify-content: end; align-items: baseline; column-gap: 5px; max-width: 100%; margin-left: auto; }
+#panel .ovs-who > .ovs-rel .ovs-q { grid-column: 1 / -1; justify-self: end; }
+#panel .ovs .ovs-who > .ovs-rel .ovs-f { margin: 3px 0 0; font-size: 13.5px; letter-spacing: 0; }
+#panel .ovs .ovs-who > .ovs-rel .ovs-f .w { margin-left: .28em; font-size: 1em; }
+#panel .ovs-who > .ovs-rel .ovs-w { margin: 3px 0 0; font-size: 13px; }
+#panel .ovs-who > .ovs-rel .ovs-d { margin: 3px 0 0; }
+#panel .ovs-who > .ovs-rel .ovs-d:not(:empty)::before { content: '·'; margin-right: 5px; }
+/* the arrival: the band, then the line drawn stop by stop */
+@media (prefers-reduced-motion: no-preference) {
+  #panel .ovs-path > .ovs-st::before { transition: background-color .15s ease; }
+  #panel .ovs-path > .ovs-st::after { transition: background-color .15s ease; }
+  #panel .ovs.golc .ovs-ends > .ovs-st > * { animation: ovsUp .5s cubic-bezier(.2, .8, .2, 1) both; animation-delay: 160ms; }
+  #panel .ovs.golc .ovs-ends > .ovs-st[data-k="life"] > * { animation-delay: 280ms; }
+  #panel .ovs.golc .ovs-path > .ovs-st::after { animation: ovsDraw .15s linear both; animation-delay: calc(var(--i, 0) * 150ms + 400ms); }
+  #panel .ovs.golc .ovs-path > .ovs-st::before { animation: ovsFade .2s ease both; animation-delay: calc(var(--i, 0) * 150ms + 380ms); }
+  #panel .ovs.golc .ovs-path > .ovs-st > * { animation: ovsUp .45s cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(var(--i, 0) * 150ms + 420ms); }
+  #panel .ovs.golc .ovs-path::after { animation: ovsFade .2s ease both; animation-delay: 1150ms; }
+  #panel .ovs.golc .ovs-who > .ovs-rel { animation: ovsFade .5s ease both; animation-delay: 1250ms; }
+}
+@keyframes ovsDraw { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@media screen and (max-width: 1180px) {
+  #panel .ovs-path { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: none; padding-bottom: 0; }
+  #panel .ovs-path::after { display: none; }
+  #panel .ovs-path > .ovs-st, #panel .ovs-path > .ovs-st:last-child { padding: 20px 24px 24px 0; }
+}
+@media screen and (max-width: 1060px) {
+  #panel .ovs-who > .ovs-rel { justify-content: start; margin-left: 0; }
+  #panel .ovs-who > .ovs-rel .ovs-q { justify-self: start; }
+}
+@media screen and (max-width: 900px) {
+  #panel .ovs-ends { --bl: 12px; }
+}
+@media screen and (max-width: 760px) {
+  #panel .ovs-ends { grid-template-columns: minmax(0, 1fr); row-gap: 16px; }
+  #panel .ovs .ovs-ends .ovs-f.hero { font-size: 56px; }
+  #panel .ovs-path { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media screen and (max-width: 480px) {
+  #panel .ovs-path { grid-template-columns: minmax(0, 1fr); }
+}
+@media print {
+  #panel .ovs-lt { display: none !important; }
+  #panel .ovs-path > .ovs-st { padding-right: 14px; }
+  #panel .ovs.golc .ovs-path::after, #panel .ovs.golc .ovs-path > .ovs-st::before, #panel .ovs.golc .ovs-path > .ovs-st::after { animation: none !important; }
+}
 </style>
 </head>
 <body>
@@ -61072,6 +61160,7 @@ const OVP1_RAIL = { expiryDays: 120, closeDays: 30, max: 5 };
 const OVS_ALERT_BAR = true;   /* Sentinel v8.1 (21 Dec 2026): the alerts as one bar across the top of the Overview and the card at full width (the facts line on hover, and in print). false: the column on the right, as first built */
 const OVS_SIX = true;   /* Sentinel v8.2 (21 Dec 2026): the brief as eight questions, the two on what the account is worth and one for each of the score's six categories (Adoption and Relationship are new on the page). false: the three questions, as in v8.1. Needs OVS_ALERT_BAR */
 const OVS_SIX_RULED = false;   /* Sentinel v8.3 (21 Dec 2026): true draws the eight questions as the ruled lattice of v8.2 (a hairline on every side of every cell). false: worth as one flat step of stone on the left, the six category questions as open entries under a top rule */
+const OVS_LAYOUT = { toggle: true, v: 'grid' };   /* Sentinel v8.6 (22 Dec 2026): a second arrangement of the brief, 'lifecycle' (worth on one band, then five stops on a line in the order of the account's life with us), beside 'grid'. toggle: the Grid | Lifecycle control in the card's header; false removes it. v: the layout drawn first. Needs OVS_SIX and OVS_ALERT_BAR */
 const OVS_LEAD_WIDE = true;   /* Sentinel v8.5 (21 Dec 2026): the company line across the card's full width at 24px. false: capped at 74ch at 18px, as before */
 const OVS_WORTH = 'stone';   /* Sentinel v8.3: 'ash' sets the worth panel in Ash with white figures, the page's one dark block; 'stone' keeps it on the stone tint */
 const OV10 = { off: false };   /* v10 (26 Nov 2026): the Overview top as profile + health on the left, the five sections on the right, the four figures, What to watch; off: the v8.7 layout */   /* phone: which quadrants are open (null: the worst one) */
@@ -62196,7 +62285,7 @@ function ov5Page(panel, A, R, dims, T0) {
          for each of the score's six categories: Retention, Growth, Adoption / Install base, Support, Relationship. Adoption (feature
          adoption) and Relationship (buying roles, meetings) are new on the page; their figures are read from the measures the score
          is built on (ovxHealthOf), shown as facts with no band and no colour. A question opens the tab that holds its working. ── */
-      let SIX = null;
+      let SIX = null, LIFE = null, REL = null;
       if (OVS_SIX && OVS_ALERT_BAR) { let HF = {}; try { HF = OVXN ? ovxHealthOf(OVXN).rows : {}; } catch (e) { c360Err(e, 'ovp1:six'); }
         const got = id => !!(HF[id] && HF[id].fig && !/^(no data|too few)/i.test(HF[id].fig));
         const cell = (k, q, to, fig, what, line, tone, tip) => { const qb = E('button', 'ovs-qb', q, { type: 'button', onclick: go(to[0], to[1]), 'aria-label': `${q} Opens ${to[2]}.` });
@@ -62214,14 +62303,24 @@ function ov5Page(panel, A, R, dims, T0) {
             sv.dl.replace(/\s*\(\d[\d,]*\)\s*$/, '').replace(/ more than a year ago$/, ' on a year ago').replace(/ fewer than a year ago$/, ' on a year ago'), sv.tone),
           cell('rel', 'Do we know the right people?', ['company', 'Company profile', 'Company'], figE(got('roles') ? rl.fig : '—'), 'buying roles covered', got('meetings') ? (isFinite(nM) ? `${_pl(nM, 'meeting')} in the last 90 days` : `meetings in the last 90 days: ${mt.fig}`) : 'no meetings on record')];
         cells.forEach((c, i) => c.style.setProperty('--i', i));
-        SIX = E('div', 'ovs-six' + (OVS_SIX_RULED ? '' : ' open' + (OVS_WORTH === 'ash' ? ' ash' : '')) + (showD ? '' : ' top'), cells); }
+        /* Sentinel v8.6 (22 Dec 2026) · the lifecycle arrangement: the same eight cells, re-set. Worth and lifetime value on one band;
+           then what we look after, whether they use it, what is open with support, what renews, what is in the pipeline, as five
+           stops on one line; the people question goes to the team row. Only the adoption question is reworded, to fit its stop. */
+        if (OVS_LAYOUT.v === 'lifecycle') { const by = {}; cells.forEach(c => { by[c.dataset.k] = c; c.className = 'ovs-st'; c.style.removeProperty('--i'); });
+          const qa = by.ado.querySelector('.ovs-qb'); qa.textContent = 'Are they using it?'; qa.setAttribute('aria-label', 'Are they using it? Opens Install base.');
+          LIFE = E('div', 'ovs-lc' + (showD ? '' : ' top'), [E('div', 'ovs-ends', [by.worth, by.life]),
+            E('div', 'ovs-path', ['ib', 'ado', 'sup', 'ret', 'gro'].map((k, i) => { by[k].style.setProperty('--i', i); return by[k]; }))]);
+          REL = by.rel; REL.className = 'ovs-st ovs-rel'; }
+        else SIX = E('div', 'ovs-six' + (OVS_SIX_RULED ? '' : ' open' + (OVS_WORTH === 'ash' ? ' ash' : '')) + (showD ? '' : ' top'), cells); }
 
       /* the company in a line, where it has a named source */
       const co = P10.co || {}, srcL = showD ? `Source: ${co.source_name}${co.retrieved && Date.parse(co.retrieved) ? ', ' + mY(co.retrieved) : ''}${P10.grp ? ' · group profile' : ''}` : '';
       const dlB = E('button', 'ovs-dl', [E('span', 'ic', null, { 'aria-hidden': 'true' }), 'Download one-pager'], { type: 'button', onclick: () => { const t0 = document.title; document.title = `${acc.name || A} - account brief - ${asOf}`; window.print(); document.title = t0; } });
       dlB.querySelector('.ic').innerHTML = '<svg viewBox="0 0 16 16"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>';
-      const card = E('section', 'ovs-card', [E('div', 'ovs-hh', [E('h2', 'ovs-kick', 'Account brief'), P10.tags || null, dlB].filter(Boolean)),
-        showD ? E('p', 'ovs-lead' + (OVS_LEAD_WIDE ? ' wide' : ''), P10.txt) : null, showD ? E('p', 'ovs-src', srcL) : null, SIX || E('div', 'ovs-lanes' + (showD ? '' : ' top'), [L1, L2, L3])].filter(Boolean), { 'aria-label': 'Account brief' });
+      const ltg = OVS_LAYOUT.toggle && (SIX || LIFE) ? E('div', 'ovs-lt', [['grid', 'Grid'], ['lifecycle', 'Lifecycle']].map(([v, l]) => E('button', null, l, { type: 'button', 'aria-pressed': String(OVS_LAYOUT.v === v),
+        onclick: () => { if (OVS_LAYOUT.v === v) return; OVS_LAYOUT.v = v; render(); requestAnimationFrame(() => { const b = document.querySelector('#panel .ovs-lt [aria-pressed="true"]'); if (b) b.focus({ preventScroll: true }); }); } })), { role: 'group', 'aria-label': 'Layout' }) : null;
+      const card = E('section', 'ovs-card', [E('div', 'ovs-hh', [E('h2', 'ovs-kick', 'Account brief'), P10.tags || null, ltg, dlB].filter(Boolean)),
+        showD ? E('p', 'ovs-lead' + (OVS_LEAD_WIDE ? ' wide' : ''), P10.txt) : null, showD ? E('p', 'ovs-src', srcL) : null, LIFE || SIX || E('div', 'ovs-lanes' + (showD ? '' : ' top'), [L1, L2, L3])].filter(Boolean), { 'aria-label': 'Account brief' });
 
       /* the alerts: the five rules, one line each, overdue first, then by how soon */
       const late = dated.filter(o => cd(o) < T0).sort((a, b) => cd(a) - cd(b)), near = dated.filter(o => cd(o) >= T0 && cd(o) <= T0 + C.closeDays * DAYp).sort((a, b) => cd(a) - cd(b));
@@ -62248,12 +62347,12 @@ function ov5Page(panel, A, R, dims, T0) {
         ri2, E('p', 'ovs-rn', rulesT)], { 'aria-label': 'Alerts' });
 
       /* who looks after them */
-      const who = P10.teamEl ? E('section', 'ovs-who', [E('h3', 'ovs-q', 'Who is on it?'), P10.teamEl]) : null;
+      const who = P10.teamEl || REL ? E('section', 'ovs-who', [P10.teamEl ? E('h3', 'ovs-q', 'Who is on it?') : null, P10.teamEl || null, REL].filter(Boolean)) : null;
       /* the masthead: printed only */
       const mk = document.querySelector('.ep-foot .ep-mark'), d0 = new Date(T0), fyq = `FY${String(pl4FYOf(T0)).slice(-2)} Q${Math.floor(((d0.getUTCMonth() + 11) % 12) / 3) + 1}`;
       const mast = E('header', 'ovs-mast', [E('div', 'lock', [mk ? mk.cloneNode(true) : null, E('span', null, [E('b', null, 'Sentinel'), ' · Account brief'])].filter(Boolean)), E('h1', null, acc.name || A),
         E('div', 'meta', [E('b', null, `As of ${asOf} · ${fyq}`), E('span', null, 'Internal · confidential')])], { 'aria-hidden': 'true' });
-      return { mast, card, rail, bar, who }; };
+      return { mast, card, rail, bar, who, lc: !!LIFE }; };
     const footP1 = E('footer', 'ov5-foot ovp1-foot', [E('span', null, `Figures as of ${asOf}`), E('span', 'ov5-fl', [tog('src', 'Sources', 'Hide sources', '.ov5-srcp')])]);
     let B1 = null; try { B1 = briefP1(); } catch (e) { c360Err(e, 'ovp1:brief'); }
     /* the health score, the six categories, What to watch, the status key, How this is judged, Present and the four figures' tiles
@@ -62262,7 +62361,8 @@ function ov5Page(panel, A, R, dims, T0) {
       : E('div', 'ov10 ovp1', [E('p', 'ovp1-fail', 'The Overview could not be drawn for this account; the error is in the console. The other tabs are not affected.')]);
     /* the arrival: once per account in a visit (the company line, each question in turn, then the alerts and the team); not for the
        Overviews drawn off screen to read peers (__ov6Peer), so the first one a person sees still arrives */
-    if (B1 && !window.__ov6Peer) { page.querySelectorAll('.ovs-lane').forEach((l, i) => l.style.setProperty('--i', i)); const seen = window.__ovsSeen = window.__ovsSeen || new Set(); if (!seen.has(A)) { seen.add(A); page.classList.add('go'); } }
+    if (B1 && !window.__ov6Peer) { page.querySelectorAll('.ovs-lane').forEach((l, i) => l.style.setProperty('--i', i)); const seen = window.__ovsSeen = window.__ovsSeen || new Set(); if (!seen.has(A)) { seen.add(A); page.classList.add('go'); }
+      if (B1.lc) { const seenLc = window.__ovsSeenLc = window.__ovsSeenLc || new Set(); if (!seenLc.has(A)) { seenLc.add(A); page.classList.add('golc'); setTimeout(() => page.classList.remove('golc'), 2400); } } }
     return page;
   };
   let v10 = null; if (!OV10.off) { try { v10 = ov10Build(); } catch (e) { c360Err(e, 'ov10'); v10 = null; } }

@@ -1,7 +1,7 @@
 # Sentinel v8: the Overview as a strategic brief, context to continue from
 
 For whoever picks this up next: Ayushman in another chat, Ankur, or either one's Claude.
-File: `sentinel-mockup-dev-v8.html` (opens the same way as v7, workbook beside it). Written 21 Dec 2026; updated the same day, from the Sentinel thread, for v8.1 to v8.5.
+File: `sentinel-mockup-dev-v8.html` (opens the same way as v7, workbook beside it). Written 21 Dec 2026; updated the same day, from the Sentinel thread, for v8.1 to v8.5, and on 22 Dec for v8.6.
 
 All of the v8 work was done on 21 Dec 2026 in a chat thread that was not the Sentinel thread. This note carries what that chat knew, so the work can continue anywhere. Nothing else is needed from that chat except the two option images named under "Open decision".
 
@@ -95,6 +95,26 @@ v8.2 put a hairline on every side of every cell, and Ayushman said it had "a tab
 
 `OVS_SIX_RULED = true` brings the ruled lattice of v8.2 back. The styles are the last block of the style element (`.ovs-six.open`, `.ovs-six.open.ash`).
 
+### A second arrangement to show George: Lifecycle (v8.6, 22 Dec)
+
+Ayushman asked for another layout option to put in front of George, switched with a toggle. The card's header now carries a **Grid | Lifecycle** control; Grid (above) is the default and is unchanged. The choice holds from account to account until the page is reloaded. Which one stays is George's and Ayushman's call; nothing has been decided.
+
+Lifecycle sets the same eight answers out in the order of the account's life with us, not as a grid of equals:
+
+- **What it is worth** sits on one band of stone across the card: "What are they worth to us?" (the 72px figure) and "And over their lifetime?" (48px), each with its two lines of text beside the figure. The band bleeds into the card's padding so its text lines up with the stops; lifetime value sits over the fourth stop.
+- **One line with five stops** under it, left to right: What do we look after? → Are they using it? → What is open with support? → Will they renew? → What is in the pipeline? Each stop is a question (the door to its tab), one figure, what it is, one line of facts, as in the grid.
+- **"Do we know the right people?"** moves to the right end of the "Who is on it?" row: our people and theirs on one line. It still names no customer person.
+- The alerts bar, the company line, the team row, the download and the print sheet are the same in both.
+
+Choices made in building it, for Ayushman to confirm or change:
+
+- The adoption question reads "Are they using it?" here (in the grid: "Are they using what they bought?"), because the full question does not fit a fifth of the card on one line, and "it" follows from the stop before.
+- The line does **not** run from bookings to lifetime value. An earlier draft had the bookings figure at the start of the line and lifetime value at its arrowhead. They are different measures: on Sample Account 01 lifetime value ($158M, "fully earned") is smaller than bookings ($457M), and an arrow from one to the other would mislead.
+- The line is a rule with five markers and an arrowhead. It carries order, not data, so the "no charts on the Overview" decision stands, but it is the nearest thing to a diagram on the page.
+- On arrival the line is drawn stop by stop (about 1.3 seconds, once per account, off under reduced motion).
+
+`OVS_LAYOUT = { toggle: true, v: 'grid' }`: `toggle: false` removes the control (the page is then v8.5 to the pixel); `v` is the layout drawn first.
+
 ### The alerts
 
 Fixed rules, as of `D.meta.today`. At most five lines, overdue first. A line appears only when its rule fires; each opens its tab.
@@ -132,7 +152,8 @@ The thresholds are in `OVP1_RAIL` (`expiryDays: 120`, `closeDays: 30`, `max: 5`)
 - `const briefP1` : inside `ov5Page`; builds the card, the alerts, the team row and the masthead. The page is assembled just under it.
 - `const OVP1_RAIL` : the alert thresholds.
 - `const ASK_ON`, `const AHP` : the two switches above.
-- `const OVS_ALERT_BAR`, `const OVS_SIX`, `const OVS_SIX_RULED`, `const OVS_LEAD_WIDE`, `const OVS_WORTH` : beside `OVP1_RAIL`. The bar is built next to the rail in `briefP1` (`const bar`), the eight cells in the block marked `Sentinel v8.2` (`let SIX`). Their styles are the last two blocks of the style element (`.ovs-bar`, `.ovs-six`, `.ovs-cell`).
+- `const OVS_ALERT_BAR`, `const OVS_SIX`, `const OVS_SIX_RULED`, `const OVS_LAYOUT`, `const OVS_LEAD_WIDE`, `const OVS_WORTH` : beside `OVP1_RAIL`.
+- The lifecycle: the block marked `Sentinel v8.6` in `briefP1` re-sets the eight cells built for the grid (`LIFE`, `REL`, the toggle `ltg`); its styles are the last block of the style element (`.ovs-lt`, `.ovs-lc`, `.ovs-ends`, `.ovs-path`, `.ovs-st`, `.ovs-rel`). Its arrival uses the class `golc`, removed when the arrival is over. The bar is built next to the rail in `briefP1` (`const bar`), the eight cells in the block marked `Sentinel v8.2` (`let SIX`). Their styles are the last two blocks of the style element (`.ovs-bar`, `.ovs-six`, `.ovs-cell`).
 
 ## Decided: the alerts as a bar (option B, built in v8.1)
 
@@ -169,6 +190,15 @@ With few alerts the column was mostly empty tint and still took a third of the w
 - 1180, 1024 and 768 wide: the bar wraps, the questions go to two columns. Looked at once, not tuned.
 - Each switch off draws the earlier page (same size, same text); `OVS_SIX_RULED = true` draws v8.2 to the pixel. The Ash panel's text colours all clear 4.5:1 on Ash.
 - Ten other tab views for two accounts: no errors.
+
+## Checks run on v8.6
+
+- Lifecycle at 1440×900 for Kentworth Group, Alderman Digital, Sample Account 01, a group, an account with no alerts and one with no feature telemetry: no script errors, no clipped text, every question and line of facts on one line. The card is 30px shorter than the grid's.
+- The toggle by mouse and by keyboard (focus stays on it); the choice carries to the next account; each stop, both worth figures and the people question open their tabs; the year-on-year tooltip shows.
+- The arrival sampled part-way (the line reaches each stop in turn) and under reduced motion (nothing moves).
+- Print: one landscape page on A4 and on Letter for four accounts in Lifecycle, and for Kentworth in Grid.
+- Narrower widths looked at once (stops wrap three across under 1180px), not tuned.
+- Grid with `toggle: false` matches v8.5 to the pixel; with the toggle, only the card's header row differs. Ten other tab views for two accounts: no errors.
 
 ## How Ayushman works on this file
 
