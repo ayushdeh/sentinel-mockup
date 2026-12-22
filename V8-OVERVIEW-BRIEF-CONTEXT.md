@@ -1,7 +1,7 @@
 # Sentinel v8: the Overview as a strategic brief, context to continue from
 
 For whoever picks this up next: Ayushman in another chat, Ankur, or either one's Claude.
-File: `sentinel-mockup-dev-v8.html` (opens the same way as v7, workbook beside it). Written 21 Dec 2026; updated the same day, from the Sentinel thread, for v8.1 to v8.5, and on 22 Dec for v8.6 and v8.7.
+File: `sentinel-mockup-dev-v8.html` (opens the same way as v7, workbook beside it). Written 21 Dec 2026; updated the same day, from the Sentinel thread, for v8.1 to v8.5, and on 22 Dec for v8.6 to v8.8.
 
 All of the v8 work was done on 21 Dec 2026 in a chat thread that was not the Sentinel thread. This note carries what that chat knew, so the work can continue anywhere. Nothing else is needed from that chat except the two option images named under "Open decision".
 
@@ -140,6 +140,7 @@ Built in its place: a chevron at the bar's right end (beside the (i)) opens the 
 ### Arrival, and the one-pager
 
 - **Arrival:** once per account per visit (`window.__ovsSeen`): the company line, each question in turn, then the alerts and the team. About 1.5 seconds. Off under reduced motion, and skipped for the Overviews the app draws off screen to read peers (`window.__ov6Peer`).
+- **The sheet on A4 (v8.8):** the one-pager ran to a second page on A4 for the fullest account, the group Kentworth Biosciences (`P-002`), in Grid. Three things were spending the page: the app frame's 16px gutter stayed on in print (above, below and beside the sheet), an empty last grid row for the Sources panel cost a row gap, and the rows stood 16px apart. Now the gutter is off in print, the sheet has five rows with the foot line in the last, the Sources panel does not print (the foot line names the sources) and the rows stand 14px apart. `OVS_PRINT_FIT = false` restores the old sheet. Checked with real PDFs: all 81 accounts, both layouts, A4 and Letter, 324 sheets, each one page; the tightest (that group, Grid, A4) has 16px to spare.
 - **Download one-pager:** opens the print dialog with the title set to "<account> - account brief - <date>". The print layout hides the app's chrome and adds a masthead (Everpure mark, "Sentinel · Account brief", account name, as-of date and fiscal quarter, "Internal · confidential"), the alert rules as a footnote and a sources line. One landscape page on A4 and on Letter. A one-click PDF would need a server; that belongs to the real product.
 
 ## What v8 turned off, and how to bring it back
@@ -160,7 +161,7 @@ Built in its place: a chevron at the bar's right end (beside the (i)) opens the 
 - `const briefP1` : inside `ov5Page`; builds the card, the alerts, the team row and the masthead. The page is assembled just under it.
 - `const OVP1_RAIL` : the alert thresholds.
 - `const ASK_ON`, `const AHP` : the two switches above.
-- `const OVS_ALERT_BAR`, `const OVS_SIX`, `const OVS_SIX_RULED`, `const OVS_LAYOUT`, `const OVS_LEAD_WIDE`, `const OVS_WORTH` : beside `OVP1_RAIL`.
+- `const OVS_ALERT_BAR`, `const OVS_SIX`, `const OVS_SIX_RULED`, `const OVS_LAYOUT`, `const OVS_ALERT_EXPAND`, `const OVS_PRINT_FIT`, `const OVS_LEAD_WIDE`, `const OVS_WORTH` : beside `OVP1_RAIL`.
 - The lifecycle: the block marked `Sentinel v8.6` in `briefP1` re-sets the eight cells built for the grid (`LIFE`, `REL`, the toggle `ltg`); its styles are the last block of the style element (`.ovs-lt`, `.ovs-lc`, `.ovs-ends`, `.ovs-path`, `.ovs-st`, `.ovs-rel`). Its arrival uses the class `golc`, removed when the arrival is over. The bar is built next to the rail in `briefP1` (`const bar`), the eight cells in the block marked `Sentinel v8.2` (`let SIX`). Their styles are the last two blocks of the style element (`.ovs-bar`, `.ovs-six`, `.ovs-cell`).
 
 ## Decided: the alerts as a bar (option B, built in v8.1)
@@ -176,7 +177,6 @@ With few alerts the column was mostly empty tint and still took a third of the w
 
 - **Kentworth's Pipeline tab disagrees with the Overview.** For the made-up accounts, Deals › Pipeline draws "Today · 18 Aug" and, for Kentworth Group, "$9.8M total open pipeline, 4 deals". The registers as of 14 Nov 2026 hold 8 open deals, $11.2M, which the Overview shows. The real sample accounts agree across the two (Sample Account 01: 15 deals, $36M). Worth fixing, or avoiding, before a C-level click-through.
 - **The Company tab still shows AI-written summaries**, and on Sample Account 01 the text names a real company. The named-source rule is on the Overview only.
-- **The one-pager runs to two pages on A4 for one group, Kentworth Biosciences (`P-002`), in Grid** (one page on Letter, and in Lifecycle). Its five alerts have the longest facts lines, and the sheet is about 25px too tall. It is so since v8.5 at the latest; found on 22 Dec, not fixed.
 - **Two things are called "Alerts":** the Overview's, and the header button, which opens the older subscription list (empty by default).
 - Deals › Win/loss logs a console error for Sample Account 01. It is in v7 as received.
 - The workbook is not fully scrubbed and stays out of git. Do not paste real customer names or hostnames into a chat or a note.

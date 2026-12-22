@@ -20972,6 +20972,17 @@ html[data-theme="everpure"] #panel .ovs-card { box-shadow: var(--shadow-hero) !i
 @media print {
   #panel .ovs-bx { display: none !important; }
 }
+
+/* ── Sentinel v8.8 (22 Dec 2026) · the one-pager fits A4 with room to spare (OVS_PRINT_FIT, the class pfit). It ran to a second
+   page on A4 for the fullest account (five alerts with long facts, in the grid). Three things were spending the page: the app
+   frame's 16px gutter stayed on in print, above, below and beside the sheet; an empty last row (for the Sources panel) cost
+   a row gap; and the rows stood 16px apart. Now the gutter is off in print, the sheet has five rows with the foot in the last,
+   the Sources panel does not print (the foot line names the sources), and the rows stand 14px apart. ── */
+@media print {
+  html:has(.ovs.pfit) { --gutter: 0px !important; }
+  #panel .ovs.bar.pfit { row-gap: 14px; grid-template-areas: "mast" "bar" "card" "who" "foot"; grid-template-rows: auto auto auto auto 1fr; }
+  #panel .ovs.bar.pfit > .ov5-srcp { display: none !important; }
+}
 </style>
 </head>
 <body>
@@ -61188,6 +61199,7 @@ const OVS_SIX = true;   /* Sentinel v8.2 (21 Dec 2026): the brief as eight quest
 const OVS_SIX_RULED = false;   /* Sentinel v8.3 (21 Dec 2026): true draws the eight questions as the ruled lattice of v8.2 (a hairline on every side of every cell). false: worth as one flat step of stone on the left, the six category questions as open entries under a top rule */
 const OVS_LAYOUT = { toggle: true, v: 'grid' };   /* Sentinel v8.6 (22 Dec 2026): a second arrangement of the brief, 'lifecycle' (worth on one band, then five stops on a line in the order of the account's life with us), beside 'grid'. toggle: the Grid | Lifecycle control in the card's header; false removes it. v: the layout drawn first. Needs OVS_SIX and OVS_ALERT_BAR */
 const OVS_ALERT_EXPAND = { on: true, open: false };   /* Sentinel v8.7 (22 Dec 2026): the alerts bar opens to show the line of facts under each alert (the chevron at its right end; the state carries from account to account). on: false removes the chevron and the bar is as in v8.6. open: the state the page starts in */
+const OVS_PRINT_FIT = true;   /* Sentinel v8.8 (22 Dec 2026): the one-pager's print sheet drops the app frame's gutter and its empty last row, so the fullest account fits one A4 page. false: the sheet as in v8.7 */
 const OVS_LEAD_WIDE = true;   /* Sentinel v8.5 (21 Dec 2026): the company line across the card's full width at 24px. false: capped at 74ch at 18px, as before */
 const OVS_WORTH = 'stone';   /* Sentinel v8.3: 'ash' sets the worth panel in Ash with white figures, the page's one dark block; 'stone' keeps it on the stone tint */
 const OV10 = { off: false };   /* v10 (26 Nov 2026): the Overview top as profile + health on the left, the five sections on the right, the four figures, What to watch; off: the v8.7 layout */   /* phone: which quadrants are open (null: the worst one) */
@@ -62390,7 +62402,7 @@ function ov5Page(panel, A, R, dims, T0) {
     let B1 = null; try { B1 = briefP1(); } catch (e) { c360Err(e, 'ovp1:brief'); }
     /* the health score, the six categories, What to watch, the status key, How this is judged, Present and the four figures' tiles
        are not drawn: their code above still runs, so Phase 2 can bring the score back */
-    const page = B1 ? E('div', 'ov10 ovp1 ovs' + (OVS_ALERT_BAR ? ' bar' : ''), [B1.mast, OVS_ALERT_BAR ? B1.bar : null, B1.card, OVS_ALERT_BAR ? null : B1.rail, B1.who, footP1, srcP].filter(Boolean))
+    const page = B1 ? E('div', 'ov10 ovp1 ovs' + (OVS_ALERT_BAR ? ' bar' : '') + (OVS_PRINT_FIT ? ' pfit' : ''), [B1.mast, OVS_ALERT_BAR ? B1.bar : null, B1.card, OVS_ALERT_BAR ? null : B1.rail, B1.who, footP1, srcP].filter(Boolean))
       : E('div', 'ov10 ovp1', [E('p', 'ovp1-fail', 'The Overview could not be drawn for this account; the error is in the console. The other tabs are not affected.')]);
     /* the arrival: once per account in a visit (the company line, each question in turn, then the alerts and the team); not for the
        Overviews drawn off screen to read peers (__ov6Peer), so the first one a person sees still arrives */
