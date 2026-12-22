@@ -1,7 +1,7 @@
 # Sentinel v8: the Overview as a strategic brief, context to continue from
 
 For whoever picks this up next: Ayushman in another chat, Ankur, or either one's Claude.
-File: `sentinel-mockup-dev-v8.html` (opens the same way as v7, workbook beside it). Written 21 Dec 2026; updated the same day, from the Sentinel thread, for v8.1 to v8.5, and on 22 Dec for v8.6.
+File: `sentinel-mockup-dev-v8.html` (opens the same way as v7, workbook beside it). Written 21 Dec 2026; updated the same day, from the Sentinel thread, for v8.1 to v8.5, and on 22 Dec for v8.6 and v8.7.
 
 All of the v8 work was done on 21 Dec 2026 in a chat thread that was not the Sentinel thread. This note carries what that chat knew, so the work can continue anywhere. Nothing else is needed from that chat except the two option images named under "Open decision".
 
@@ -129,6 +129,14 @@ Fixed rules, as of `D.meta.today`. At most five lines, overdue first. A line app
 
 The thresholds are in `OVP1_RAIL` (`expiryDays: 120`, `closeDays: 30`, `max: 5`). "Contract expiring" uses the Renewals tab's renewals, not list prices: the older 120-day rule (`bookAlerts`, type `cliff`) prices from list price and gives $0 for the real sample accounts. For a group, its accounts' records are added together. The rules sit behind an (i) on screen and print as a footnote.
 
+### The bar opens (v8.7, 22 Dec, a try)
+
+Ayushman asked whether the alerts should become a pop-up or a collapsible sidebar. The advice given, which he accepted for now: no. A pop-up hides the one thing on the page that says "act now", loses the figure and does not print; a sidebar takes back a third of the width (Lifecycle's five stops no longer fit) and, closed, is a pop-up; and putting each alert in the cell it belongs to recreates the one-to-one mapping the VP objected to. If the VP's word "sidebar" has to be met literally, a sidebar open by default in Grid only is the version to show, and that is a question for George.
+
+Built in its place: a chevron at the bar's right end (beside the (i)) opens the bar where it is. Every alert stays in its row and gains its line of facts under it, with a hairline between alerts; an alert widens to as much as 380px where there is room. Closed is the default and is the bar of v8.1 plus the chevron. The state carries from account to account; with no alerts there is no chevron. Open, the bar is 63 to 98px tall at 1440 wide (44px closed), so the card moves down by that much. The print sheet is not affected: it already printed the facts.
+
+`OVS_ALERT_EXPAND = { on: true, open: false }`: `on: false` removes the chevron (the page then matches v8.6 to the pixel); `open` is the state the page starts in. Styles: the last block of the style element (`.ovs-bx`, `.ovs-bar.open`). Checked: one to five alerts open on one row at 1440; mouse and keyboard, focus stays on the chevron; both layouts; no hover tip while the facts show; an alert still opens its tab.
+
 ### Arrival, and the one-pager
 
 - **Arrival:** once per account per visit (`window.__ovsSeen`): the company line, each question in turn, then the alerts and the team. About 1.5 seconds. Off under reduced motion, and skipped for the Overviews the app draws off screen to read peers (`window.__ov6Peer`).
@@ -168,6 +176,7 @@ With few alerts the column was mostly empty tint and still took a third of the w
 
 - **Kentworth's Pipeline tab disagrees with the Overview.** For the made-up accounts, Deals › Pipeline draws "Today · 18 Aug" and, for Kentworth Group, "$9.8M total open pipeline, 4 deals". The registers as of 14 Nov 2026 hold 8 open deals, $11.2M, which the Overview shows. The real sample accounts agree across the two (Sample Account 01: 15 deals, $36M). Worth fixing, or avoiding, before a C-level click-through.
 - **The Company tab still shows AI-written summaries**, and on Sample Account 01 the text names a real company. The named-source rule is on the Overview only.
+- **The one-pager runs to two pages on A4 for one group, Kentworth Biosciences (`P-002`), in Grid** (one page on Letter, and in Lifecycle). Its five alerts have the longest facts lines, and the sheet is about 25px too tall. It is so since v8.5 at the latest; found on 22 Dec, not fixed.
 - **Two things are called "Alerts":** the Overview's, and the header button, which opens the older subscription list (empty by default).
 - Deals › Win/loss logs a console error for Sample Account 01. It is in v7 as received.
 - The workbook is not fully scrubbed and stays out of git. Do not paste real customer names or hostnames into a chat or a note.

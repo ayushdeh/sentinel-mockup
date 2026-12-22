@@ -20946,6 +20946,32 @@ html[data-theme="everpure"] #panel .ovs-card { box-shadow: var(--shadow-hero) !i
   #panel .ovs-path > .ovs-st { padding-right: 14px; }
   #panel .ovs.golc .ovs-path::after, #panel .ovs.golc .ovs-path > .ovs-st::before, #panel .ovs.golc .ovs-path > .ovs-st::after { animation: none !important; }
 }
+
+/* ── Sentinel v8.7 (22 Dec 2026) · the alerts bar opens (OVS_ALERT_EXPAND). Closed, it is the bar of v8.1: each alert as its label
+   and figure, the line of facts on hover. The chevron at its right end opens it in place: every alert stays in its row and
+   gains its line of facts under it, with a hairline between alerts (an alert widens to as much as 380px where there is room, so
+   the facts take one or two lines). Nothing is hidden when it is closed, and it takes no width from the card. The print sheet already shows the facts, so the open state is for the screen only. ── */
+#panel .ovs-bx { all: unset; box-sizing: border-box; flex: none; display: inline-grid; place-items: center; width: 18px; height: 18px; margin-left: 8px; border: 1px solid var(--ink-3); border-radius: 50%; color: var(--ink-3); cursor: pointer; }
+#panel .ovs-bx::before { content: ''; box-sizing: border-box; width: 6px; height: 6px; margin-top: -2px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg); }
+#panel .ovs-bx[aria-expanded="true"]::before { margin-top: 3px; transform: rotate(-135deg); }
+#panel .ovs-bx:hover { color: var(--ink); border-color: var(--ink); }
+#panel .ovs-bx:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+@media screen {
+  #panel .ovs-bar.open { align-items: flex-start; }
+  #panel .ovs-bar.open > .ovs-kick { margin-top: 16px; }
+  #panel .ovs-bar.open > :is(.ovs-ri, .ovs-bx) { margin-top: 13px; }
+  #panel .ovs-bar.open .ovs-bl > li { flex: 1 1 auto; align-items: stretch; max-width: 380px; min-height: 0; }
+  #panel .ovs-bar.open .ovs-bl > li::before { height: auto; margin: 13px 0; }
+  #panel .ovs-bar.open .ovs-bb { display: grid; grid-template-columns: auto minmax(0, 1fr); align-content: start; justify-items: start; column-gap: 9px; row-gap: 3px; flex: 1 1 auto; min-width: 200px; padding: 11px 16px 12px; white-space: normal; }
+  #panel .ovs-bar.open .ovs-bb :is(b, .v) { white-space: nowrap; }
+  #panel .ovs-bar.open .ovs-bb .d { display: block; grid-column: 1 / -1; width: 0; min-width: 100%; font: 400 12.5px/1.4 var(--font-sans); color: var(--ink-2); text-wrap: balance; }
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  #panel .ovs-bar.opening .ovs-bb .d { animation: ovsUp .28s ease both; animation-delay: calc(var(--i, 0) * 30ms); }
+}
+@media print {
+  #panel .ovs-bx { display: none !important; }
+}
 </style>
 </head>
 <body>
@@ -61161,6 +61187,7 @@ const OVS_ALERT_BAR = true;   /* Sentinel v8.1 (21 Dec 2026): the alerts as one 
 const OVS_SIX = true;   /* Sentinel v8.2 (21 Dec 2026): the brief as eight questions, the two on what the account is worth and one for each of the score's six categories (Adoption and Relationship are new on the page). false: the three questions, as in v8.1. Needs OVS_ALERT_BAR */
 const OVS_SIX_RULED = false;   /* Sentinel v8.3 (21 Dec 2026): true draws the eight questions as the ruled lattice of v8.2 (a hairline on every side of every cell). false: worth as one flat step of stone on the left, the six category questions as open entries under a top rule */
 const OVS_LAYOUT = { toggle: true, v: 'grid' };   /* Sentinel v8.6 (22 Dec 2026): a second arrangement of the brief, 'lifecycle' (worth on one band, then five stops on a line in the order of the account's life with us), beside 'grid'. toggle: the Grid | Lifecycle control in the card's header; false removes it. v: the layout drawn first. Needs OVS_SIX and OVS_ALERT_BAR */
+const OVS_ALERT_EXPAND = { on: true, open: false };   /* Sentinel v8.7 (22 Dec 2026): the alerts bar opens to show the line of facts under each alert (the chevron at its right end; the state carries from account to account). on: false removes the chevron and the bar is as in v8.6. open: the state the page starts in */
 const OVS_LEAD_WIDE = true;   /* Sentinel v8.5 (21 Dec 2026): the company line across the card's full width at 24px. false: capped at 74ch at 18px, as before */
 const OVS_WORTH = 'stone';   /* Sentinel v8.3: 'ash' sets the worth panel in Ash with white figures, the page's one dark block; 'stone' keeps it on the stone tint */
 const OV10 = { off: false };   /* v10 (26 Nov 2026): the Overview top as profile + health on the left, the five sections on the right, the four figures, What to watch; off: the v8.7 layout */   /* phone: which quadrants are open (null: the worst one) */
@@ -62341,10 +62368,16 @@ function ov5Page(panel, A, R, dims, T0) {
         E('p', 'ovs-rn', rulesT)], { 'aria-label': 'Alerts' });
       /* Sentinel v8.1 · the same alerts as one bar */
       const ri2 = E('button', 'ovs-ri', 'i', { type: 'button', 'aria-label': 'The alert rules' }); iaTip(ri2, rulesT);
-      const bar = E('aside', 'ovs-bar', [E('h2', 'ovs-kick', 'Alerts'),
+      /* Sentinel v8.7 (22 Dec 2026) · the bar opens in place (OVS_ALERT_EXPAND): the same alerts, each with its line of facts under it */
+      const bxOn = OVS_ALERT_EXPAND.on && AL.length > 0, bxOpen = bxOn && OVS_ALERT_EXPAND.open, bxJust = bxOpen && OVS_ALERT_EXPAND.just && !window.__ov6Peer;
+      if (!window.__ov6Peer) OVS_ALERT_EXPAND.just = false;
+      const bx = bxOn ? E('button', 'ovs-bx', null, { type: 'button', 'aria-expanded': String(bxOpen), 'aria-label': bxOpen ? 'Hide the detail of each alert' : 'Show the detail of each alert', title: bxOpen ? 'Hide the detail' : 'Show the detail',
+        onclick: () => { OVS_ALERT_EXPAND.open = !OVS_ALERT_EXPAND.open; OVS_ALERT_EXPAND.just = true; try { iaTipHide(); } catch (e) { /* no tip showing */ } render();
+          requestAnimationFrame(() => { const b = document.querySelector('#panel .ovs-bx'); if (b) b.focus({ preventScroll: true }); }); } }) : null;
+      const bar = E('aside', 'ovs-bar' + (bxOpen ? ' open' : '') + (bxJust ? ' opening' : ''), [E('h2', 'ovs-kick', 'Alerts'),
         AL.length ? E('ol', 'ovs-bl', AL.slice(0, C.max).map(([k, v, d, to], i) => { const bb = E('button', 'ovs-bb', [E('b', null, k), E('span', 'v', v), E('span', 'd', d)],
-          { type: 'button', onclick: go(to[0], to[1]), 'aria-label': `${k}: ${v}. ${d}. Opens ${to[2]}.` }); iaTip(bb, d); return E('li', null, [bb], { style: `--i:${i}` }); })) : E('p', 'ovs-none', 'Nothing to flag.'),
-        ri2, E('p', 'ovs-rn', rulesT)], { 'aria-label': 'Alerts' });
+          { type: 'button', onclick: go(to[0], to[1]), 'aria-label': `${k}: ${v}. ${d}. Opens ${to[2]}.` }); if (!bxOpen) iaTip(bb, d); return E('li', null, [bb], { style: `--i:${i}` }); })) : E('p', 'ovs-none', 'Nothing to flag.'),
+        ri2, bx, E('p', 'ovs-rn', rulesT)].filter(Boolean), { 'aria-label': 'Alerts' });
 
       /* who looks after them */
       const who = P10.teamEl || REL ? E('section', 'ovs-who', [P10.teamEl ? E('h3', 'ovs-q', 'Who is on it?') : null, P10.teamEl || null, REL].filter(Boolean)) : null;
