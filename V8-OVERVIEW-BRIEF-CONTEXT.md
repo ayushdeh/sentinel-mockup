@@ -1,7 +1,7 @@
 # Sentinel v8: the Overview as a strategic brief, context to continue from
 
 For whoever picks this up next: Ayushman in another chat, Ankur, or either one's Claude.
-File: `sentinel-mockup-dev-v8.html` (opens the same way as v7, workbook beside it). Written 21 Dec 2026; updated the same day, from the Sentinel thread, for v8.1 to v8.5, and on 22 Dec for v8.6 to v8.8.
+File: `sentinel-mockup-dev-v8.html` (opens the same way as v7, workbook beside it). Written 21 Dec 2026; updated the same day, from the Sentinel thread, for v8.1 to v8.5, on 22 Dec for v8.6 to v8.8, and on 23 Dec for v8.9.
 
 All of the v8 work was done on 21 Dec 2026 in a chat thread that was not the Sentinel thread. This note carries what that chat knew, so the work can continue anywhere. Nothing else is needed from that chat except the two option images named under "Open decision".
 
@@ -113,7 +113,30 @@ Choices made in building it, for Ayushman to confirm or change:
 - The line is a rule with five markers and an arrowhead. It carries order, not data, so the "no charts on the Overview" decision stands, but it is the nearest thing to a diagram on the page.
 - On arrival the line is drawn stop by stop (about 1.3 seconds, once per account, off under reduced motion).
 
-`OVS_LAYOUT = { toggle: true, v: 'grid' }`: `toggle: false` removes the control (the page is then v8.5 to the pixel); `v` is the layout drawn first.
+`OVS_LAYOUT = { toggle: true, v: 'grid', headline: true }`: `toggle: false` removes the control (the page is then v8.5 to the pixel); `v` is the layout drawn first; `headline` is described next.
+
+### A third arrangement: Headline (v8.9, 23 Dec)
+
+Ayushman asked whether the Overview could be explored another way. Three directions were sketched in the chat with Kentworth Group's figures: Headline, Briefing (the same facts as four fixed sentences with the figures set large) and Then, now, next (three columns by time). He picked Headline. The control now reads **Grid | Lifecycle | Headline**; Grid is still the default, and Grid and Lifecycle are unchanged.
+
+Headline sizes the same eight answers by how much they weigh:
+
+- **Three money answers at poster size** (104px), side by side, each under its question: What are they worth to us? (booked so far), Will they renew? (renewals due in 12 months), What is in the pipeline? (open deals). Each keeps its line of what it is and its line of facts.
+- **The other five as one line of facts** under a rule: lifetime value, arrays, feature adoption, open cases, buying roles. Each is a figure, what it is and its line of facts, at small size. They carry **no visible question**; the whole of each fact is the door to its tab (the question is still the button's name for a screen reader).
+- No answer is dropped. The alerts bar, the company line, the team row, the download and the print sheet are the same as in the other two.
+
+What Headline asks George: how much the first screen should carry, and whether money is what leads. It takes a position the other two do not: lifetime value, feature adoption, support and relationship sit in the small line.
+
+Choices made in building it, for Ayushman to confirm or change:
+
+- The three large figures are the same size. Booked so far is not set above renewals and pipeline.
+- An answer that is a word ("None", where nothing renews or no deal is open) is set at 56px in the third ink, so an empty answer does not shout.
+- The five facts have no questions, to keep the line quiet. If the page must stay question-led throughout, the questions can come back as a first line of each fact.
+- On arrival the three figures rise in turn, then the line of facts fades in (about 1.3 seconds, once per account, off under reduced motion).
+
+The two directions not built are still open: Briefing (more words; could be mistaken for AI-written insight even though every sentence would be a fixed template) and Then, now, next (close to the first three-question version). Advised against for Phase 1: an alerts-led page (the VP asked for the alerts to be condensed) and figures set against similar accounts (drifts back toward scoring).
+
+`OVS_LAYOUT.headline = false` takes Headline off the control; the page is then v8.8 to the pixel.
 
 ### The alerts
 
@@ -162,7 +185,7 @@ Built in its place: a chevron at the bar's right end (beside the (i)) opens the 
 - `const OVP1_RAIL` : the alert thresholds.
 - `const ASK_ON`, `const AHP` : the two switches above.
 - `const OVS_ALERT_BAR`, `const OVS_SIX`, `const OVS_SIX_RULED`, `const OVS_LAYOUT`, `const OVS_ALERT_EXPAND`, `const OVS_PRINT_FIT`, `const OVS_LEAD_WIDE`, `const OVS_WORTH` : beside `OVP1_RAIL`.
-- The lifecycle: the block marked `Sentinel v8.6` in `briefP1` re-sets the eight cells built for the grid (`LIFE`, `REL`, the toggle `ltg`); its styles are the last block of the style element (`.ovs-lt`, `.ovs-lc`, `.ovs-ends`, `.ovs-path`, `.ovs-st`, `.ovs-rel`). Its arrival uses the class `golc`, removed when the arrival is over. The bar is built next to the rail in `briefP1` (`const bar`), the eight cells in the block marked `Sentinel v8.2` (`let SIX`). Their styles are the last two blocks of the style element (`.ovs-bar`, `.ovs-six`, `.ovs-cell`).
+- The lifecycle: the block marked `Sentinel v8.6` in `briefP1` re-sets the eight cells built for the grid (`LIFE`, `REL`, the toggle `ltg`); its styles are the last block of the style element (`.ovs-lt`, `.ovs-lc`, `.ovs-ends`, `.ovs-path`, `.ovs-st`, `.ovs-rel`). Its arrival uses the class `golc`, removed when the arrival is over. The headline: the block marked `Sentinel v8.9` just after it re-sets the same cells (`HEAD`; `LAY` is the layout actually drawn); its styles are the last block of the style element (`.ovs-hl`, `.ovs-big`, `.ovs-rest`), its arrival class is `gohl`. The bar is built next to the rail in `briefP1` (`const bar`), the eight cells in the block marked `Sentinel v8.2` (`let SIX`). Their styles are the last two blocks of the style element (`.ovs-bar`, `.ovs-six`, `.ovs-cell`).
 
 ## Decided: the alerts as a bar (option B, built in v8.1)
 
@@ -208,6 +231,16 @@ With few alerts the column was mostly empty tint and still took a third of the w
 - Print: one landscape page on A4 and on Letter for four accounts in Lifecycle, and for Kentworth in Grid.
 - Narrower widths looked at once (stops wrap three across under 1180px), not tuned.
 - Grid with `toggle: false` matches v8.5 to the pixel; with the toggle, only the card's header row differs. Ten other tab views for two accounts: no errors.
+
+## Checks run on v8.9
+
+- Headline at 1440×900 for Kentworth Group, Alderman Digital, Sample Account 01, two groups, the longest description, an account with no alerts and one with no feature telemetry: no script errors, no clipped text.
+- The toggle by mouse and by keyboard (focus stays on it); the choice carries to the next account; all eight doors open their tabs (three questions, five facts); the year-on-year tooltip shows; a fact shows a focus ring.
+- The arrival sampled part-way and under reduced motion (nothing moves).
+- Print as real PDFs: one landscape page on A4 and on Letter for all 81 accounts in Headline (162 sheets); the tightest, the group Kentworth Biosciences on A4, has 22px to spare.
+- With `headline: false`, Grid and Lifecycle match v8.8 to the pixel for three accounts. With it on, Grid and Lifecycle differ from v8.8 only in the card's header row (the control has a third choice).
+- Widths of 1100px and 760px looked at once (the facts wrap three across, then the figures stack), not tuned. Ten other tab views for two accounts: no errors.
+- Not checked: a screen reader, a real printer, Safari or Firefox.
 
 ## How Ayushman works on this file
 
