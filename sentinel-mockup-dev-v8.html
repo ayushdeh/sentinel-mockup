@@ -21095,6 +21095,20 @@ html[data-theme="everpure"] #panel .ovs-card { box-shadow: var(--shadow-hero) !i
   #panel .ovs .ovs-ld > .ovs-st > .ovs-f { font-size: 172px; }
   #panel .ovs-run > .ovs-st::after { content: none; }
 }
+
+/* ── Sentinel v8.11 (23 Dec 2026) · Lifecycle's stone band set to the content's edges (OVS_LC_BAND 'inset'). It used to bleed 24px
+   into the card's padding, which left it 8px short of the card's border and in line with nothing. Now its edges are those of the
+   company line and of the five stops, its text is set in by 24px as in the Grid's stone panel, it has 22px above and 30px
+   below, and the two figures stand on one baseline with their text. 'bleed': as in v8.6. ── */
+#panel .ovs-lc.inset { margin-top: 22px; }
+#panel .ovs-lc.inset.top { margin-top: 14px; }
+#panel .ovs-lc.inset .ovs-ends { --bl: 24px; grid-template-columns: calc(60% + 28.8px) minmax(0, 1fr); margin: 0; padding: 20px var(--bl) 22px; }
+#panel .ovs-lc.inset .ovs-ends > .ovs-st .ovs-d, #panel .ovs-lc.inset .ovs-ends > .ovs-st[data-k="life"] .ovs-d { margin-bottom: 0; }
+#panel .ovs .ovs-lc.inset .ovs-ends .ovs-f { margin-top: 12px; }
+#panel .ovs-lc.inset .ovs-path { margin-top: 30px; }
+@media screen and (max-width: 760px) {
+  #panel .ovs-lc.inset .ovs-ends { grid-template-columns: minmax(0, 1fr); padding: 18px; }
+}
 </style>
 </head>
 <body>
@@ -61313,6 +61327,7 @@ const OVS_LAYOUT = { toggle: true, v: 'grid', headline: true };   /* Sentinel v8
 const OVS_ALERT_EXPAND = { on: true, open: false };   /* Sentinel v8.7 (22 Dec 2026): the alerts bar opens to show the line of facts under each alert (the chevron at its right end; the state carries from account to account). on: false removes the chevron and the bar is as in v8.6. open: the state the page starts in */
 const OVS_PRINT_FIT = true;   /* Sentinel v8.8 (22 Dec 2026): the one-pager's print sheet drops the app frame's gutter and its empty last row, so the fullest account fits one A4 page. false: the sheet as in v8.7 */
 const OVS_HEADLINE_LEAD = true;   /* Sentinel v8.10 (23 Dec 2026): Headline set like a front page, so that it stands apart from Lifecycle: one lead figure (what the account is worth), two seconds beside it (renewals due, pipeline), the other five as one running line. false: the Headline of v8.9 (three equal figures in a row, five facts in columns) */
+const OVS_LC_BAND = 'inset';   /* Sentinel v8.11 (23 Dec 2026): Lifecycle's stone band ends where the content ends, with even space around and inside it. 'bleed': the band of v8.6, 24px into the card's padding */
 const OVS_LEAD_WIDE = true;   /* Sentinel v8.5 (21 Dec 2026): the company line across the card's full width at 24px. false: capped at 74ch at 18px, as before */
 const OVS_WORTH = 'stone';   /* Sentinel v8.3: 'ash' sets the worth panel in Ash with white figures, the page's one dark block; 'stone' keeps it on the stone tint */
 const OV10 = { off: false };   /* v10 (26 Nov 2026): the Overview top as profile + health on the left, the five sections on the right, the four figures, What to watch; off: the v8.7 layout */   /* phone: which quadrants are open (null: the worst one) */
@@ -62461,7 +62476,7 @@ function ov5Page(panel, A, R, dims, T0) {
            stops on one line; the people question goes to the team row. Only the adoption question is reworded, to fit its stop. */
         if (LAY === 'lifecycle') { const by = {}; cells.forEach(c => { by[c.dataset.k] = c; c.className = 'ovs-st'; c.style.removeProperty('--i'); });
           const qa = by.ado.querySelector('.ovs-qb'); qa.textContent = 'Are they using it?'; qa.setAttribute('aria-label', 'Are they using it? Opens Install base.');
-          LIFE = E('div', 'ovs-lc' + (showD ? '' : ' top'), [E('div', 'ovs-ends', [by.worth, by.life]),
+          LIFE = E('div', 'ovs-lc' + (OVS_LC_BAND === 'inset' ? ' inset' : '') + (showD ? '' : ' top'), [E('div', 'ovs-ends', [by.worth, by.life]),
             E('div', 'ovs-path', ['ib', 'ado', 'sup', 'ret', 'gro'].map((k, i) => { by[k].style.setProperty('--i', i); return by[k]; }))]);
           REL = by.rel; REL.className = 'ovs-st ovs-rel'; }
         /* Sentinel v8.9 (23 Dec 2026) · the headline arrangement: the same eight cells, sized by weight. Booked so far, renewals due and

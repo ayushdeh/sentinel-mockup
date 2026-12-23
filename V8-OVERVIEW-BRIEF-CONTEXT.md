@@ -1,7 +1,7 @@
 # Sentinel v8: the Overview as a strategic brief, context to continue from
 
 For whoever picks this up next: Ayushman in another chat, Ankur, or either one's Claude.
-File: `sentinel-mockup-dev-v8.html` (opens the same way as v7, workbook beside it). Written 21 Dec 2026; updated the same day, from the Sentinel thread, for v8.1 to v8.5, on 22 Dec for v8.6 to v8.8, and on 23 Dec for v8.9 and v8.10.
+File: `sentinel-mockup-dev-v8.html` (opens the same way as v7, workbook beside it). Written 21 Dec 2026; updated the same day, from the Sentinel thread, for v8.1 to v8.5, on 22 Dec for v8.6 to v8.8, and on 23 Dec for v8.9 to v8.11.
 
 All of the v8 work was done on 21 Dec 2026 in a chat thread that was not the Sentinel thread. This note carries what that chat knew, so the work can continue anywhere. Nothing else is needed from that chat except the two option images named under "Open decision".
 
@@ -101,7 +101,7 @@ Ayushman asked for another layout option to put in front of George, switched wit
 
 Lifecycle sets the same eight answers out in the order of the account's life with us, not as a grid of equals:
 
-- **What it is worth** sits on one band of stone across the card: "What are they worth to us?" (the 72px figure) and "And over their lifetime?" (48px), each with its two lines of text beside the figure. The band bleeds into the card's padding so its text lines up with the stops; lifetime value sits over the fourth stop.
+- **What it is worth** sits on one band of stone across the card: "What are they worth to us?" (the 72px figure) and "And over their lifetime?" (48px), each with its two lines of text beside the figure. As built, the band bled 24px into the card's padding so its text lined up with the stops. Ayushman: "the shading spacing is not proper on this" (it stopped 8px short of the card's border). Since v8.11 the band's edges are the content's edges, with 24px inside at the sides, 22px above it and 30px down to the line; its text is set in by 24px, so each question sits 24px right of its stop (the first and the fourth). `OVS_LC_BAND = 'bleed'` restores the old band.
 - **One line with five stops** under it, left to right: What do we look after? → Are they using it? → What is open with support? → Will they renew? → What is in the pipeline? Each stop is a question (the door to its tab), one figure, what it is, one line of facts, as in the grid.
 - **"Do we know the right people?"** moves to the right end of the "Who is on it?" row: our people and theirs on one line. It still names no customer person.
 - The alerts bar, the company line, the team row, the download and the print sheet are the same in both.
@@ -261,6 +261,12 @@ With few alerts the column was mostly empty tint and still took a third of the w
 - Print as real PDFs: one landscape page on A4 and on Letter for all 81 accounts (162 sheets); the tightest, Kentworth Biosciences on A4, has 13px to spare.
 - With `OVS_HEADLINE_LEAD = false`, Headline matches v8.9 to the pixel for three accounts. Grid and Lifecycle match v8.9 to the pixel.
 - Widths of 1100px and 760px looked at once, not tuned. Ten other tab views for two accounts: no errors.
+
+## Checks run on v8.11
+
+- Lifecycle at 1440×900 for three accounts, measured: the band's edges equal those of the company line and the five stops; both figures and their text share baselines (within 1px). 1100px and 740px rendered once.
+- Print as real PDFs: one landscape page on A4 and on Letter for all 81 accounts in Lifecycle; the tightest, Kentworth Biosciences on A4, has 19px to spare.
+- With `OVS_LC_BAND = 'bleed'`, Lifecycle matches v8.10 to the pixel; Grid and Headline are unchanged (two accounts each).
 
 ## How Ayushman works on this file
 
