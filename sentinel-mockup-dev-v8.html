@@ -21038,6 +21038,63 @@ html[data-theme="everpure"] #panel .ovs-card { box-shadow: var(--shadow-hero) !i
   #panel .ovs-rest .ovs-w::after { content: none; }
   #panel .ovs.gohl * { animation: none !important; }
 }
+
+/* ── Sentinel v8.10 (23 Dec 2026) · Headline redrawn so that it stands apart from Lifecycle (OVS_HEADLINE_LEAD). As built in v8.9
+   it had Lifecycle's skeleton: a row of large figures, a rule, then five small entries in columns. Now it is set like a front
+   page: one lead (what the account is worth, at 184px), two seconds stacked beside it (renewals due, pipeline), and the other
+   five as one running line of figure and name under a rule, in the manner of the alerts bar. The second lines of those five
+   (sites, escalations, change on a year ago) show on hover and are not printed. false: the Headline of v8.9. ── */
+#panel .ovs-hl.ld { margin-top: 20px; }
+#panel .ovs-hl.ld.top { margin-top: 12px; }
+#panel .ovs-ld { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 430px); column-gap: 56px; }
+#panel .ovs-ld > .ovs-st { display: flex; flex-direction: column; align-items: flex-start; }
+#panel .ovs .ovs-ld > .ovs-st > .ovs-f { margin-top: 18px; font-size: clamp(96px, 12.8vw, 184px); line-height: .8; letter-spacing: -.045em; }
+#panel .ovs .ovs-ld > .ovs-st > .ovs-f .c { margin-right: .04em; }
+#panel .ovs-ld > .ovs-st > .ovs-w { margin: 18px 0 0; font-size: 18px; }
+#panel .ovs-ld > .ovs-st > .ovs-d { margin: 4px 0 0; font-size: 14px; }
+/* the two seconds, one above the other */
+#panel .ovs-side { display: grid; grid-template-rows: 1fr 1fr; min-width: 0; }
+#panel .ovs-side > .ovs-st { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto 1fr auto auto; grid-template-areas: "q q" "f ." "f w" "f d"; column-gap: 20px; align-self: start; }
+#panel .ovs-side > .ovs-st + .ovs-st { padding: 18px 0 0; border-top: 1px solid var(--hair-strong); }
+#panel .ovs-side .ovs-q { grid-area: q; }
+#panel .ovs .ovs-side .ovs-f { grid-area: f; align-self: end; margin-top: 14px; font-size: 72px; line-height: .86; letter-spacing: -.03em; }
+#panel .ovs .ovs-side .ovs-f.nil { font-size: 44px; line-height: 1; letter-spacing: -.02em; color: var(--ink-3); }
+#panel .ovs-side .ovs-w { grid-area: w; margin: 0; font-size: 15px; }
+#panel .ovs-side .ovs-d { grid-area: d; margin: 2px 0 6px; }
+/* the other five: one running line */
+#panel .ovs-run { display: flex; flex-wrap: wrap; align-items: center; row-gap: 8px; margin-top: 24px; padding-top: 14px; border-top: 1px solid var(--hair-strong); }
+#panel .ovs-run > .ovs-st { display: inline-flex; align-items: baseline; column-gap: 8px; padding: 2px 20px; white-space: nowrap; }
+#panel .ovs-run > .ovs-st:first-child { padding-left: 0; }
+#panel .ovs-run > .ovs-st + .ovs-st::before { content: ''; position: absolute; left: 0; top: 50%; width: 1px; height: 16px; margin-top: -8px; background: var(--hair-strong); }
+#panel .ovs-run > .ovs-st::after { content: '›'; display: inline-block; color: var(--hair-strong); }
+#panel .ovs-run .ovs-q { position: absolute; z-index: 1; top: -4px; left: 4px; width: calc(100% - 8px); height: calc(100% + 8px); align-self: stretch; margin: 0; }
+#panel .ovs-run > .ovs-st:first-child .ovs-q { left: -8px; width: calc(100% + 4px); }
+#panel .ovs-run .ovs-qb { display: block; width: 100%; height: 100%; font-size: 0; color: transparent; border-radius: 8px; }
+#panel .ovs-run .ovs-qb::after { content: none; }
+#panel .ovs-run .ovs-qb:focus-visible { outline-offset: 0; border-radius: 8px; }
+#panel .ovs .ovs-run .ovs-f { font-size: 22px; line-height: 1.2; letter-spacing: -.01em; }
+#panel .ovs .ovs-run .ovs-f.nil { color: var(--ink-3); }
+#panel .ovs .ovs-run .ovs-f .c { margin: .1em .05em 0 0; font-size: .56em; }
+#panel .ovs .ovs-run .ovs-f .u { font-size: .62em; }
+#panel .ovs .ovs-run .ovs-f .w { margin-left: .34em; font-size: .64em; letter-spacing: 0; }
+#panel .ovs-run .ovs-w { margin: 0; font-size: 14px; color: var(--ink-2); }
+#panel .ovs-run .ovs-d, #panel .ovs-run > .ovs-st.own .ovs-w { display: none; }
+#panel .ovs-run > .ovs-st:hover .ovs-w, #panel .ovs-run > .ovs-st.own:hover .ovs-f .w { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--hair-strong); }
+#panel .ovs-run > .ovs-st:hover::after { color: var(--ink); transform: translateX(3px); }
+@media (prefers-reduced-motion: no-preference) {
+  #panel .ovs-run > .ovs-st::after { transition: transform .15s ease, color .15s ease; }
+  #panel .ovs.gohl .ovs-ld > .ovs-st > * { animation: ovsUp .65s cubic-bezier(.2, .8, .2, 1) both; animation-delay: 160ms; }
+  #panel .ovs.gohl .ovs-side > .ovs-st > * { animation: ovsUp .5s cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(var(--i, 1) * 150ms + 300ms); }
+  #panel .ovs.gohl .ovs-run { animation: ovsFade .5s ease both; animation-delay: 880ms; }
+}
+@media screen and (max-width: 900px) {
+  #panel .ovs-ld { grid-template-columns: minmax(0, 1fr); row-gap: 24px; }
+  #panel .ovs-run > .ovs-st { padding: 2px 16px; }
+}
+@media print {
+  #panel .ovs .ovs-ld > .ovs-st > .ovs-f { font-size: 172px; }
+  #panel .ovs-run > .ovs-st::after { content: none; }
+}
 </style>
 </head>
 <body>
@@ -61255,6 +61312,7 @@ const OVS_SIX_RULED = false;   /* Sentinel v8.3 (21 Dec 2026): true draws the ei
 const OVS_LAYOUT = { toggle: true, v: 'grid', headline: true };   /* Sentinel v8.6 (22 Dec 2026): a second arrangement of the brief, 'lifecycle' (worth on one band, then five stops on a line in the order of the account's life with us), beside 'grid'. toggle: the layout control in the card's header; false removes it. v: the layout drawn first. Needs OVS_SIX and OVS_ALERT_BAR. Sentinel v8.9 (23 Dec 2026): a third, 'headline' (the three money answers at poster size, the other five as one line of facts). headline: false takes it off the toggle and the page is as in v8.8 */
 const OVS_ALERT_EXPAND = { on: true, open: false };   /* Sentinel v8.7 (22 Dec 2026): the alerts bar opens to show the line of facts under each alert (the chevron at its right end; the state carries from account to account). on: false removes the chevron and the bar is as in v8.6. open: the state the page starts in */
 const OVS_PRINT_FIT = true;   /* Sentinel v8.8 (22 Dec 2026): the one-pager's print sheet drops the app frame's gutter and its empty last row, so the fullest account fits one A4 page. false: the sheet as in v8.7 */
+const OVS_HEADLINE_LEAD = true;   /* Sentinel v8.10 (23 Dec 2026): Headline set like a front page, so that it stands apart from Lifecycle: one lead figure (what the account is worth), two seconds beside it (renewals due, pipeline), the other five as one running line. false: the Headline of v8.9 (three equal figures in a row, five facts in columns) */
 const OVS_LEAD_WIDE = true;   /* Sentinel v8.5 (21 Dec 2026): the company line across the card's full width at 24px. false: capped at 74ch at 18px, as before */
 const OVS_WORTH = 'stone';   /* Sentinel v8.3: 'ash' sets the worth panel in Ash with white figures, the page's one dark block; 'stone' keeps it on the stone tint */
 const OV10 = { off: false };   /* v10 (26 Nov 2026): the Overview top as profile + health on the left, the five sections on the right, the four figures, What to watch; off: the v8.7 layout */   /* phone: which quadrants are open (null: the worst one) */
@@ -62411,7 +62469,19 @@ function ov5Page(panel, A, R, dims, T0) {
            line of facts under them. An answer that is a word and not a figure ('None') is set smaller. */
         else if (LAY === 'headline') { const by = {}; cells.forEach(c => { by[c.dataset.k] = c; c.className = 'ovs-st'; c.style.removeProperty('--i');
             const f = c.querySelector('.ovs-f'); if (f) { f.classList.remove('hero'); if (!/\d/.test(f.textContent)) f.classList.add('nil'); } });
-          HEAD = E('div', 'ovs-hl' + (showD ? '' : ' top'), [E('div', 'ovs-big', ['worth', 'ret', 'gro'].map((k, i) => { by[k].style.setProperty('--i', i); return by[k]; })),
+          /* Sentinel v8.10 (23 Dec 2026) · OVS_HEADLINE_LEAD: a lead, two seconds and a running line. In the line each of the five is its
+             figure and its name; where the figure carries its own name ('131 arrays', '38 open cases') the second line is not drawn.
+             What is not drawn (the second line, the change on a year ago) is the fact's hover tip and is in its name for a screen reader. */
+          if (OVS_HEADLINE_LEAD) { const run = ['life', 'ib', 'ado', 'sup', 'rel'];
+            run.forEach(k => { const c = by[k], qb = c.querySelector('.ovs-qb'), f = c.querySelector('.ovs-f'), w = c.querySelector('.ovs-w'), d = c.querySelector('.ovs-d');
+              const own = (k === 'ib' || k === 'sup') && !!f.querySelector('.w'), ft = [...f.childNodes].map(n => (n.classList && n.classList.contains('w') ? ' ' : '') + n.textContent).join('');
+              const more = [own ? w.textContent : '', d.textContent].map(t => t.trim()).filter(Boolean).join(' · ');
+              if (own) c.classList.add('own');
+              qb.setAttribute('aria-label', `${ft}${own ? '' : ' ' + w.textContent.trim()}${more ? ', ' + more : ''}. ${(/Opens .*$/.exec(qb.getAttribute('aria-label') || '') || [''])[0]}`);
+              if (more) iaTip(qb, more); });
+            by.ret.style.setProperty('--i', 1); by.gro.style.setProperty('--i', 2);
+            HEAD = E('div', 'ovs-hl ld' + (showD ? '' : ' top'), [E('div', 'ovs-ld', [by.worth, E('div', 'ovs-side', [by.ret, by.gro])]), E('div', 'ovs-run', run.map(k => by[k]))]); }
+          else HEAD = E('div', 'ovs-hl' + (showD ? '' : ' top'), [E('div', 'ovs-big', ['worth', 'ret', 'gro'].map((k, i) => { by[k].style.setProperty('--i', i); return by[k]; })),
             E('div', 'ovs-rest', ['life', 'ib', 'ado', 'sup', 'rel'].map(k => by[k]))]); }
         else SIX = E('div', 'ovs-six' + (OVS_SIX_RULED ? '' : ' open' + (OVS_WORTH === 'ash' ? ' ash' : '')) + (showD ? '' : ' top'), cells); }
 

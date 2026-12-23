@@ -1,7 +1,7 @@
 # Sentinel v8: the Overview as a strategic brief, context to continue from
 
 For whoever picks this up next: Ayushman in another chat, Ankur, or either one's Claude.
-File: `sentinel-mockup-dev-v8.html` (opens the same way as v7, workbook beside it). Written 21 Dec 2026; updated the same day, from the Sentinel thread, for v8.1 to v8.5, on 22 Dec for v8.6 to v8.8, and on 23 Dec for v8.9.
+File: `sentinel-mockup-dev-v8.html` (opens the same way as v7, workbook beside it). Written 21 Dec 2026; updated the same day, from the Sentinel thread, for v8.1 to v8.5, on 22 Dec for v8.6 to v8.8, and on 23 Dec for v8.9 and v8.10.
 
 All of the v8 work was done on 21 Dec 2026 in a chat thread that was not the Sentinel thread. This note carries what that chat knew, so the work can continue anywhere. Nothing else is needed from that chat except the two option images named under "Open decision".
 
@@ -138,6 +138,18 @@ The two directions not built are still open: Briefing (more words; could be mist
 
 `OVS_LAYOUT.headline = false` takes Headline off the control; the page is then v8.8 to the pixel.
 
+### Headline redrawn as a front page (v8.10, 23 Dec)
+
+Ayushman's verdict on v8.9: "The headline view is not distinct enough to the Lifecycle tab". He was right, and the reason is structural: both pages were a row of large figures, then a rule, then five small entries in columns (four of the five the same entries). Headline now has a different skeleton, set like a front page:
+
+- **One lead:** "What are they worth to us?" with booked so far at 184px, its two lines of text under it.
+- **Two seconds**, one above the other on the right, with a rule between: "Will they renew?" and "What is in the pipeline?", each at 72px with its two lines of text beside the figure.
+- **One running line** under a rule, in the manner of the alerts bar: lifetime value, arrays, feature adoption, open cases, buying roles, each as its figure and its name, divided by short rules. The whole of each opens its tab.
+
+What this version gives up, for Ayushman to confirm: in the running line the second lines of the five are **not drawn** (sites, escalations and severities, the change on a year ago, the industry figure, meetings). They are each fact's hover tip and are in its name for a screen reader, but they are not on the printed sheet. In Grid and Lifecycle they are all drawn. Booked so far is now clearly above renewals and pipeline (in v8.9 the three were equal).
+
+`OVS_HEADLINE_LEAD = false` restores the Headline of v8.9 (the section above), to the pixel.
+
 ### The alerts
 
 Fixed rules, as of `D.meta.today`. At most five lines, overdue first. A line appears only when its rule fires; each opens its tab.
@@ -185,7 +197,7 @@ Built in its place: a chevron at the bar's right end (beside the (i)) opens the 
 - `const OVP1_RAIL` : the alert thresholds.
 - `const ASK_ON`, `const AHP` : the two switches above.
 - `const OVS_ALERT_BAR`, `const OVS_SIX`, `const OVS_SIX_RULED`, `const OVS_LAYOUT`, `const OVS_ALERT_EXPAND`, `const OVS_PRINT_FIT`, `const OVS_LEAD_WIDE`, `const OVS_WORTH` : beside `OVP1_RAIL`.
-- The lifecycle: the block marked `Sentinel v8.6` in `briefP1` re-sets the eight cells built for the grid (`LIFE`, `REL`, the toggle `ltg`); its styles are the last block of the style element (`.ovs-lt`, `.ovs-lc`, `.ovs-ends`, `.ovs-path`, `.ovs-st`, `.ovs-rel`). Its arrival uses the class `golc`, removed when the arrival is over. The headline: the block marked `Sentinel v8.9` just after it re-sets the same cells (`HEAD`; `LAY` is the layout actually drawn); its styles are the last block of the style element (`.ovs-hl`, `.ovs-big`, `.ovs-rest`), its arrival class is `gohl`. The bar is built next to the rail in `briefP1` (`const bar`), the eight cells in the block marked `Sentinel v8.2` (`let SIX`). Their styles are the last two blocks of the style element (`.ovs-bar`, `.ovs-six`, `.ovs-cell`).
+- The lifecycle: the block marked `Sentinel v8.6` in `briefP1` re-sets the eight cells built for the grid (`LIFE`, `REL`, the toggle `ltg`); its styles are the last block of the style element (`.ovs-lt`, `.ovs-lc`, `.ovs-ends`, `.ovs-path`, `.ovs-st`, `.ovs-rel`). Its arrival uses the class `golc`, removed when the arrival is over. The headline: the block marked `Sentinel v8.9` just after it re-sets the same cells (`HEAD`; `LAY` is the layout actually drawn); its styles (`.ovs-hl`, `.ovs-big`, `.ovs-rest`) and its arrival class `gohl` follow the lifecycle's. The front-page Headline (`OVS_HEADLINE_LEAD`) is the block marked `Sentinel v8.10` inside it; its styles are the last block of the style element (`.ovs-hl.ld`, `.ovs-ld`, `.ovs-side`, `.ovs-run`). The bar is built next to the rail in `briefP1` (`const bar`), the eight cells in the block marked `Sentinel v8.2` (`let SIX`). Their styles are the last two blocks of the style element (`.ovs-bar`, `.ovs-six`, `.ovs-cell`).
 
 ## Decided: the alerts as a bar (option B, built in v8.1)
 
@@ -241,6 +253,14 @@ With few alerts the column was mostly empty tint and still took a third of the w
 - With `headline: false`, Grid and Lifecycle match v8.8 to the pixel for three accounts. With it on, Grid and Lifecycle differ from v8.8 only in the card's header row (the control has a third choice).
 - Widths of 1100px and 760px looked at once (the facts wrap three across, then the figures stack), not tuned. Ten other tab views for two accounts: no errors.
 - Not checked: a screen reader, a real printer, Safari or Firefox.
+
+## Checks run on v8.10
+
+- The front-page Headline at 1440×900 for the same eight accounts as v8.9: no script errors, no clipped text, the running line on one line for every one (the group Kentworth Biosciences is the longest).
+- The toggle by mouse and keyboard; all eight doors open their tabs; each of the five facts shows its hover tip and a focus ring; the year-on-year tooltip shows; the arrival part-way and under reduced motion.
+- Print as real PDFs: one landscape page on A4 and on Letter for all 81 accounts (162 sheets); the tightest, Kentworth Biosciences on A4, has 13px to spare.
+- With `OVS_HEADLINE_LEAD = false`, Headline matches v8.9 to the pixel for three accounts. Grid and Lifecycle match v8.9 to the pixel.
+- Widths of 1100px and 760px looked at once, not tuned. Ten other tab views for two accounts: no errors.
 
 ## How Ayushman works on this file
 
