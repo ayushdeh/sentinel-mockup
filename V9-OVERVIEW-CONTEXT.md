@@ -1,0 +1,95 @@
+# Sentinel v9: a new Overview format (context for whoever picks this up)
+
+File: `sentinel-mockup-dev-v9.html` (opens the same way as v8, workbook beside it). Started 24 Dec 2026 from the Sentinel thread as a byte-for-byte copy of v8.12 (`672e785`). v8 and its note (`V8-OVERVIEW-BRIEF-CONTEXT.md`) stay as they are; read that note for everything about the file that v9 has not changed yet.
+
+## Where things stand
+
+- `1316b2f` v9 as copied from v8.12. Nothing on the page differs from v8 yet.
+- Step 2 of the plan below is with Ayushman: the metric list in this note is a proposal, not a decision.
+
+## Why v9 exists
+
+Discussion with George, 24 Dec 2026 (notes in the Google Doc "Discussion with George", which also holds the 15 Dec notes):
+
+- The Overview is deferred to the last two weeks of the roughly five that remain, because it is a composite of pages that are not built yet.
+- Meanwhile Ayushman explores a one-pager with AI: key metrics only, several layout options, no scorecard.
+- The same notes cover a left sidebar, a lighter header, the Bookings chart, a list of about eight pages and a sample Excel. Those are not part of v9 unless Ayushman says so.
+
+Ayushman's decisions for v9, same day:
+
+1. A new file, v9. v8 is not touched.
+2. **Charts are allowed on the Overview.** This reverses decision 6 in the v8 note.
+3. **A lighter look.** George on 15 Dec: the brown scheme reads as old; he preferred a lighter, more modern, blue design shown in that session (not seen by this thread). On 24 Dec: the header bar is too large; keep colours light.
+4. **Start clean.** v8's four layouts (Grid, Lifecycle, Headline, Questions) are not on the v9 page. Their code stays in the file, switched off behind one flag, because nothing is deleted from these files.
+5. The page is metric-led, not question-led.
+6. Quality first on the model: Claude Fable 5.2 for every step.
+
+Carried over from v8 unless Ayushman says otherwise: no health score, no AI-written text, the five rule-based alerts, one price measure (net bookings), a company line only where it has a named source, the arrival animation, the one-page download.
+
+## The reference: Account 360 (information only)
+
+`account360-handover-sanitized/` in this folder documents a live internal app, Account 360, with a made-up account. Ayushman: use it "as reference for the information only", not for design or visualization. It is kept out of git (`.git/info/exclude`); its screenshots show an internal app and are not to be published.
+
+- Read its `HANDOVER.md` before reusing anything. Section 6 lists faults in that app: the AI briefing is out of date and contradicts the data, arrays are counted twice, and two price measures are mixed.
+- Its figures are invented. Do not quote them as real.
+- Its 78% discount goal is that app's rule. No goal line is drawn in v9 unless Ayushman gives the number.
+
+## The plan (agreed 24 Dec)
+
+1. Set up v9: copy, commit, handover folder out of git. **Done.**
+2. Agree the metric set. **Proposed below; waiting for Ayushman.**
+3. Choose the look: two or three lighter looks as colour sets over the file's token sheet, with a slimmer top bar, shown on real pages. Ayushman picks one.
+4. Sketch four layouts in the chat with the agreed metrics, each with a different skeleton and its chart forms. Ayushman picks which to build (three suggested).
+5. Build the first layout on the real page in the chosen look. Ayushman reviews it before the rest.
+6. Build the other layouts behind a toggle; then the arrival animation and the one-page download for each.
+7. Check and hand off: renders for full, sparse and group accounts, a one-page print check, a sweep of the other tabs under the new look, this note brought up to date. Each step is committed separately.
+
+## Step 2: the metric set, as proposed
+
+Values are Kentworth Group's (`A-0005`), as of 14 Nov 2026. "Accounts" is how many of the 81 in the workbook have the data. The pick is this thread's suggestion.
+
+| # | Metric | What it is | Kentworth Group | Accounts | Pick |
+|---|---|---|---|---|---|
+| 1 | Lifetime bookings | Net bookings, all time, with the first booking date | $42M since Jan 2019 | 81 | Keep |
+| 2 | Bookings, last 36 months | Net bookings by quarter, split by how they buy, with the change on the 36 months before. Chart. | $11M, down 39% | 80 | Keep |
+| 3 | Mix | Share of those bookings: subscription, hardware, support renewals | 69%, 20%, 12% | 81 | Keep, inside chart 2 |
+| 4 | Average discount | 1 less net over list on booked lines, last 36 months | 39.5% | 80 | Keep |
+| 5 | Discount by type | The same, split hardware, subscription, support | 38.4%, 39.7%, 40.0% | 46, 73, 37 | Leave |
+| 6 | Lifetime value | Modelled, with the change on a year ago | $78M, down 1% | 81 | Keep |
+| 7 | Open pipeline | Open deals: value, count, by close quarter, the largest deal. Chart. | $11.2M in 8 deals, largest $3.3M | 43 | Keep |
+| 8 | Renewals due | Due in 12 months: value, contracts, unquoted | $1.8M, 24 contracts, 21 unquoted | 68 | Keep |
+| 9 | Arrays and capacity | Active arrays, raw capacity, sites, by product family. Chart. | 131 arrays, 67 PB raw, 11 sites | 81 | Keep |
+| 10 | Contract status | Arrays out of support, support ending within 6 months, past end of life | 17, 20, 31 | 45, 56, 44 have any | Keep |
+| 11 | Utilisation and data reduction | Capacity used, data reduction ratio | 41%, 3.7 to 1 | 79, 81 | Optional |
+| 12 | Feature adoption | Share of features in use, against the industry | 48% against 62% | 56 | Keep |
+| 13 | Support | Open cases, escalations, the change on a year ago | 38 open, 3 escalations, up 10 | 81 (53 have open cases) | Keep |
+| 14 | People | Buying roles covered, meetings in 90 days | 4 of 4, 2 meetings | 80 | Optional |
+| 15 | Team | Account manager, customer success, systems engineer | 3 names | 57 have a name | Keep |
+| 16 | Alerts | The five rule-based alerts of v8 | 5 | 73 have one or more | Keep |
+| 17 | Company line | One line on who they are, only with a named source | shown | 46 | Keep |
+
+Not proposed, from Account 360: Top line delta (it needs a normalized list price, which the workbook does not have), Margin % (no definition), deal and opportunity counts (only 11 accounts' bookings carry an opportunity id), the AI briefing. Competitive losses could be drawn from the `win_loss` sheet; George questioned win-loss at single-account level on 15 Dec, so it is left out unless asked for.
+
+## What the data check found (24 Dec)
+
+Computed in the running page with the app's own `forAccount` (it rolls groups up), for all 81 accounts: 48 made-up accounts (`A-`), 10 sample accounts (`R-`), 23 groups (`P-`).
+
+- **The figures agree with the page.** Lifetime bookings, open deals and array counts computed this way match what the v8 Overview shows, for every account. The 36-month bookings and their change match the Bookings tab for Kentworth Group ($11.1M, 39 bookings, down 39%).
+- **Window.** The Bookings tab's default is 36 months back from the as-of date; Account 360 uses 12 fiscal quarters. v9 should use the tab's window so the Overview and the tab it opens agree.
+- **Discount.** Every booking row has `list_price`, so the discount (1 less net over list, weighted by list) is there for 80 accounts. By type it is patchy.
+- **How they buy.** `motion` is in the data for 11 accounts (the sample accounts and their group). For the other 70 the app fills it at load from licence and business type and marks it modelled (v8 already does this for the Bookings tab).
+- **Capacity** is `raw_tb` (raw terabytes), not the effective TiB of Account 360.
+- **Contract status** comes from three columns of `systems`: `out_of_support`, `support_months_left` (6 or less), `eol_exposed`.
+- **Arrays are not counted twice** at account level: one row per hostname in every account. One group (`P-RT10`, the sample accounts together) has 970 rows and 781 hostnames; not looked into.
+- A swing can make the change on the 36 months before meaningless (one sample account shows several thousand per cent). The page needs a rule for that.
+
+## Things to know
+
+- The lighter look will reach every tab in v9, because the themed pages take their colours from one token sheet (`:root[data-theme="everpure"]`, generated from `source/theme_tokens.py`, which this thread does not have). A look is planned as a second set of values over those tokens, behind a switch. The other tabs get checked for breakage, not tuned.
+- The file has two looks today and neither is light: the themed one (stone, walnut, orange; top bar 88px) and George's earlier one behind "See this page in its previous layout" (black bar, red and blue).
+- The workbook is not fully scrubbed (`company.what_they_do` names real customers). It stays out of git. Do not paste real customer names or hostnames into a chat or a note.
+- `sentinel-mockup-dev-v7.html` still has uncommitted edits that are Ayushman's or Ankur's. They are not touched.
+
+## How Ayushman works on this file
+
+As in the v8 note: edit in place and commit each change locally with the two trailers; hide new behaviour behind a flag, never delete, and say which flag restores; no explanatory text beside controls; as little text on the page as possible; he decides what goes on the page item by item (propose, show it on the real page, then build what he picks); this is a mockup, so renders and a syntax check, not data audits.
