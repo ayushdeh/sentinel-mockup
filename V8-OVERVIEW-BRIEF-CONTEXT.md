@@ -1,7 +1,7 @@
 # Sentinel v8: the Overview as a strategic brief, context to continue from
 
 For whoever picks this up next: Ayushman in another chat, Ankur, or either one's Claude.
-File: `sentinel-mockup-dev-v8.html` (opens the same way as v7, workbook beside it). Written 21 Dec 2026; updated the same day, from the Sentinel thread, for v8.1 to v8.5, on 22 Dec for v8.6 to v8.8, and on 23 Dec for v8.9 to v8.11.
+File: `sentinel-mockup-dev-v8.html` (opens the same way as v7, workbook beside it). Written 21 Dec 2026; updated the same day, from the Sentinel thread, for v8.1 to v8.5, on 22 Dec for v8.6 to v8.8, on 23 Dec for v8.9 to v8.11, and on 24 Dec for v8.12.
 
 All of the v8 work was done on 21 Dec 2026 in a chat thread that was not the Sentinel thread. This note carries what that chat knew, so the work can continue anywhere. Nothing else is needed from that chat except the two option images named under "Open decision".
 
@@ -150,6 +150,30 @@ What this version gives up, for Ayushman to confirm: in the running line the sec
 
 `OVS_HEADLINE_LEAD = false` restores the Headline of v8.9 (the section above), to the pixel.
 
+### A fourth arrangement: Questions (v8.12, 24 Dec)
+
+Ayushman asked whether any absolutely distinct layout could be made. The answer given: Grid, Lifecycle and Headline are the same block (a question over a large figure with two small lines) placed three ways, inside the same frame (the alerts bar, the company line and the team row are about half the page in each). Without charts, the kind of page left is one set as running text. Two versions were sketched in the chat: Questions, and Briefing (the same facts as four fixed sentences). He picked Questions. The control now reads **Grid | Lifecycle | Headline | Questions**; Grid is still the default and the other three are unchanged.
+
+What Questions is:
+
+- **Lines of text, one size (22px).** Each line is a question in the accent ink followed at once by its answer in ink, the figure heavier (28px). The answers follow their questions and are not set in a column, so the list does not read as a table.
+- **The second lines sit small at the right end** of each line (contracts and unquoted, sites, the change on a year ago, meetings). Nothing from the Grid is dropped.
+- **The frame is folded in.** The company line is the answer to "Who are they?" (it opens Company) and the team is the answer to "Who is on it?" (the names; their roles small at the right end). There is no separate company line and no team row under the card: the card is one list of ten lines, nine where the account has no company line.
+- **A whole line opens its tab**, as a question does in the other arrangements.
+- **Answers that are not figures are set as words:** "No open deals", "No renewals due in 12 months", "No feature telemetry" (in the third ink); a team role with no name is named at the right end ("no customer success recorded"), and "Not recorded" stands where no one is.
+- On arrival the lines rise in turn (about a second, once per account, off under reduced motion).
+
+Choices made in building it, for Ayushman to confirm or change:
+
+- The question "Who are they?" is new wording, written here.
+- The team has no initials circles in this layout, and the roles are in lower case.
+- The chevron after each question is kept as the mark of a door (not printed).
+- No figure is large. That is the cost of this layout: no number stands out at a glance.
+
+Still open from the same exchange: Briefing (four sentences). A correction made in the chat: as sketched it has fewer words than the Grid (about 40 against about 90 in the Grid's eight cells for Kentworth Group); it reads heavier because the words are sentences, and it leaves out lifetime value, the second lines and the questions. Directions looked at and left out: by time (the year ahead: drawn without a chart it becomes Lifecycle's line with dates, and it repeats the alerts bar), one answer at a time (in a still it looks like Headline, and it hides seven of the eight), ticks and crosses against the alert rules (the health score by another name).
+
+`OVS_LAYOUT.questions = false` takes Questions off the control; the page is then v8.11 to the pixel.
+
 ### The alerts
 
 Fixed rules, as of `D.meta.today`. At most five lines, overdue first. A line appears only when its rule fires; each opens its tab.
@@ -197,7 +221,7 @@ Built in its place: a chevron at the bar's right end (beside the (i)) opens the 
 - `const OVP1_RAIL` : the alert thresholds.
 - `const ASK_ON`, `const AHP` : the two switches above.
 - `const OVS_ALERT_BAR`, `const OVS_SIX`, `const OVS_SIX_RULED`, `const OVS_LAYOUT`, `const OVS_ALERT_EXPAND`, `const OVS_PRINT_FIT`, `const OVS_LEAD_WIDE`, `const OVS_WORTH` : beside `OVP1_RAIL`.
-- The lifecycle: the block marked `Sentinel v8.6` in `briefP1` re-sets the eight cells built for the grid (`LIFE`, `REL`, the toggle `ltg`); its styles are the last block of the style element (`.ovs-lt`, `.ovs-lc`, `.ovs-ends`, `.ovs-path`, `.ovs-st`, `.ovs-rel`). Its arrival uses the class `golc`, removed when the arrival is over. The headline: the block marked `Sentinel v8.9` just after it re-sets the same cells (`HEAD`; `LAY` is the layout actually drawn); its styles (`.ovs-hl`, `.ovs-big`, `.ovs-rest`) and its arrival class `gohl` follow the lifecycle's. The front-page Headline (`OVS_HEADLINE_LEAD`) is the block marked `Sentinel v8.10` inside it; its styles are the last block of the style element (`.ovs-hl.ld`, `.ovs-ld`, `.ovs-side`, `.ovs-run`). The bar is built next to the rail in `briefP1` (`const bar`), the eight cells in the block marked `Sentinel v8.2` (`let SIX`). Their styles are the last two blocks of the style element (`.ovs-bar`, `.ovs-six`, `.ovs-cell`).
+- The lifecycle: the block marked `Sentinel v8.6` in `briefP1` re-sets the eight cells built for the grid (`LIFE`, `REL`, the toggle `ltg`); its styles are the last block of the style element (`.ovs-lt`, `.ovs-lc`, `.ovs-ends`, `.ovs-path`, `.ovs-st`, `.ovs-rel`). Its arrival uses the class `golc`, removed when the arrival is over. The headline: the block marked `Sentinel v8.9` just after it re-sets the same cells (`HEAD`; `LAY` is the layout actually drawn); its styles (`.ovs-hl`, `.ovs-big`, `.ovs-rest`) and its arrival class `gohl` follow the lifecycle's. The front-page Headline (`OVS_HEADLINE_LEAD`) is the block marked `Sentinel v8.10` inside it; its styles follow (`.ovs-hl.ld`, `.ovs-ld`, `.ovs-side`, `.ovs-run`). The questions: the block marked `Sentinel v8.12` after the headline's re-sets the same cells as lines (`QS`), and a second block marked `Sentinel v8.12` just before `const card` adds the company line and the team as the first and last lines; the page carries the class `qsl` (no team row), the arrival class is `goq`, and the styles are the last block of the style element (`.ovs-qs`, `.ovs-ql`, `.ovs-qr`). The bar is built next to the rail in `briefP1` (`const bar`), the eight cells in the block marked `Sentinel v8.2` (`let SIX`). Their styles are the last two blocks of the style element (`.ovs-bar`, `.ovs-six`, `.ovs-cell`).
 
 ## Decided: the alerts as a bar (option B, built in v8.1)
 
@@ -267,6 +291,16 @@ With few alerts the column was mostly empty tint and still took a third of the w
 - Lifecycle at 1440×900 for three accounts, measured: the band's edges equal those of the company line and the five stops; both figures and their text share baselines (within 1px). 1100px and 740px rendered once.
 - Print as real PDFs: one landscape page on A4 and on Letter for all 81 accounts in Lifecycle; the tightest, Kentworth Biosciences on A4, has 19px to spare.
 - With `OVS_LC_BAND = 'bleed'`, Lifecycle matches v8.10 to the pixel; Grid and Headline are unchanged (two accounts each).
+
+## Checks run on v8.12
+
+- Questions at 1440×900 opened for all 81 accounts: no script errors and no line wraps; 46 accounts have ten lines, 35 have nine (no company line). Looked at: Kentworth Group, the group Kentworth Biosciences, Sample Account 01, and an account with no feature telemetry and no team recorded.
+- The toggle by mouse and by keyboard (focus stays on it); the choice carries to the next account; all nine doors open their tabs, from the answer and from the right end of the line; the tab order runs down the list; the year-on-year tooltip shows; the alerts bar opens with it.
+- The arrival sampled part-way and under reduced motion (nothing moves).
+- Print as real PDFs: one landscape page on A4 and on Letter for all 81 accounts in Questions (162 sheets); the tightest, Kentworth Biosciences on A4, has 21px to spare.
+- With `questions: false`, Grid, Lifecycle and Headline match v8.11 to the pixel (three accounts each). With it on, they differ from v8.11 only in the card's header row (the control has a fourth choice).
+- Widths of 1100px and 760px looked at once, not tuned. Ten other tab views for two accounts: no errors.
+- Not checked: a screen reader, a real printer, Safari or Firefox.
 
 ## How Ayushman works on this file
 

@@ -21109,6 +21109,64 @@ html[data-theme="everpure"] #panel .ovs-card { box-shadow: var(--shadow-hero) !i
 @media screen and (max-width: 760px) {
   #panel .ovs-lc.inset .ovs-ends { grid-template-columns: minmax(0, 1fr); padding: 18px; }
 }
+
+/* ── Sentinel v8.12 (24 Dec 2026) · a fourth arrangement of the brief, 'questions', on the layout toggle (OVS_LAYOUT.questions).
+   The other three set the same block (a question over a large figure) in different places. This one sets the brief as lines of
+   text: each line is a question followed at once by its answer, in one size, the question in the accent ink and the answer in
+   ink with its figure heavier. The second lines (contracts, sites, the change on a year ago) sit small at the right end of the
+   line. The company line is the answer to 'Who are they?' and the team is the answer to 'Who is on it?', so the card is one
+   list and no team row is drawn under it (the page carries the class qsl). A whole line opens its tab, as a question does in
+   the other arrangements. The answers follow their questions and are not set in a column, so the list does not read as a
+   table. On arrival the lines rise in turn. ── */
+#panel .ovs.bar.qsl { grid-template-areas: "bar" "card" "foot" "src"; }
+#panel .ovs-qs { flex: 1 1 auto; display: flex; flex-direction: column; row-gap: 9px; margin-top: 16px; padding-bottom: 6px; }
+#panel .ovs-qs.top { margin-top: 12px; }
+#panel .ovs-ql { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 12px; font: 400 22px/1.4 var(--font-sans); letter-spacing: -.012em; color: var(--ink); }
+#panel .ovs .ovs-ql .ovs-q { flex: none; align-self: baseline; margin: 0; font: inherit; letter-spacing: inherit; color: var(--ink-accent, #71584C); }
+#panel .ovs-ql .ovs-qb::after { margin-left: 10px; }
+#panel .ovs .ovs-ql .ovs-f { font-size: 28px; line-height: 1; letter-spacing: -.02em; }
+#panel .ovs .ovs-ql .ovs-f .c { margin: .08em .05em 0 0; font-size: .52em; }
+#panel .ovs .ovs-ql .ovs-f .u { font-size: .6em; }
+#panel .ovs .ovs-ql .ovs-f .w { margin-left: .3em; font-size: calc(22em / 28); font-weight: 400; letter-spacing: -.012em; }
+#panel .ovs .ovs-ql .ovs-f.nil { font-size: inherit; line-height: inherit; letter-spacing: inherit; }
+#panel .ovs .ovs-ql .ovs-f.nil.ph { font-weight: 400; }
+#panel .ovs .ovs-ql .ovs-f.nil.na { font-weight: 400; color: var(--ink-3); }
+#panel .ovs .ovs-ql .ovs-w { margin: 0 0 0 -4px; font: inherit; letter-spacing: inherit; color: var(--ink); }
+#panel .ovs .ovs-ql .ovs-f:has(.w) + .ovs-w { margin-left: -6px; }
+/* the second lines, small, at the right end */
+#panel .ovs-qr { display: flex; align-items: baseline; column-gap: 4px; margin-left: auto; padding-left: 20px; font: 400 13px/1.35 var(--font-sans); letter-spacing: 0; color: var(--ink-3); white-space: nowrap; }
+#panel .ovs .ovs-ql .ovs-qr .ovs-w { margin: 0; font: inherit; letter-spacing: 0; color: inherit; }
+#panel .ovs-ql .ovs-qr .ovs-d { position: static; margin: 0; }
+#panel .ovs-ql[data-k="worth"] .ovs-qr .ovs-d { position: relative; cursor: pointer; }
+#panel .ovs-qr > .ovs-w:not(:empty) + .ovs-d:not(:empty)::before { content: '·'; margin-right: 4px; font-weight: 400; color: var(--ink-3); }
+/* who they are: the company line, run in after its question */
+#panel .ovs-ql.co { display: block; padding-bottom: 3px; }
+#panel .ovs-ql.co .ovs-qp { margin: 0; text-wrap: pretty; }
+#panel .ovs .ovs-ql.co .ovs-q, #panel .ovs-ql.co .ovs-qt { display: inline; margin: 0; }
+#panel .ovs-ql.co .ovs-qb::after { margin-right: 3px; }
+#panel .ovs-ql.co .ovs-src { margin: 3px 0 0; letter-spacing: 0; }
+/* who is on it: the names, their roles small at the right */
+#panel .ovs .ovs-ql.tm .ovs-w { margin-left: 0; }
+#panel .ovs .ovs-ql.tm .ovs-w.nr { color: var(--ink-3); }
+@media (prefers-reduced-motion: no-preference) {
+  #panel .ovs-ql .ovs-qb::after { transition: transform .15s ease, color .15s ease; }
+  #panel .ovs.goq .ovs-qs > .ovs-st { animation: ovsUp .5s cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(var(--i, 0) * 70ms + 140ms); }
+  #panel .ovs.go .ovs-qs .ovs-src { animation: none; }
+}
+@media screen and (max-width: 1180px) {
+  #panel .ovs-ql { font-size: 20px; }
+  #panel .ovs .ovs-ql .ovs-f { font-size: 25px; }
+  #panel .ovs .ovs-ql .ovs-f .w { font-size: calc(20em / 25); }
+}
+@media screen and (max-width: 760px) {
+  #panel .ovs-qs { row-gap: 14px; }
+  #panel .ovs-qr { flex-wrap: wrap; flex-basis: 100%; margin-left: 0; padding-left: 0; white-space: normal; }
+}
+@media print {
+  #panel .ovs.bar.qsl { grid-template-areas: "mast" "bar" "card" "foot" "src"; grid-template-rows: auto auto auto 1fr auto; }
+  #panel .ovs.bar.pfit.qsl { grid-template-areas: "mast" "bar" "card" "foot"; grid-template-rows: auto auto auto 1fr; }
+  #panel .ovs.goq * { animation: none !important; }
+}
 </style>
 </head>
 <body>
@@ -61323,7 +61381,7 @@ const OVP1_RAIL = { expiryDays: 120, closeDays: 30, max: 5 };
 const OVS_ALERT_BAR = true;   /* Sentinel v8.1 (21 Dec 2026): the alerts as one bar across the top of the Overview and the card at full width (the facts line on hover, and in print). false: the column on the right, as first built */
 const OVS_SIX = true;   /* Sentinel v8.2 (21 Dec 2026): the brief as eight questions, the two on what the account is worth and one for each of the score's six categories (Adoption and Relationship are new on the page). false: the three questions, as in v8.1. Needs OVS_ALERT_BAR */
 const OVS_SIX_RULED = false;   /* Sentinel v8.3 (21 Dec 2026): true draws the eight questions as the ruled lattice of v8.2 (a hairline on every side of every cell). false: worth as one flat step of stone on the left, the six category questions as open entries under a top rule */
-const OVS_LAYOUT = { toggle: true, v: 'grid', headline: true };   /* Sentinel v8.6 (22 Dec 2026): a second arrangement of the brief, 'lifecycle' (worth on one band, then five stops on a line in the order of the account's life with us), beside 'grid'. toggle: the layout control in the card's header; false removes it. v: the layout drawn first. Needs OVS_SIX and OVS_ALERT_BAR. Sentinel v8.9 (23 Dec 2026): a third, 'headline' (the three money answers at poster size, the other five as one line of facts). headline: false takes it off the toggle and the page is as in v8.8 */
+const OVS_LAYOUT = { toggle: true, v: 'grid', headline: true, questions: true };   /* Sentinel v8.6 (22 Dec 2026): a second arrangement of the brief, 'lifecycle' (worth on one band, then five stops on a line in the order of the account's life with us), beside 'grid'. toggle: the layout control in the card's header; false removes it. v: the layout drawn first. Needs OVS_SIX and OVS_ALERT_BAR. Sentinel v8.9 (23 Dec 2026): a third, 'headline' (the three money answers at poster size, the other five as one line of facts). headline: false takes it off the toggle and the page is as in v8.8. Sentinel v8.12 (24 Dec 2026): a fourth, 'questions' (the brief as lines of text: each a question followed by its answer; the company line and the team are lines of the same list). questions: false takes it off the toggle and the page is as in v8.11 */
 const OVS_ALERT_EXPAND = { on: true, open: false };   /* Sentinel v8.7 (22 Dec 2026): the alerts bar opens to show the line of facts under each alert (the chevron at its right end; the state carries from account to account). on: false removes the chevron and the bar is as in v8.6. open: the state the page starts in */
 const OVS_PRINT_FIT = true;   /* Sentinel v8.8 (22 Dec 2026): the one-pager's print sheet drops the app frame's gutter and its empty last row, so the fullest account fits one A4 page. false: the sheet as in v8.7 */
 const OVS_HEADLINE_LEAD = true;   /* Sentinel v8.10 (23 Dec 2026): Headline set like a front page, so that it stands apart from Lifecycle: one lead figure (what the account is worth), two seconds beside it (renewals due, pipeline), the other five as one running line. false: the Headline of v8.9 (three equal figures in a row, five facts in columns) */
@@ -62452,8 +62510,8 @@ function ov5Page(panel, A, R, dims, T0) {
          for each of the score's six categories: Retention, Growth, Adoption / Install base, Support, Relationship. Adoption (feature
          adoption) and Relationship (buying roles, meetings) are new on the page; their figures are read from the measures the score
          is built on (ovxHealthOf), shown as facts with no band and no colour. A question opens the tab that holds its working. ── */
-      let SIX = null, LIFE = null, REL = null, HEAD = null;
-      const LAY = OVS_LAYOUT.v === 'headline' && !OVS_LAYOUT.headline ? 'grid' : OVS_LAYOUT.v;
+      let SIX = null, LIFE = null, REL = null, HEAD = null, QS = null;
+      const LAY = (OVS_LAYOUT.v === 'headline' && !OVS_LAYOUT.headline) || (OVS_LAYOUT.v === 'questions' && !OVS_LAYOUT.questions) ? 'grid' : OVS_LAYOUT.v;
       if (OVS_SIX && OVS_ALERT_BAR) { let HF = {}; try { HF = OVXN ? ovxHealthOf(OVXN).rows : {}; } catch (e) { c360Err(e, 'ovp1:six'); }
         const got = id => !!(HF[id] && HF[id].fig && !/^(no data|too few)/i.test(HF[id].fig));
         const cell = (k, q, to, fig, what, line, tone, tip) => { const qb = E('button', 'ovs-qb', q, { type: 'button', onclick: go(to[0], to[1]), 'aria-label': `${q} Opens ${to[2]}.` });
@@ -62498,16 +62556,42 @@ function ov5Page(panel, A, R, dims, T0) {
             HEAD = E('div', 'ovs-hl ld' + (showD ? '' : ' top'), [E('div', 'ovs-ld', [by.worth, E('div', 'ovs-side', [by.ret, by.gro])]), E('div', 'ovs-run', run.map(k => by[k]))]); }
           else HEAD = E('div', 'ovs-hl' + (showD ? '' : ' top'), [E('div', 'ovs-big', ['worth', 'ret', 'gro'].map((k, i) => { by[k].style.setProperty('--i', i); return by[k]; })),
             E('div', 'ovs-rest', ['life', 'ib', 'ado', 'sup', 'rel'].map(k => by[k]))]); }
+        /* Sentinel v8.12 (24 Dec 2026) · the questions arrangement: the same eight cells set as lines of text. A line is the question, then
+           its figure and what it is; the second lines go small to the right end. Where a figure carries its own name ('38 open cases',
+           a group's '1,780 arrays') the line under it is one of those second lines. An answer that is not a figure is set as words:
+           'None' as 'No' ('No open deals'); no feature telemetry as 'No feature telemetry'; a figure that is a phrase ('No contacts
+           on record') stands alone. The company line and the team are added as the first and last lines where the card is built. */
+        else if (LAY === 'questions') { const by = {}; cells.forEach(c => { by[c.dataset.k] = c; c.className = 'ovs-st ovs-ql'; c.style.removeProperty('--i'); });
+          const ord = ['worth', 'life', 'ret', 'gro', 'ib', 'ado', 'sup', 'rel'];
+          ord.forEach(k => { const c = by[k], f = c.querySelector('.ovs-f'), w = c.querySelector('.ovs-w'), d = c.querySelector('.ovs-d'); f.classList.remove('hero');
+            if (!/\d/.test(f.textContent)) { const t = f.textContent.trim(); f.classList.add('nil');
+              if (t === 'None') f.textContent = 'No';
+              else if (t === '—' && k === 'ado' && d.textContent.trim()) { const x = d.textContent.trim(); f.textContent = x.charAt(0).toUpperCase() + x.slice(1); f.classList.add('na'); w.remove(); d.textContent = ''; }
+              else if (/\s/.test(t)) { f.classList.add('ph'); w.remove(); }
+              else f.classList.add('na'); }
+            const own = (k === 'ib' || k === 'sup') && !!f.querySelector('.w') && !/^at /.test(w.textContent);
+            d.onclick = () => c.querySelector('.ovs-qb').click();   /* the line with a hover tip stands above the door: it opens the tab too */
+            c.append(E('div', 'ovs-qr', [own ? w : null, d])); });
+          QS = E('div', 'ovs-qs' + (showD ? '' : ' top'), ord.map(k => by[k])); }
         else SIX = E('div', 'ovs-six' + (OVS_SIX_RULED ? '' : ' open' + (OVS_WORTH === 'ash' ? ' ash' : '')) + (showD ? '' : ' top'), cells); }
 
       /* the company in a line, where it has a named source */
       const co = P10.co || {}, srcL = showD ? `Source: ${co.source_name}${co.retrieved && Date.parse(co.retrieved) ? ', ' + mY(co.retrieved) : ''}${P10.grp ? ' · group profile' : ''}` : '';
       const dlB = E('button', 'ovs-dl', [E('span', 'ic', null, { 'aria-hidden': 'true' }), 'Download one-pager'], { type: 'button', onclick: () => { const t0 = document.title; document.title = `${acc.name || A} - account brief - ${asOf}`; window.print(); document.title = t0; } });
       dlB.querySelector('.ic').innerHTML = '<svg viewBox="0 0 16 16"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>';
-      const ltg = OVS_LAYOUT.toggle && (SIX || LIFE || HEAD) ? E('div', 'ovs-lt', [['grid', 'Grid'], ['lifecycle', 'Lifecycle']].concat(OVS_LAYOUT.headline ? [['headline', 'Headline']] : []).map(([v, l]) => E('button', null, l, { type: 'button', 'aria-pressed': String(LAY === v),
+      const ltg = OVS_LAYOUT.toggle && (SIX || LIFE || HEAD || QS) ? E('div', 'ovs-lt', [['grid', 'Grid'], ['lifecycle', 'Lifecycle']].concat(OVS_LAYOUT.headline ? [['headline', 'Headline']] : [], OVS_LAYOUT.questions ? [['questions', 'Questions']] : []).map(([v, l]) => E('button', null, l, { type: 'button', 'aria-pressed': String(LAY === v),
         onclick: () => { if (LAY === v) return; OVS_LAYOUT.v = v; render(); requestAnimationFrame(() => { const b = document.querySelector('#panel .ovs-lt [aria-pressed="true"]'); if (b) b.focus({ preventScroll: true }); }); } })), { role: 'group', 'aria-label': 'Layout' }) : null;
+      /* Sentinel v8.12 (24 Dec 2026) · questions: the company line is the answer to 'Who are they?' (it opens Company) and the team is
+         the answer to 'Who is on it?', as the first and the last line of the list; the roles go small to the right end, with a role that has no name recorded named there */
+      if (QS) { if (showD) QS.prepend(E('section', 'ovs-st ovs-ql co', [E('div', 'ovs-qp', [E('h3', 'ovs-q', [E('button', 'ovs-qb', 'Who are they?', { type: 'button', onclick: go('company', 'Company profile'), 'aria-label': 'Who are they? Opens Company.' })]), ' ', E('p', 'ovs-qt', P10.txt)]),
+          E('p', 'ovs-src', srcL)], { 'data-k': 'co' }));
+        if (P10.teamEl) { const ppl = [...P10.teamEl.querySelectorAll('.ov7p-pp')].map(p => ({ nm: ((p.querySelector('b') || {}).textContent || '').trim(), role: ((p.querySelector('.ov7p-pt span') || {}).textContent || '').trim(), nr: p.classList.contains('nr') }));
+          const rec = ppl.filter(p => !p.nr), mis = ppl.filter(p => p.nr);
+          QS.append(E('section', 'ovs-st ovs-ql tm', [E('h3', 'ovs-q', 'Who is on it?'), E('p', 'ovs-w' + (rec.length ? '' : ' nr'), rec.length ? rec.map(p => p.nm).join(', ') : 'Not recorded'),
+            E('div', 'ovs-qr', rec.length ? rec.map(p => p.role.toLowerCase()).concat(mis.map(p => `no ${p.role.toLowerCase()} recorded`)).join(' · ') : '')], { 'data-k': 'team' })); }
+        [...QS.children].forEach((c, i) => c.style.setProperty('--i', i)); }
       const card = E('section', 'ovs-card', [E('div', 'ovs-hh', [E('h2', 'ovs-kick', 'Account brief'), P10.tags || null, ltg, dlB].filter(Boolean)),
-        showD ? E('p', 'ovs-lead' + (OVS_LEAD_WIDE ? ' wide' : ''), P10.txt) : null, showD ? E('p', 'ovs-src', srcL) : null, LIFE || HEAD || SIX || E('div', 'ovs-lanes' + (showD ? '' : ' top'), [L1, L2, L3])].filter(Boolean), { 'aria-label': 'Account brief' });
+        showD && !QS ? E('p', 'ovs-lead' + (OVS_LEAD_WIDE ? ' wide' : ''), P10.txt) : null, showD && !QS ? E('p', 'ovs-src', srcL) : null, QS || LIFE || HEAD || SIX || E('div', 'ovs-lanes' + (showD ? '' : ' top'), [L1, L2, L3])].filter(Boolean), { 'aria-label': 'Account brief' });
 
       /* the alerts: the five rules, one line each, overdue first, then by how soon */
       const late = dated.filter(o => cd(o) < T0).sort((a, b) => cd(a) - cd(b)), near = dated.filter(o => cd(o) >= T0 && cd(o) <= T0 + C.closeDays * DAYp).sort((a, b) => cd(a) - cd(b));
@@ -62540,23 +62624,24 @@ function ov5Page(panel, A, R, dims, T0) {
         ri2, bx, E('p', 'ovs-rn', rulesT)].filter(Boolean), { 'aria-label': 'Alerts' });
 
       /* who looks after them */
-      const who = P10.teamEl || REL ? E('section', 'ovs-who', [P10.teamEl ? E('h3', 'ovs-q', 'Who is on it?') : null, P10.teamEl || null, REL].filter(Boolean)) : null;
+      const who = !QS && (P10.teamEl || REL) ? E('section', 'ovs-who', [P10.teamEl ? E('h3', 'ovs-q', 'Who is on it?') : null, P10.teamEl || null, REL].filter(Boolean)) : null;
       /* the masthead: printed only */
       const mk = document.querySelector('.ep-foot .ep-mark'), d0 = new Date(T0), fyq = `FY${String(pl4FYOf(T0)).slice(-2)} Q${Math.floor(((d0.getUTCMonth() + 11) % 12) / 3) + 1}`;
       const mast = E('header', 'ovs-mast', [E('div', 'lock', [mk ? mk.cloneNode(true) : null, E('span', null, [E('b', null, 'Sentinel'), ' · Account brief'])].filter(Boolean)), E('h1', null, acc.name || A),
         E('div', 'meta', [E('b', null, `As of ${asOf} · ${fyq}`), E('span', null, 'Internal · confidential')])], { 'aria-hidden': 'true' });
-      return { mast, card, rail, bar, who, lc: !!LIFE, hl: !!HEAD }; };
+      return { mast, card, rail, bar, who, lc: !!LIFE, hl: !!HEAD, qs: !!QS }; };
     const footP1 = E('footer', 'ov5-foot ovp1-foot', [E('span', null, `Figures as of ${asOf}`), E('span', 'ov5-fl', [tog('src', 'Sources', 'Hide sources', '.ov5-srcp')])]);
     let B1 = null; try { B1 = briefP1(); } catch (e) { c360Err(e, 'ovp1:brief'); }
     /* the health score, the six categories, What to watch, the status key, How this is judged, Present and the four figures' tiles
        are not drawn: their code above still runs, so Phase 2 can bring the score back */
-    const page = B1 ? E('div', 'ov10 ovp1 ovs' + (OVS_ALERT_BAR ? ' bar' : '') + (OVS_PRINT_FIT ? ' pfit' : ''), [B1.mast, OVS_ALERT_BAR ? B1.bar : null, B1.card, OVS_ALERT_BAR ? null : B1.rail, B1.who, footP1, srcP].filter(Boolean))
+    const page = B1 ? E('div', 'ov10 ovp1 ovs' + (OVS_ALERT_BAR ? ' bar' : '') + (OVS_PRINT_FIT ? ' pfit' : '') + (B1.qs ? ' qsl' : ''), [B1.mast, OVS_ALERT_BAR ? B1.bar : null, B1.card, OVS_ALERT_BAR ? null : B1.rail, B1.who, footP1, srcP].filter(Boolean))
       : E('div', 'ov10 ovp1', [E('p', 'ovp1-fail', 'The Overview could not be drawn for this account; the error is in the console. The other tabs are not affected.')]);
     /* the arrival: once per account in a visit (the company line, each question in turn, then the alerts and the team); not for the
        Overviews drawn off screen to read peers (__ov6Peer), so the first one a person sees still arrives */
     if (B1 && !window.__ov6Peer) { page.querySelectorAll('.ovs-lane').forEach((l, i) => l.style.setProperty('--i', i)); const seen = window.__ovsSeen = window.__ovsSeen || new Set(); if (!seen.has(A)) { seen.add(A); page.classList.add('go'); }
       if (B1.lc) { const seenLc = window.__ovsSeenLc = window.__ovsSeenLc || new Set(); if (!seenLc.has(A)) { seenLc.add(A); page.classList.add('golc'); setTimeout(() => page.classList.remove('golc'), 2400); } }
-      if (B1.hl) { const seenHl = window.__ovsSeenHl = window.__ovsSeenHl || new Set(); if (!seenHl.has(A)) { seenHl.add(A); page.classList.add('gohl'); setTimeout(() => page.classList.remove('gohl'), 2400); } } }
+      if (B1.hl) { const seenHl = window.__ovsSeenHl = window.__ovsSeenHl || new Set(); if (!seenHl.has(A)) { seenHl.add(A); page.classList.add('gohl'); setTimeout(() => page.classList.remove('gohl'), 2400); } }
+      if (B1.qs) { const seenQ = window.__ovsSeenQ = window.__ovsSeenQ || new Set(); if (!seenQ.has(A)) { seenQ.add(A); page.classList.add('goq'); setTimeout(() => page.classList.remove('goq'), 2400); } } }
     return page;
   };
   let v10 = null; if (!OV10.off) { try { v10 = ov10Build(); } catch (e) { c360Err(e, 'ov10'); v10 = null; } }
