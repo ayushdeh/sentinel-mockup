@@ -8,8 +8,9 @@ File: `sentinel-mockup-dev-v9.html` (opens the same way as v8, workbook beside i
 - Step 2 is decided: Ayushman took the picks in the metric table below as they stand (24 Dec).
 - `330d61e` v9.1: two lighter looks, Paper and Sky, behind `V9_LOOK`, with a picker in the top bar.
 - v9.2 (see `git log --oneline`): **Step 3 is decided.** Ayushman chose Sky, and the look is on for the Overview tab only. The picker is off.
-- The Overview itself is still v8's (its four layouts), as a stand-in. The new Overview starts at step 5.
-- Next: step 4, the layout sketches.
+- Step 4: four layouts were sketched in the chat (Timeline, Bands, Mosaic, Split). Ayushman asked for Timeline to be built first.
+- v9.3 (see `git log --oneline`): **Step 5, the Timeline layout, is on the real page** (`OV9`). It is the only layout so far and has no toggle. Ayushman reviews it before anything else is built.
+- Next: his review of Timeline. Then step 6 (the other layouts behind a toggle, a fuller arrival, the download for each) if he asks.
 
 ## Why v9 exists
 
@@ -44,8 +45,8 @@ Carried over from v8 unless Ayushman says otherwise: no health score, no AI-writ
 1. Set up v9: copy, commit, handover folder out of git. **Done.**
 2. Agree the metric set. **Done: the picks below.**
 3. Choose the look: two or three lighter looks as colour sets over the file's token sheet, with a slimmer top bar, shown on real pages. Ayushman picks one. **Done: Sky, on the Overview tab only (v9.2).**
-4. Sketch four layouts in the chat with the agreed metrics, each with a different skeleton and its chart forms. Ayushman picks which to build (three suggested).
-5. Build the first layout on the real page in the chosen look. Ayushman reviews it before the rest.
+4. Sketch four layouts in the chat with the agreed metrics, each with a different skeleton and its chart forms. **Done: Timeline, Bands, Mosaic, Split. He asked for Timeline first; Bands and Mosaic were the other two suggested.**
+5. Build the first layout on the real page in the chosen look. Ayushman reviews it before the rest. **Built: Timeline (v9.3). Waiting for his review.**
 6. Build the other layouts behind a toggle; then the arrival animation and the one-page download for each.
 7. Check and hand off: renders for full, sparse and group accounts, a one-page print check, a sweep of the other tabs under the new look, this note brought up to date. Each step is committed separately.
 
@@ -100,7 +101,49 @@ What a look does not reach when its scope is `'all'`:
 - **The palette inside the Deals pages**, which is scoped to those pages (already cool and blue).
 - **Chart colours set in script** (`PAL`, read once at load, and `BK4_H`): the Bookings, Install base and Service charts keep their colours in every look. The new Overview's charts will be drawn in the look's palette.
 
-Checked: the Overview, Bookings (also scrolled, with the docked strip), CLV, Renewals, Pipeline, Fleet and Cases for Kentworth Group in each look, with no script errors and no text overflowing its box; the picker by mouse and keyboard, carried across accounts and tabs. Not checked: print in the new looks (the one-pager will be rebuilt with the new Overview), a screen reader, Safari or Firefox.
+Checked on v9.1: the Overview, Bookings (also scrolled, with the docked strip), CLV, Renewals, Pipeline, Fleet and Cases for Kentworth Group in each look, with no script errors and no text overflowing its box; the picker by mouse and keyboard, carried across accounts and tabs. Not checked: a screen reader, Safari or Firefox.
+
+## Step 5: the Timeline layout (v9.3, 24 Dec)
+
+What the account has bought and what is coming, on one line of time joined at today, with what it runs as a band underneath. It keeps v8's frame: the alerts bar, the card's header with the tags and the download button, the company line with its source, the team row and the foot.
+
+- **So far (left of today):** lifetime bookings (the one large figure), the last 36 months with the change on the 36 before, the average discount, lifetime value. Under them, bookings by quarter for the last 13 quarter slots, stacked by how they buy. The legend carries the mix as shares.
+- **Ahead (right of today):** open pipeline and renewals due in 12 months as figures, then two small charts on one row of quarters: open pipeline by close quarter and renewals by quarter. Each has its own scale and a value on every bar, because the two differ several times over. The first slot is Overdue (a deal past its close date, a lapsed renewal), in red; the last is Later.
+- **What they run:** arrays with raw capacity and sites, arrays by family (top four and Other), support contracts as one thin bar (in contract, ending within 6 months, out of support, none on record) with the count past end of life beside it, feature adoption against the industry, open cases with escalations and the change on a year ago.
+- **Every figure and every chart title is a button** that opens the tab holding its working (Financials: Bookings, CLV, Renewals; Deals: Pipeline, Pricing; Install base: Fleet, Lifecycle; Service: Cases). Bars show a tooltip on hover.
+
+Where it lives:
+
+- `const OV9 = { on: true, lay: 'timeline' }`, beside `V9_LOOK`. **`on: false` brings back v8's four layouts and their toggle** (checked: the same picture as v9.2 for three layouts, two accounts). `lay` is for the layouts to come.
+- `ov9Timeline(c)` builds the body; `briefP1` calls it and puts the result in the card in place of the question-led layouts, which are then not built. If it throws, the error is logged (`ov9:timeline`) and v8's layout is drawn.
+- Styles: `<style id="sentinel-v9-overview">`, classes `ov9-*`. The page root gets the class `ov9p`, the card `ov9c`.
+- The charts are HTML (flex columns with heights in per cent), not SVG, so print can set their heights with two variables (`--ov9-h`, `--ov9-h2`).
+
+Rules it follows:
+
+- The 36 months are the Bookings tab's window (back from the as-of date), so the figure agrees with the tab it opens.
+- A change of more than 300% is written as a multiple ("29× the prior 36 months"). With nothing in the prior 36 months it says so.
+- Discount is 1 less net over list on the rows that have a list price. No goal line.
+- Pipeline slots add up to the open pipeline figure. Renewal slots are the 12 months due plus the lapsed ones, so they add up to more than the "due in 12 months" figure when something has lapsed.
+- Chart colours: Subscription `#006BA2`, Hardware `#F47230`, Support renewals `#00B894`, checked with the dataviz skill's validator on white (it passes; the orange and the aqua are under 3 to 1 against white, which is why the legend names them and the tooltip gives the values). Portworx and anything else fold into a grey "Other". Open money ahead is slate. Red and amber are kept for overdue, out of support and ending soon, and always come with a word.
+- Text is never in a series colour.
+
+Checked on v9.3 (Chromium, 1440 by 900):
+
+- All 81 accounts open with no script errors, no text overflowing, no wrapped detail lines, no colliding bar labels.
+- All 14 buttons open the right tab; the tooltips show and go away, also on changing tab; the tab order runs left to right, top to bottom, with a focus ring at each stop.
+- The arrival is a simple fade for now, once per account; nothing moves with reduced motion.
+- **The one-pager prints on one page for all 81 accounts on A4 and Letter** (162 real PDFs; tightest is the group `P-002` on A4, 19px to spare). The Timeline sheet is drawn at a zoom of .78 where v8's is .86.
+- The other tabs are the same picture as v8.12 apart from the page's own moving marks.
+- 1100px and 760px were looked at once: the two halves stack; not tuned.
+- Not checked: a screen reader, a real printer, Safari or Firefox.
+
+Known gaps:
+
+- Kentworth Group's card ends at 900px at this window size, so the team row is just below the first screen.
+- The lifetime value figure for the largest group reads "$1,152M" (the app's own money format has no billions).
+- An account with no bookings in 36 months leaves the chart area nearly empty.
+- Utilisation, data reduction and People (rows 11 and 14) are not on the page, as decided.
 
 ## What the data check found (24 Dec)
 
@@ -117,7 +160,7 @@ Computed in the running page with the app's own `forAccount` (it rolls groups up
 
 ## Things to know
 
-- The lighter look will reach every tab in v9, because the themed pages take their colours from one token sheet (`:root[data-theme="everpure"]`, generated from `source/theme_tokens.py`, which this thread does not have). A look is planned as a second set of values over those tokens, behind a switch. The other tabs get checked for breakage, not tuned.
+- The themed pages take their colours from one token sheet (`:root[data-theme="everpure"]`, generated from `source/theme_tokens.py`, which this thread does not have). A look is a second set of values over those tokens. Since v9.2 it is applied on the Overview tab only.
 - The file has two looks today and neither is light: the themed one (stone, walnut, orange; top bar 88px) and George's earlier one behind "See this page in its previous layout" (black bar, red and blue).
 - The workbook is not fully scrubbed (`company.what_they_do` names real customers). It stays out of git. Do not paste real customer names or hostnames into a chat or a note.
 - `sentinel-mockup-dev-v7.html` still has uncommitted edits that are Ayushman's or Ankur's. They are not touched.

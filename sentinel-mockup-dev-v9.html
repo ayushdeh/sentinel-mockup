@@ -21217,6 +21217,122 @@ html[data-theme="everpure"][data-look] #rechead #crumbs { margin-bottom: 4px; }
 html[data-theme="everpure"][data-v9look] #v9look { display: inline-flex; }   /* only where a look applies: the Overview tab */
 @media print { #v9look { display: none !important; } }
 </style>
+<style id="sentinel-v9-overview">
+/* ── Sentinel v9.3 (24 Dec 2026) · the new Overview's first layout, Timeline (OV9). The card's body is .ov9-tl: two columns joined at
+   today (.ov9-so, what they have bought; .ov9-ah, what is coming), then a band for what they run (.ov9-base). Figures are buttons
+   that open their tab (.ov9-t); chart titles are too (.ov9-door). Charts are HTML: a slot a quarter (.ov9-col), a bar of at most
+   24px with 2px of surface between its parts, a rounded top and a square foot. Text is always in the page's inks; colour is on
+   the marks only. ── */
+#panel .ov9-tl, .ov9-tip { --ov9-s1: #006BA2; --ov9-s2: #F47230; --ov9-s3: #00B894; --ov9-s0: #A8B4BD; --ov9-open: #7E94A5; --ov9-over: var(--block, #DB444B); --ov9-ok: #C3CED6; --ov9-warn: var(--warn, #EBB434); }
+#panel .ov9-tl { --ov9-h: 100px; --ov9-h2: 40px; flex: 1 1 auto; display: flex; flex-direction: column; row-gap: 12px; margin-top: 12px; font-family: var(--font-sans); color: var(--ink); }
+#panel .ovs-card.ov9c { padding-bottom: 20px; }
+#panel .ovs-card.ov9c .ovs-lead { margin-top: 12px; font-size: 20px; line-height: 1.4; letter-spacing: -.01em; }
+#panel .ovs-card.ov9c .ovs-src { margin-top: 4px; }
+#panel .ov9-k { margin: 0; font: 600 12.5px/1.3 var(--font-sans); letter-spacing: 0; color: var(--ink-accent); }
+/* the spine: so far | today | ahead */
+#panel .ov9-sp { display: grid; grid-template-columns: minmax(0, 1.72fr) minmax(0, 1fr); }
+#panel .ov9-so { min-width: 0; padding-right: 36px; }
+#panel .ov9-ah { min-width: 0; padding-left: 32px; border-left: 1.5px solid var(--brand); }
+#panel .ov9-kr { display: flex; align-items: center; column-gap: 12px; margin: -2px 0 -2px -32px; }
+#panel .ov9-now { flex: none; padding: 5px 9px 5px 8px; border-radius: 0 999px 999px 0; background: var(--brand); font: 600 11.5px/1 var(--font-sans); letter-spacing: 0; color: #FFFFFF; white-space: nowrap; }
+/* figures */
+#panel .ov9-ts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto auto auto; column-gap: 28px; margin-top: 10px; }
+#panel .ov9-ts > .ov9-t { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 4px; justify-items: start; }
+#panel .ovs .ov9-ts > .ov9-t .ovs-f { align-self: end; }
+#panel .ov9-so .ov9-ts { grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 22px; }
+#panel .ov9-t, #panel .ov9-b { display: flex; flex-direction: column; align-items: flex-start; row-gap: 4px; min-width: 0; margin: 0; padding: 0; border: 0; border-radius: 4px; background: none; font: inherit; letter-spacing: 0; text-transform: none; text-align: left; color: inherit; cursor: pointer; }
+#panel :is(.ov9-t, .ov9-b, .ov9-door):focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; }
+#panel .ov9-lb { font: 500 12.5px/1.3 var(--font-sans); color: var(--ink-2); white-space: nowrap; }
+#panel .ov9-lb::after { content: '›'; display: inline-block; margin-left: 6px; color: var(--hair-strong); }
+#panel :is(.ov9-t, .ov9-b):hover .ov9-lb { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--hair-strong); }
+#panel :is(.ov9-t, .ov9-b):hover .ov9-lb::after { color: var(--ink); transform: translateX(3px); }
+#panel .ovs .ov9-t .ovs-f { margin: 2px 0 0; font-size: 30px; line-height: 1; letter-spacing: -.02em; }
+#panel .ovs .ov9-t.hero .ovs-f { font-size: 56px; line-height: .92; letter-spacing: -.035em; }
+#panel .ovs .ov9-t .ovs-f.nil { font-size: 24px; letter-spacing: -.01em; color: var(--ink-3); }
+#panel .ov9-td { font: 400 12.5px/1.35 var(--font-sans); color: var(--ink-3); }
+#panel .ov9-td.up { font-weight: 600; color: var(--good-text); } #panel .ov9-td.dn { font-weight: 600; color: var(--block-text); }
+/* charts */
+#panel .ov9-ch { margin-top: 14px; }
+#panel .ov9-chh { display: flex; align-items: baseline; column-gap: 10px; margin: 0 0 4px; }
+#panel .ov9-chh.two { margin-top: 10px; }
+#panel .ov9-chh > span { font: 400 12px/1.3 var(--font-sans); color: var(--ink-3); }
+#panel .ov9-door { margin: 0; padding: 0; border: 0; border-radius: 3px; background: none; font: 600 13px/1.3 var(--font-sans); letter-spacing: 0; text-transform: none; color: var(--ink); cursor: pointer; }
+#panel .ov9-door::after { content: '›'; display: inline-block; margin-left: 6px; font-weight: 400; color: var(--hair-strong); }
+#panel .ov9-door:hover { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--hair-strong); }
+#panel .ov9-door:hover::after { color: var(--ink); transform: translateX(3px); }
+#panel .ov9-plot { padding-top: 16px; }
+#panel .ov9-in { position: relative; height: var(--ov9-h2, 40px); border-bottom: 1px solid var(--hair-strong); }
+#panel .ov9-plot.grid .ov9-in { height: var(--ov9-h, 100px); }
+#panel .ov9-gl { position: absolute; left: 0; right: 0; height: 0; border-top: 1px solid var(--hair); pointer-events: none; }
+#panel .ov9-gl i { position: absolute; left: 0; bottom: 3px; font: 400 10.5px/1 var(--font-sans); font-style: normal; font-variant-numeric: tabular-nums; color: var(--ink-3); }
+#panel .ov9-cols { position: absolute; top: 0; right: 0; bottom: 0; left: 0; display: flex; align-items: stretch; }
+#panel .ov9-plot.grid .ov9-cols, #panel .ov9-x.grid { margin-left: 40px; }
+#panel .ov9-col { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; }
+#panel .ov9-bar { flex: none; width: min(24px, 62%); display: flex; flex-direction: column-reverse; row-gap: 2px; }
+#panel .ov9-bar i { display: block; min-height: 1px; }
+#panel .ov9-bar i:last-child { border-radius: 4px 4px 0 0; }
+#panel .ov9-cap { flex: none; margin-bottom: 4px; font: 600 11.5px/1 var(--font-sans); font-variant-numeric: tabular-nums; color: var(--ink); white-space: nowrap; }
+#panel .ov9-col:hover .ov9-bar { filter: brightness(1.12); }
+#panel .ov9-x { display: flex; margin-top: 5px; }
+#panel .ov9-x span { flex: 1 1 0; min-width: 0; text-align: center; white-space: nowrap; }
+#panel .ov9-x b { display: block; font: 400 10.5px/1.2 var(--font-sans); color: var(--ink-2); }
+#panel .ov9-x i { display: block; min-height: 12px; font: 400 10px/1.2 var(--font-sans); font-style: normal; color: var(--ink-3); }
+#panel .ov9-lg { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-top: 8px; font: 400 12px/1.3 var(--font-sans); color: var(--ink-2); }
+#panel .ov9-lg i { display: inline-block; width: 10px; height: 10px; margin-right: 6px; border-radius: 2px; vertical-align: -1px; }
+#panel .ov9-lg b { font-weight: 600; color: var(--ink); }
+#panel .ov9-none { margin: 0; padding: 14px 0 12px; border-bottom: 1px solid var(--hair-strong); font: 400 12.5px/1.3 var(--font-sans); color: var(--ink-3); }
+/* what they run */
+#panel .ov9-base { padding-top: 12px; border-top: 1px solid var(--hair-strong); }
+#panel .ov9-bs { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.05fr) minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr); column-gap: 36px; align-items: start; margin-top: 8px; }
+#panel .ovs .ov9-bs .ov9-t .ovs-f { font-size: 26px; }
+#panel .ov9-b { align-items: stretch; row-gap: 0; }
+#panel .ov9-b .ov9-lb { margin-bottom: 6px; }
+#panel .ov9-fam .r { display: grid; grid-template-columns: 46px minmax(0, 1fr) 28px; align-items: center; column-gap: 8px; height: 15px; font: 400 12px/1 var(--font-sans); color: var(--ink-2); }
+#panel .ov9-fam .b { display: block; height: 8px; }
+#panel .ov9-fam .b i { display: block; height: 100%; min-width: 2px; border-radius: 0 4px 4px 0; background: var(--ov9-open); }
+#panel .ov9-fam .v { text-align: right; font-variant-numeric: tabular-nums; color: var(--ink); }
+#panel .ov9-seg { display: flex; column-gap: 2px; height: 8px; margin: 1px 0 6px; }
+#panel .ov9-seg i { display: block; min-width: 3px; border-radius: 4px; }
+#panel .ov9-seg .ok { background: var(--ov9-ok); } #panel .ov9-seg .u { background: none; box-shadow: inset 0 0 0 1px #8FA1AD; } #panel .ov9-seg .w { background: var(--ov9-warn); } #panel .ov9-seg .x { background: var(--ov9-over); }
+#panel .ov9-cs .r { display: flex; align-items: baseline; column-gap: 6px; font: 400 12px/1.35 var(--font-sans); color: var(--ink-2); }
+#panel .ov9-cs .r i { flex: none; width: 10px; font-size: 8.5px; font-style: normal; line-height: 1; text-align: center; }
+#panel .ov9-cs .r .ok, #panel .ov9-cs .r .u { color: #8FA1AD; } #panel .ov9-cs .r .w { color: #C8901B; } #panel .ov9-cs .r .x { color: var(--ov9-over); }
+#panel .ov9-cs .r b { font-weight: 600; font-variant-numeric: tabular-nums; color: var(--ink); }
+#panel .ov9-cs .r.e { margin-top: 3px; padding-left: 16px; color: var(--ink-3); }
+#panel .ov9-ad { align-items: stretch; }
+#panel .ov9-mt { position: relative; display: block; height: 8px; margin: 6px 0 3px; border-radius: 4px; background: var(--brand-soft); }
+#panel .ov9-mt i { display: block; height: 100%; border-radius: 4px; background: var(--brand); }
+#panel .ov9-mt s { position: absolute; top: -4px; bottom: -4px; width: 0; border-left: 1.5px dashed var(--ink-2); text-decoration: none; }
+/* the charts' tooltip: values lead, names follow; a short stroke keys the series */
+.ov9-tip { position: fixed; z-index: 900; max-width: 300px; padding: 8px 11px 9px; border-radius: 8px; background: var(--plate, #121317); font: 400 12px/1.45 var(--font-sans, 'Archivo', Helvetica, Arial, sans-serif); color: var(--ink-inverse, #FFFFFF); pointer-events: none; }
+.ov9-tip[hidden] { display: none; }
+.ov9-tip p { margin: 0; } .ov9-tip .h { margin-bottom: 3px; font-weight: 600; }
+.ov9-tip .r { display: flex; align-items: center; column-gap: 7px; }
+.ov9-tip .r i { flex: none; width: 10px; height: 3px; border-radius: 2px; } .ov9-tip .r b { font-weight: 600; font-variant-numeric: tabular-nums; } .ov9-tip .r span { color: var(--ink-inverse-2, #B7C6CF); }
+@media (prefers-reduced-motion: no-preference) {
+  #panel .ov9-lb::after, #panel .ov9-door::after { transition: transform .15s ease, color .15s ease; }
+  #panel .ovs.go .ov9-tl { animation: ovsFade .5s ease both; animation-delay: 160ms; }
+}
+@media screen and (max-width: 1180px) {
+  #panel .ov9-sp { grid-template-columns: minmax(0, 1fr); row-gap: 22px; }
+  #panel .ov9-so { padding-right: 0; } #panel .ov9-ah { padding-left: 20px; } #panel .ov9-kr { margin-left: -20px; }
+  #panel .ov9-bs { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 18px; }
+}
+@media screen and (max-width: 760px) {
+  #panel .ov9-so .ov9-ts, #panel .ov9-ts, #panel .ov9-bs { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 16px; }
+}
+@media print {
+  .ov9-tip { display: none !important; }
+  /* one landscape sheet: this layout is taller than v8's, so its sheet is drawn at .78 where theirs is .86, and its charts are shorter */
+  #panel .ovs.bar.pfit.ov9p { zoom: .78; row-gap: 12px; min-height: calc(96vh / .78); }
+  #panel .ov9-tl { row-gap: 10px; margin-top: 8px; --ov9-h: 74px; --ov9-h2: 26px; }
+  #panel .ovs-card.ov9c .ovs-lead { font-size: 17px; }
+  #panel .ovs .ov9-t.hero .ovs-f { font-size: 44px; } #panel .ovs .ov9-t .ovs-f { font-size: 25px; } #panel .ovs .ov9-bs .ov9-t .ovs-f { font-size: 22px; }
+  #panel .ov9-ch { margin-top: 12px; } #panel .ov9-chh.two { margin-top: 6px; } #panel .ov9-plot { padding-top: 14px; } #panel .ov9-lg { margin-top: 5px; }
+  #panel .ov9-base { padding-top: 10px; } #panel .ov9-lb::after, #panel .ov9-door::after { content: none; }
+  #panel .ov9-now, #panel .ov9-bar i, #panel .ov9-seg i, #panel .ov9-mt, #panel .ov9-mt i, #panel .ov9-fam .b i, #panel .ov9-lg i { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+</style>
 </head>
 <body>
 <a class="skiplink" href="#panel">Skip to the content</a>
@@ -61452,6 +61568,129 @@ function v9LookApply() { const h = document.documentElement, on = !state.home &&
       onclick: () => { if (V9_LOOK.v === v) return; set(v); box.querySelectorAll('button').forEach((b, i) => b.setAttribute('aria-pressed', String(L[i][0] === v))); try { render(); } catch (e) { c360Err(e, 'v9:look'); } } })),
       { id: 'v9look', role: 'group', 'aria-label': 'Look' }); document.body.append(box); };
   if (document.body) mount(); else document.addEventListener('DOMContentLoaded', mount); })();
+/* ── Sentinel v9.3 (24 Dec 2026) · the new Overview. George, 24 Dec: a one-pager of key metrics, several layouts, no scorecard. Ayushman: charts are
+   allowed, the look is Sky, the page starts clean. OV9.on draws it in place of v8's four question-led layouts; their code is untouched, and
+   on: false brings them and their toggle back. lay is the layout drawn. 'timeline' is the first: what the account has bought and what is
+   coming, on one line of time joined at today, with what it runs as a band underneath.
+     · So far (left of today): lifetime bookings, the last 36 months and their change on the 36 before (the Bookings tab's own window), the
+       average discount on those bookings (1 less net over list), lifetime value; and each quarter's bookings split by how they buy.
+     · Ahead (right of today): open pipeline by close quarter and renewals due by quarter, two small charts on one row of quarters, each on
+       its own scale because the two differ several times over. A deal past its close date and a lapsed renewal stand first, as Overdue.
+     · What they run: arrays and raw capacity, arrays by family, support contracts (in contract, ending within 6 months, out of support),
+       feature adoption against the industry, open cases.
+   Every figure and every chart title opens the tab that holds its working. The charts are HTML, so the print sheet can set their heights.
+   Chart colours: three series checked with the dataviz validator on white (#006BA2, #F47230, #00B894; orange and aqua are under 3:1, so
+   the legend names them and prints their shares); open money is slate, not a series colour; red and amber are kept for overdue and ending. ── */
+const OV9 = { on: true, lay: 'timeline' };
+let OV9_TIP = null;
+function ov9TipHide() { if (OV9_TIP) OV9_TIP.hidden = true; }
+function ov9TipShow(target, head, rows) {
+  if (!OV9_TIP || !OV9_TIP.isConnected) { OV9_TIP = pl2E('div', 'ov9-tip', null, { role: 'tooltip' }); document.body.append(OV9_TIP); }
+  const t = OV9_TIP; t.replaceChildren(pl2E('p', 'h', head), ...rows.map(r => pl2E('p', 'r', [r[0] ? pl2E('i', null, null, { style: 'background:' + r[0] }) : null, pl2E('b', null, r[2]), pl2E('span', null, r[1])])));
+  t.hidden = false; t.style.left = '0px'; t.style.top = '0px';
+  const b = (target.querySelector('.ov9-cap') || target.querySelector('.ov9-bar') || target).getBoundingClientRect(), w = t.offsetWidth, h = t.offsetHeight, x = Math.max(8, Math.min(b.left + b.width / 2 - w / 2, (window.innerWidth || w) - w - 8));
+  let y = b.top - h - 8; if (y < 8) y = b.bottom + 8;
+  t.style.left = Math.round(x) + 'px'; t.style.top = Math.round(y) + 'px';
+}
+function ov9Timeline(c) {
+  const { A, T0, M, E, go, fm, figE } = c, num = v => Number(v) || 0, sum = (xs, f) => xs.reduce((t, x) => t + f(x), 0);
+  const fyOf = d => { const x = new Date(d); return x.getMonth() + 1 >= 2 ? x.getFullYear() + 1 : x.getFullYear(); }, qiOf = d => { const x = new Date(d); return Math.floor(((x.getMonth() + 1 - 2 + 12) % 12) / 3); };
+  const qLab = (fy, qi) => 'FY' + String(fy).slice(2) + ' Q' + (qi + 1), qOf = d => qLab(fyOf(d), qiOf(d));
+  const step = k => { let q = qiOf(T0) + k, f = fyOf(T0); while (q < 0) { q += 4; f--; } while (q > 3) { q -= 4; f++; } return { fy: f, qi: q, lab: qLab(f, q) }; };
+  const back = m => { const d = new Date(T0); d.setMonth(d.getMonth() - m); return d.getTime(); };
+  const pc = x => String(+(Math.round(x * 10) / 10).toFixed(1)) + '%';
+  const tip = (el, head, rows) => { el.addEventListener('pointerenter', () => ov9TipShow(el, head, rows)); el.addEventListener('pointerleave', ov9TipHide); return el; };
+  const door = (label, to) => E('button', 'ov9-door', label, { type: 'button', onclick: go(to[0], to[1]), 'aria-label': `${label}. Opens ${to[2]}.` });
+  const fig = txt => { const f = figE(txt); if (!/\d/.test(f.textContent)) f.classList.add('nil'); return f; }, say = f => f.textContent.replace(/(\d)([a-z])/g, '$1 $2');
+  const tile = (label, to, f, det, tone, extra) => E('button', 'ov9-t' + (extra && extra.hero ? ' hero' : ''), [E('span', 'ov9-lb', label), f, det ? E('span', 'ov9-td' + (tone ? ' ' + tone : ''), det) : null, extra && extra.det2 ? E('span', 'ov9-td' + (extra.tone2 ? ' ' + extra.tone2 : ''), extra.det2) : null],
+    { type: 'button', onclick: go(to[0], to[1]), 'aria-label': `${label}: ${say(f)}${det ? ', ' + det : ''}${extra && extra.det2 ? ', ' + extra.det2 : ''}. Opens ${to[2]}.` });
+
+  /* bought: the last 36 months, the Bookings tab's own window */
+  const bk = forAccount('bookings', A).filter(b => b.date && Date.parse(b.date) <= T0), inW = (b, a, z) => { const t = Date.parse(b.date); return t > back(a) && t <= back(z); };
+  const W = bk.filter(b => inW(b, 36, 0)), w36 = sum(W, b => num(b.net_bookings)), p36 = sum(bk.filter(b => inW(b, 72, 36)), b => num(b.net_bookings));
+  const SER = [['sub', 'Subscription', 'var(--ov9-s1)'], ['hw', 'Hardware', 'var(--ov9-s2)'], ['sup', 'Support renewals', 'var(--ov9-s3)'], ['oth', 'Other', 'var(--ov9-s0)']];
+  const cls = b => /^Subscription/.test(b.motion || '') ? 'sub' : b.motion === 'Hardware' ? 'hw' : b.motion === 'Support renewal' ? 'sup' : 'oth';
+  const H = [...Array(13)].map((_, i) => Object.assign(step(i - 12), { v: { sub: 0, hw: 0, sup: 0, oth: 0 }, tot: 0, n: 0 })), hBy = Object.fromEntries(H.map(s => [s.lab, s]));
+  W.forEach(b => { const s = hBy[b.fq] || hBy[qOf(b.date)]; if (!s) return; const v = num(b.net_bookings); s.v[cls(b)] += v; s.tot += v; s.n++; });
+  const mixT = {}; SER.forEach(([k]) => { mixT[k] = Math.max(0, sum(H, s => s.v[k])); }); const mixAll = sum(SER, ([k]) => mixT[k]);
+  const lr = W.filter(b => num(b.list_price) > 0), lsum = sum(lr, b => num(b.list_price)), disc = lsum > 0 ? (1 - sum(lr, b => num(b.net_bookings)) / lsum) * 100 : null;
+  const chg = p36 > 0 ? (w36 / p36 - 1) * 100 : null;
+  const chgT = !W.length ? ['no bookings', ''] : chg == null ? ['prior 36 months: none', ''] : Math.abs(chg) < 0.5 ? ['level on prior 36 months', '']
+    : chg > 300 ? [`${Math.round(w36 / p36)}× the prior 36 months`, 'up'] : [`${chg > 0 ? '▲' : '▼'} ${Math.abs(Math.round(chg))}% on prior 36 months`, chg > 0 ? 'up' : 'dn'];
+
+  /* coming: open deals by close date and renewals by end date, on one row of quarters. Overdue first, then this quarter and the next three, then Later */
+  const F = [{ lab: 'Overdue', od: true }].concat([0, 1, 2, 3].map(k => step(k)), [{ lab: 'Later', lt: true }]);
+  const lane = (rows, tOf) => { const S = F.map(f => Object.assign({}, f, { tot: 0, n: 0 })); rows.forEach(r => { const t = tOf(r), s = !t ? S[5] : t < T0 ? S[0] : (S.find(x => x.lab === qOf(t)) || S[5]); s.tot += num(r.value); s.n++; }); return S; };
+  const op = c.op || [], due = c.due || [], lap = c.lap || [], PL = lane(op, o => Date.parse(o.close_date) || 0), RN = lane(lap.concat(due), r => r.t || 0);
+
+  /* running: the systems on record */
+  const sy = forAccount('systems', A).filter(s => s.active !== false && s.active !== 0 && String(s.active).toLowerCase() !== 'false'), yes = v => v === true || v === 1 || /^(true|yes|1)$/i.test(String(v));
+  const tb = sum(sy, s => num(s.raw_tb)), cap = tb >= 9950 ? `${fmtNum(Math.round(tb / 1000))} PB` : tb >= 1000 ? `${+(tb / 1000).toFixed(1)} PB` : `${Math.round(tb)} TB`;
+  const mo = s => s.support_months_left == null || s.support_months_left === '' || isNaN(Number(s.support_months_left)) ? null : Number(s.support_months_left);
+  const oos = sy.filter(s => yes(s.out_of_support)).length, le6 = sy.filter(s => !yes(s.out_of_support) && mo(s) != null && mo(s) <= 6).length, okN = sy.filter(s => !yes(s.out_of_support) && mo(s) != null && mo(s) > 6).length, unk = sy.length - oos - le6 - okN, eol = sy.filter(s => yes(s.eol_exposed)).length;
+  const fam = {}; sy.forEach(s => { const k0 = String(s.array_family || s.family || 'Other'), k = /^others?$/i.test(k0) ? 'Other' : k0; fam[k] = (fam[k] || 0) + 1; });
+  const famR = Object.entries(fam).filter(x => x[0] !== 'Other').sort((a, b) => b[1] - a[1]), famTop = famR.slice(0, 4), famOther = (fam.Other || 0) + sum(famR.slice(4), x => x[1]);
+  if (famOther) famTop.push(['Other', famOther]);
+  const fa = (c.HF || {}).featadopt || {}, gotFa = !!(fa.fig && !/^(no data|too few)/i.test(fa.fig)), ind = /^industry\s+(\S+)$/.exec(fa.ac || '');
+
+  /* columns: one slot a quarter, the bar 24px at most, 2px of surface between its parts, a rounded top and a square foot */
+  const nice = mx => { if (!(mx > 0)) return { top: 1, ticks: [] }; const p = Math.pow(10, Math.floor(Math.log10(mx))), st = [1, 2, 2.5, 5, 10].map(m => m * p).find(s => mx / s <= 3) || p * 10, top = Math.ceil(mx / st - 1e-9) * st; return { top, ticks: [...Array(Math.max(1, Math.round(top / st)))].map((_, i) => (i + 1) * st) }; };
+  const cols = (S, grid) => { const mx = Math.max(0, ...S.map(s => s.tot)), sc = grid ? nice(mx) : { top: mx || 1, ticks: [] };
+    return E('div', 'ov9-plot' + (grid ? ' grid' : ''), E('div', 'ov9-in', [...sc.ticks.map(t => E('span', 'ov9-gl', E('i', null, fm(t)), { style: `bottom:${t / sc.top * 100}%` })),
+      E('div', 'ov9-cols', S.map(s => { const pos = (s.segs || []).filter(g => g[1] > 0), h = s.tot > 0 ? Math.max(2, s.tot / sc.top * 100) : 0;
+        const col = E('div', 'ov9-col' + (s.cls ? ' ' + s.cls : ''), [s.cap ? E('span', 'ov9-cap', s.cap) : null, h ? E('span', 'ov9-bar', pos.map(g => E('i', null, null, { style: `flex:${g[1]} 1 0;background:${g[0]}` })), { style: `height:${h}%` }) : null]);
+        return s.tipHead ? tip(col, s.tipHead, s.tipRows) : col; }))])); };
+  const xrow = (S, grid, lab2) => E('div', 'ov9-x' + (grid ? ' grid' : ''), S.map((s, i) => E('span', null, [E('b', null, s.qi == null ? s.lab : 'Q' + (s.qi + 1)), E('i', null, lab2(s, i))])));
+
+  /* the history: each quarter's bookings by how they buy; the peak and the latest quarter carry their totals */
+  const peak = H.reduce((a, s) => s.tot > a.tot ? s : a, H[0]), last = H.slice().reverse().find(s => s.tot > 0);
+  H.forEach(s => { s.segs = SER.map(([k, nm, col]) => [col, s.v[k], nm]); s.cap = s.tot > 0 && (s === peak || s === last) ? fm(s.tot) : null;
+    if (s.n) { s.tipHead = `${s.lab} · ${fm(s.tot)}`; s.tipRows = SER.filter(([k]) => s.v[k] !== 0).map(([k, nm, col]) => [col, nm, fm(s.v[k])]); } });
+  const hist = W.length && H.some(s => s.tot > 0)
+    ? [cols(H, true), xrow(H, true, (s, i) => i === 12 ? 'to date' : (i === 0 || s.qi === 0) ? 'FY' + String(s.fy).slice(2) : ''),
+       E('div', 'ov9-lg', SER.filter(([k]) => mixT[k] > 0).map(([k, nm, col]) => E('span', null, [E('i', null, null, { style: 'background:' + col }), nm, ' ', E('b', null, mixAll ? (Math.round(mixT[k] / mixAll * 100) || '<1') + '%' : '')])))]
+    : [E('p', 'ov9-none', 'No bookings in the last 36 months')];
+
+  /* the two lanes ahead */
+  const laneEl = (S, unit, none) => { S.forEach(s => { const col = s.od ? 'var(--ov9-over)' : 'var(--ov9-open)'; s.segs = [[col, s.tot, s.lab]]; s.cap = s.tot > 0 ? fm(s.tot) : null; s.cls = s.od ? 'od' : null;
+      if (s.n) { s.tipHead = `${s.lab} · ${fm(s.tot)}`; s.tipRows = [[col, s.od ? (unit === 'deal' ? (s.n === 1 ? 'past its close date' : 'past their close date') : 'lapsed') : s.lt ? 'after these four quarters' : unit === 'deal' ? 'closing in the quarter' : 'ending in the quarter', _pl(s.n, unit)]]; } });
+    return S.some(s => s.tot > 0) ? cols(S, false) : E('p', 'ov9-none', none); };
+  const ahead = [E('div', 'ov9-chh', [door('Open pipeline', ['deals', 'Pipeline', 'Deals']), E('span', null, 'by close quarter')]), laneEl(PL, 'deal', 'No open deals'),
+    E('div', 'ov9-chh two', [door('Renewals due', ['revenue', 'Renewals', 'Renewals']), E('span', null, 'by quarter')]), laneEl(RN, 'contract', 'Nothing due in 12 months'),
+    xrow(F, false, (s, i) => s.qi == null ? '' : (i === 1 || s.qi === 0) ? 'FY' + String(s.fy).slice(2) : '')];
+
+  const so = E('div', 'ov9-so', [E('p', 'ov9-k', 'So far'),
+    E('div', 'ov9-ts', [
+      tile('Lifetime bookings', ['revenue', 'Bookings', 'Bookings'], fig(fm(M.pv || 0)), c.since && c.since.since ? `since ${c.mY(c.since.since)}` : 'to date', null, { hero: true }),
+      tile('Last 36 months', ['revenue', 'Bookings', 'Bookings'], fig(W.length ? fm(w36) : 'None'), chgT[0], chgT[1]),
+      tile('Average discount', ['deals', 'Pricing', 'Deals'], fig(disc == null ? '—' : pc(disc)), disc == null ? 'no list price on record' : 'off list, last 36 months'),
+      tile(/modelled/i.test(c.lv.sub || '') ? 'Lifetime value, modelled' : 'Lifetime value', ['revenue', 'CLV', 'Lifetime value'], fig(c.lv.v), (c.lv.dl || '').replace(/ vs a year ago$/, ' on a year ago').replace(/^(\d+%) of it still to come \(forecast to (FY\d+)\)$/, '$1 still to come, to $2').replace(/^fully earned: nothing more forecast$/, 'fully earned'), c.lv.tone)]),
+    E('div', 'ov9-ch', [E('div', 'ov9-chh', [door('Booked each quarter', ['revenue', 'Bookings', 'Bookings']), E('span', null, 'by how they buy')])].concat(hist))]);
+  const ah = E('div', 'ov9-ah', [E('div', 'ov9-kr', [E('span', 'ov9-now', `Today · ${c.dSy(T0)}`), E('p', 'ov9-k', 'Ahead')]),
+    E('div', 'ov9-ts', [
+      tile('Open pipeline', ['deals', 'Pipeline', 'Deals'], fig(op.length ? fm(sum(op, o => num(o.value))) : 'None'), op.length ? `${_pl(op.length, 'deal')} · largest ${fm(Math.max(...op.map(o => num(o.value))))}` : 'no open deals'),
+      tile('Renewals due in 12 months', ['revenue', 'Renewals', 'Renewals'], fig(due.length ? fm(sum(due, r => num(r.value))) : 'None'), due.length ? `${_pl(due.length, 'contract')} · ${c.nq.length ? fmtNum(c.nq.length) + ' unquoted' : 'all quoted'}` : 'nothing due')]),
+    E('div', 'ov9-ch', ahead)]);
+
+  /* what they run */
+  const famMax = Math.max(1, ...famTop.map(x => x[1]));
+  const famEl = E('button', 'ov9-b ov9-fam', [E('span', 'ov9-lb', 'Arrays by family')].concat(famTop.map(([k, n]) => E('span', 'r', [E('span', 'n', k), E('span', 'b', E('i', null, null, { style: `width:${n / famMax * 100}%` })), E('span', 'v', fmtNum(n))]))),
+    { type: 'button', onclick: go('install-base', 'Fleet'), 'aria-label': `Arrays by family: ${famTop.map(([k, n]) => `${k} ${n}`).join(', ')}. Opens Install base.` });
+  const CS = [['ok', okN, 'in contract', '●'], ['w', le6, 'ending within 6 months', '▲'], ['x', oos, 'out of support', '■'], ['u', unk, 'no contract on record', '○']].filter(x => x[1] > 0);
+  const csEl = E('button', 'ov9-b ov9-cs', [E('span', 'ov9-lb', 'Support contracts'), E('span', 'ov9-seg', CS.map(x => E('i', x[0], null, { style: `flex:${x[1]} 1 0` })))]
+      .concat(CS.map(x => E('span', 'r', [E('i', x[0], x[3]), E('b', null, fmtNum(x[1])), x[2]])), eol ? [E('span', 'r e', [E('b', null, fmtNum(eol)), 'past end of life'])] : []),
+    { type: 'button', onclick: go('install-base', 'Lifecycle'), 'aria-label': `Support contracts: ${CS.map(x => `${x[1]} ${x[2]}`).join(', ')}${eol ? `, ${eol} past end of life` : ''}. Opens Install base.` });
+  const faP = gotFa ? parseFloat(fa.fig) : null, inP = ind ? parseFloat(ind[1]) : null;
+  const adEl = E('button', 'ov9-t ov9-ad', [E('span', 'ov9-lb', 'Feature adoption'), fig(gotFa ? fa.fig : '—'),
+      gotFa && faP != null && !isNaN(faP) ? E('span', 'ov9-mt', [E('i', null, null, { style: `width:${Math.max(0, Math.min(100, faP))}%` }), inP != null && !isNaN(inP) ? E('s', null, null, { style: `left:${Math.max(0, Math.min(100, inP))}%` }) : null]) : null,
+      E('span', 'ov9-td', gotFa ? (ind ? `against ${ind[1]} across the industry` : (fa.ac || '')) : 'no feature telemetry')],
+    { type: 'button', onclick: go('install-base', 'Fleet'), 'aria-label': `Feature adoption: ${gotFa ? fa.fig : 'no feature telemetry'}${gotFa && ind ? `, against ${ind[1]} across the industry` : ''}. Opens Install base.` });
+  const svD = (c.sv.dl || '').replace(/\s*\(\d[\d,]*\)\s*$/, '').replace(/ more than a year ago$/, ' on a year ago').replace(/ fewer than a year ago$/, ' on a year ago');
+  const base = E('div', 'ov9-base', [E('p', 'ov9-k', 'What they run'), E('div', 'ov9-bs', [
+    tile('Installed base', ['install-base', 'Fleet', 'Install base'], fig(c.ib.v), sy.length ? `${cap} raw` : c.ib.sub, null, sy.length ? { det2: c.ib.sub } : null), famEl, csEl, adEl,
+    tile('Support', ['service', 'Cases', 'Service'], fig(c.sv.v), [M.esc ? _pl(M.esc, 'escalation') : 'no escalations', M.sev1 ? `${M.sev1} Sev 1` : null, M.sev2 ? `${M.sev2} Sev 2` : null].filter(Boolean).join(' · '), null, { det2: svD, tone2: c.sv.tone })])]);
+  return E('div', 'ov9-tl', [E('div', 'ov9-sp', [so, ah]), base]);
+}
 const OVS_LEAD_WIDE = true;   /* Sentinel v8.5 (21 Dec 2026): the company line across the card's full width at 24px. false: capped at 74ch at 18px, as before */
 const OVS_WORTH = 'stone';   /* Sentinel v8.3: 'ash' sets the worth panel in Ash with white figures, the page's one dark block; 'stone' keeps it on the stone tint */
 const OV10 = { off: false };   /* v10 (26 Nov 2026): the Overview top as profile + health on the left, the five sections on the right, the four figures, What to watch; off: the v8.7 layout */   /* phone: which quadrants are open (null: the worst one) */
@@ -62577,8 +62816,12 @@ function ov5Page(panel, A, R, dims, T0) {
          adoption) and Relationship (buying roles, meetings) are new on the page; their figures are read from the measures the score
          is built on (ovxHealthOf), shown as facts with no band and no colour. A question opens the tab that holds its working. ── */
       let SIX = null, LIFE = null, REL = null, HEAD = null, QS = null;
+      /* Sentinel v9.3 (24 Dec 2026) · OV9: the new Overview's body (ov9Timeline), in place of the question-led layouts below, which are built only when OV9.on is false */
+      let TL = null;
+      if (OV9.on && OVS_ALERT_BAR) { try { let HF9 = {}; try { HF9 = OVXN ? ovxHealthOf(OVXN).rows : {}; } catch (e) { c360Err(e, 'ov9:health'); }
+        TL = ov9Timeline({ A, T0, M, E, go, fm, figE, mY, dSy, since, lv, ib, sv, due, nq, lap, op, HF: HF9 }); } catch (e) { c360Err(e, 'ov9:timeline'); TL = null; } }
       const LAY = (OVS_LAYOUT.v === 'headline' && !OVS_LAYOUT.headline) || (OVS_LAYOUT.v === 'questions' && !OVS_LAYOUT.questions) ? 'grid' : OVS_LAYOUT.v;
-      if (OVS_SIX && OVS_ALERT_BAR) { let HF = {}; try { HF = OVXN ? ovxHealthOf(OVXN).rows : {}; } catch (e) { c360Err(e, 'ovp1:six'); }
+      if (!TL && OVS_SIX && OVS_ALERT_BAR) { let HF = {}; try { HF = OVXN ? ovxHealthOf(OVXN).rows : {}; } catch (e) { c360Err(e, 'ovp1:six'); }
         const got = id => !!(HF[id] && HF[id].fig && !/^(no data|too few)/i.test(HF[id].fig));
         const cell = (k, q, to, fig, what, line, tone, tip) => { const qb = E('button', 'ovs-qb', q, { type: 'button', onclick: go(to[0], to[1]), 'aria-label': `${q} Opens ${to[2]}.` });
           const d = E('p', 'ovs-d' + (tone ? ' ' + tone : ''), line || ''); if (line && tip) iaTip(d, tip);
@@ -62656,8 +62899,8 @@ function ov5Page(panel, A, R, dims, T0) {
           QS.append(E('section', 'ovs-st ovs-ql tm', [E('h3', 'ovs-q', 'Who is on it?'), E('p', 'ovs-w' + (rec.length ? '' : ' nr'), rec.length ? rec.map(p => p.nm).join(', ') : 'Not recorded'),
             E('div', 'ovs-qr', rec.length ? rec.map(p => p.role.toLowerCase()).concat(mis.map(p => `no ${p.role.toLowerCase()} recorded`)).join(' · ') : '')], { 'data-k': 'team' })); }
         [...QS.children].forEach((c, i) => c.style.setProperty('--i', i)); }
-      const card = E('section', 'ovs-card', [E('div', 'ovs-hh', [E('h2', 'ovs-kick', 'Account brief'), P10.tags || null, ltg, dlB].filter(Boolean)),
-        showD && !QS ? E('p', 'ovs-lead' + (OVS_LEAD_WIDE ? ' wide' : ''), P10.txt) : null, showD && !QS ? E('p', 'ovs-src', srcL) : null, QS || LIFE || HEAD || SIX || E('div', 'ovs-lanes' + (showD ? '' : ' top'), [L1, L2, L3])].filter(Boolean), { 'aria-label': 'Account brief' });
+      const card = E('section', 'ovs-card' + (TL ? ' ov9c' : ''), [E('div', 'ovs-hh', [E('h2', 'ovs-kick', 'Account brief'), P10.tags || null, ltg, dlB].filter(Boolean)),
+        showD && !QS ? E('p', 'ovs-lead' + (OVS_LEAD_WIDE ? ' wide' : ''), P10.txt) : null, showD && !QS ? E('p', 'ovs-src', srcL) : null, TL || QS || LIFE || HEAD || SIX || E('div', 'ovs-lanes' + (showD ? '' : ' top'), [L1, L2, L3])].filter(Boolean), { 'aria-label': 'Account brief' });
 
       /* the alerts: the five rules, one line each, overdue first, then by how soon */
       const late = dated.filter(o => cd(o) < T0).sort((a, b) => cd(a) - cd(b)), near = dated.filter(o => cd(o) >= T0 && cd(o) <= T0 + C.closeDays * DAYp).sort((a, b) => cd(a) - cd(b));
@@ -62695,12 +62938,12 @@ function ov5Page(panel, A, R, dims, T0) {
       const mk = document.querySelector('.ep-foot .ep-mark'), d0 = new Date(T0), fyq = `FY${String(pl4FYOf(T0)).slice(-2)} Q${Math.floor(((d0.getUTCMonth() + 11) % 12) / 3) + 1}`;
       const mast = E('header', 'ovs-mast', [E('div', 'lock', [mk ? mk.cloneNode(true) : null, E('span', null, [E('b', null, 'Sentinel'), ' · Account brief'])].filter(Boolean)), E('h1', null, acc.name || A),
         E('div', 'meta', [E('b', null, `As of ${asOf} · ${fyq}`), E('span', null, 'Internal · confidential')])], { 'aria-hidden': 'true' });
-      return { mast, card, rail, bar, who, lc: !!LIFE, hl: !!HEAD, qs: !!QS }; };
+      return { mast, card, rail, bar, who, lc: !!LIFE, hl: !!HEAD, qs: !!QS, tl: !!TL }; };
     const footP1 = E('footer', 'ov5-foot ovp1-foot', [E('span', null, `Figures as of ${asOf}`), E('span', 'ov5-fl', [tog('src', 'Sources', 'Hide sources', '.ov5-srcp')])]);
     let B1 = null; try { B1 = briefP1(); } catch (e) { c360Err(e, 'ovp1:brief'); }
     /* the health score, the six categories, What to watch, the status key, How this is judged, Present and the four figures' tiles
        are not drawn: their code above still runs, so Phase 2 can bring the score back */
-    const page = B1 ? E('div', 'ov10 ovp1 ovs' + (OVS_ALERT_BAR ? ' bar' : '') + (OVS_PRINT_FIT ? ' pfit' : '') + (B1.qs ? ' qsl' : ''), [B1.mast, OVS_ALERT_BAR ? B1.bar : null, B1.card, OVS_ALERT_BAR ? null : B1.rail, B1.who, footP1, srcP].filter(Boolean))
+    const page = B1 ? E('div', 'ov10 ovp1 ovs' + (OVS_ALERT_BAR ? ' bar' : '') + (OVS_PRINT_FIT ? ' pfit' : '') + (B1.qs ? ' qsl' : '') + (B1.tl ? ' ov9p' : ''), [B1.mast, OVS_ALERT_BAR ? B1.bar : null, B1.card, OVS_ALERT_BAR ? null : B1.rail, B1.who, footP1, srcP].filter(Boolean))
       : E('div', 'ov10 ovp1', [E('p', 'ovp1-fail', 'The Overview could not be drawn for this account; the error is in the console. The other tabs are not affected.')]);
     /* the arrival: once per account in a visit (the company line, each question in turn, then the alerts and the team); not for the
        Overviews drawn off screen to read peers (__ov6Peer), so the first one a person sees still arrives */
@@ -91924,7 +92167,7 @@ function render() {
   if (SECTIONS_HIDDEN.includes(state.sectionId)) state.sectionId = 'overview';   /* a hidden tab lands on Overview */
   if (state.sectionId === 'install-base' && state.view && state.view['install-base'] === 'Renewals') { state.sectionId = 'revenue'; state.view.revenue = 'Renewals'; }   /* Install base › Renewals is now Financials › Renewals */
   try { ensurePlate(); } catch (e) { c360Err(e, 'plate'); }
-  try { v9LookApply(); } catch (e) { c360Err(e, 'v9:look'); }   /* Sentinel v9.2: the look is on for the Overview tab only (V9_LOOK.scope) */
+  try { v9LookApply(); ov9TipHide(); } catch (e) { c360Err(e, 'v9:look'); }   /* Sentinel v9.2: the look is on for the Overview tab only (V9_LOOK.scope); v9.3: no chart tooltip outlives its page */
   /* v5.2: the account's facts moved from the page header into the Overview's Team scorecard (in place of the layout switch) */
   if (!window.__c360FirstRender) { window.__c360FirstRender = true; setTimeout(function () { try { window.__c360LoadDone(); } catch (e) {} }, 60); }
   try { document.body.dataset.printDate = D.meta.today || ''; } catch (e) {}
