@@ -21171,14 +21171,16 @@ html[data-theme="everpure"] #panel .ovs-card { box-shadow: var(--shadow-hero) !i
 <style id="sentinel-v9-looks">
 /* ── Sentinel v9.1 (24 Dec 2026) · the look (V9_LOOK). George, 15 and 24 Dec: the stone and walnut scheme reads as old, the top bar
    is too large; lighter, more modern, light colours. A look is a second set of values over the themed page's own token sheet
-   (:root[data-theme="everpure"]), keyed by data-look on <html>, so it reaches every themed page at once and takes nothing away:
-   without data-look the page is v8's, stone for stone.
+   (:root[data-theme="everpure"]), keyed by data-look on <html>, and takes nothing away: without data-look the page is v8's, stone
+   for stone. Since v9.2 the attribute is there only while an account's Overview tab is open (V9_LOOK.scope), so the look, its
+   slimmer bar and its picker are the Overview's alone and every other tab is as v8 drew it.
      paper · the same brand without the brown: white bar, neutral greys, Ash-cool inks, Pure Orange still the one accent.
      sky   · George's own palette, which the Deals pages and his earlier layout already use (ink #121317, slate, the blue
              #006BA2), brought to the frame: a white sheet on a pale blue-grey ground, blue as the accent, crisper corners.
    Both: a 48px top bar (64 in stone), a 16px gutter (24), a tighter account header, and Geist Mono for the small labels in
-   place of Space Mono. Not reached by a look: the Company tab (it is still George's earlier layout, with its black bar), the
-   palette inside the Deals pages (scoped to .pl4 / .pr4 / .wl4), and chart colours set in script (PAL, BK4_H). ── */
+   place of Space Mono. With scope 'all' a look also covers the other themed tabs, but not the Company tab (still George's
+   earlier layout, with its black bar), the palette inside the Deals pages (scoped to .pl4 / .pr4 / .wl4) or chart colours
+   set in script (PAL, BK4_H). ── */
 :root[data-theme="everpure"][data-look] { --bar-h: 48px; --gutter: 16px;
   --font-mono: 'Geist Mono', ui-monospace, 'SF Mono', Menlo, monospace; }
 :root[data-theme="everpure"][data-look="paper"] {
@@ -21208,11 +21210,11 @@ html[data-theme="everpure"][data-look] #topbar .mark .wordmark { font-size: 20px
 html[data-theme="everpure"][data-look] #rechead { padding: 14px var(--sp-6) 8px; }
 html[data-theme="everpure"][data-look] #rechead #crumbs { margin-bottom: 4px; }
 /* the look's picker: for choosing between looks while v9 is being shaped (V9_LOOK.pick). It floats over the empty middle of the top bar and is no part of it */
-#v9look { position: fixed; z-index: 701; top: calc(var(--gutter, 0px) + (var(--bar-h, 56px) - 30px) / 2); left: calc(max(var(--gutter, 0px), (100vw - var(--sheet-max, 1280px)) / 2) + 210px); display: inline-flex; gap: 2px; padding: 2px; border: 1px solid var(--chrome-line, #B7C6CF); border-radius: 999px; background: var(--panel, #FFFFFF); }
+#v9look { position: fixed; z-index: 701; top: calc(var(--gutter, 0px) + (var(--bar-h, 56px) - 30px) / 2); left: calc(max(var(--gutter, 0px), (100vw - var(--sheet-max, 1280px)) / 2) + 210px); display: none; gap: 2px; padding: 2px; border: 1px solid var(--chrome-line, #B7C6CF); border-radius: 999px; background: var(--panel, #FFFFFF); }
 #v9look button { margin: 0; padding: 6px 11px; border: 0; border-radius: 999px; background: none; font: 500 12px/1 var(--font-sans, 'Archivo', Helvetica, Arial, sans-serif); letter-spacing: 0; text-transform: none; color: var(--ink-2, #3C3F47); cursor: pointer; }
 #v9look button:hover { color: var(--ink, #121317); }
 #v9look button[aria-pressed="true"] { background: var(--plate, #121317); color: var(--ink-inverse, #FFFFFF); }
-html:not([data-theme="everpure"]) #v9look { display: none; }   /* George's earlier layout (the Company tab) takes no look */
+html[data-theme="everpure"][data-v9look] #v9look { display: inline-flex; }   /* only where a look applies: the Overview tab */
 @media print { #v9look { display: none !important; } }
 </style>
 </head>
@@ -61434,10 +61436,16 @@ const OVS_PRINT_FIT = true;   /* Sentinel v8.8 (22 Dec 2026): the one-pager's pr
 const OVS_HEADLINE_LEAD = true;   /* Sentinel v8.10 (23 Dec 2026): Headline set like a front page, so that it stands apart from Lifecycle: one lead figure (what the account is worth), two seconds beside it (renewals due, pipeline), the other five as one running line. false: the Headline of v8.9 (three equal figures in a row, five facts in columns) */
 const OVS_LC_BAND = 'inset';   /* Sentinel v8.11 (23 Dec 2026): Lifecycle's stone band ends where the content ends, with even space around and inside it. 'bleed': the band of v8.6, 24px into the card's padding */
 /* Sentinel v9.1 (24 Dec 2026) · the look. v: 'sky' or 'paper' (the lighter looks, styles in #sentinel-v9-looks) or 'stone' (v8's look, untouched).
-   pick: the small Stone | Paper | Sky control over the top bar, for choosing between them; false removes it. */
-const V9_LOOK = { v: 'sky', pick: true };
+   pick: the small Stone | Paper | Sky control over the top bar, for choosing between them; false removes it.
+   Sentinel v9.2 (24 Dec 2026) · scope: 'overview', the look is on only while an account's Overview tab is open, and every other tab is v8's to the
+   pixel (Ayushman: "only Overview tab"). 'all': every themed tab, as in v9.1. render() calls v9LookApply before it draws.
+   The same day Ayushman chose Sky ("Go with Sky"), so the picker is off; pick: true brings it back. */
+const V9_LOOK = { v: 'sky', pick: false, scope: 'overview' };
+function v9LookApply() { const h = document.documentElement, on = !state.home && !state.contactId && (V9_LOOK.scope === 'all' || state.sectionId === 'overview'), lk = on && V9_LOOK.v !== 'stone' ? V9_LOOK.v : null;
+  if (on) h.setAttribute('data-v9look', 'on'); else h.removeAttribute('data-v9look');
+  if (lk) { if (h.getAttribute('data-look') !== lk) h.setAttribute('data-look', lk); } else if (h.hasAttribute('data-look')) h.removeAttribute('data-look'); }
 (function () { const L = [['stone', 'Stone'], ['paper', 'Paper'], ['sky', 'Sky']], h = document.documentElement;
-  const set = v => { V9_LOOK.v = L.some(x => x[0] === v) ? v : 'stone'; if (V9_LOOK.v === 'stone') h.removeAttribute('data-look'); else h.setAttribute('data-look', V9_LOOK.v); };
+  const set = v => { V9_LOOK.v = L.some(x => x[0] === v) ? v : 'stone'; };
   set(V9_LOOK.v); if (!V9_LOOK.pick) return;
   const mount = () => { if (document.getElementById('v9look')) return;
     const box = pl2E('div', null, L.map(([v, l]) => pl2E('button', null, l, { type: 'button', 'aria-pressed': String(V9_LOOK.v === v),
@@ -91916,6 +91924,7 @@ function render() {
   if (SECTIONS_HIDDEN.includes(state.sectionId)) state.sectionId = 'overview';   /* a hidden tab lands on Overview */
   if (state.sectionId === 'install-base' && state.view && state.view['install-base'] === 'Renewals') { state.sectionId = 'revenue'; state.view.revenue = 'Renewals'; }   /* Install base › Renewals is now Financials › Renewals */
   try { ensurePlate(); } catch (e) { c360Err(e, 'plate'); }
+  try { v9LookApply(); } catch (e) { c360Err(e, 'v9:look'); }   /* Sentinel v9.2: the look is on for the Overview tab only (V9_LOOK.scope) */
   /* v5.2: the account's facts moved from the page header into the Overview's Team scorecard (in place of the layout switch) */
   if (!window.__c360FirstRender) { window.__c360FirstRender = true; setTimeout(function () { try { window.__c360LoadDone(); } catch (e) {} }, 60); }
   try { document.body.dataset.printDate = D.meta.today || ''; } catch (e) {}

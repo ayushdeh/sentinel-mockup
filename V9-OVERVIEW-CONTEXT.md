@@ -6,8 +6,10 @@ File: `sentinel-mockup-dev-v9.html` (opens the same way as v8, workbook beside i
 
 - `1316b2f` v9 as copied from v8.12.
 - Step 2 is decided: Ayushman took the picks in the metric table below as they stand (24 Dec).
-- v9.1 (see `git log --oneline`): two lighter looks, Paper and Sky, behind `V9_LOOK`, with a picker in the top bar. **Step 3 is with Ayushman: he picks the look.** Until he does the file opens in Sky.
+- `330d61e` v9.1: two lighter looks, Paper and Sky, behind `V9_LOOK`, with a picker in the top bar.
+- v9.2 (see `git log --oneline`): **Step 3 is decided.** Ayushman chose Sky, and the look is on for the Overview tab only. The picker is off.
 - The Overview itself is still v8's (its four layouts), as a stand-in. The new Overview starts at step 5.
+- Next: step 4, the layout sketches.
 
 ## Why v9 exists
 
@@ -25,6 +27,7 @@ Ayushman's decisions for v9, same day:
 4. **Start clean.** v8's four layouts (Grid, Lifecycle, Headline, Questions) are not on the v9 page. Their code stays in the file, switched off behind one flag, because nothing is deleted from these files.
 5. The page is metric-led, not question-led.
 6. Quality first on the model: Claude Fable 5.2 for every step.
+7. **v9 work stays on the Overview tab.** When the first looks changed the other tabs too, Ayushman asked "Why are you working on tabs other than Overview?" and then "Yes only Overview tab". Do not restyle, retune or otherwise change another tab in v9 unless he asks.
 
 Carried over from v8 unless Ayushman says otherwise: no health score, no AI-written text, the five rule-based alerts, one price measure (net bookings), a company line only where it has a named source, the arrival animation, the one-page download.
 
@@ -40,7 +43,7 @@ Carried over from v8 unless Ayushman says otherwise: no health score, no AI-writ
 
 1. Set up v9: copy, commit, handover folder out of git. **Done.**
 2. Agree the metric set. **Done: the picks below.**
-3. Choose the look: two or three lighter looks as colour sets over the file's token sheet, with a slimmer top bar, shown on real pages. Ayushman picks one. **Built as v9.1; waiting for his pick.**
+3. Choose the look: two or three lighter looks as colour sets over the file's token sheet, with a slimmer top bar, shown on real pages. Ayushman picks one. **Done: Sky, on the Overview tab only (v9.2).**
 4. Sketch four layouts in the chat with the agreed metrics, each with a different skeleton and its chart forms. Ayushman picks which to build (three suggested).
 5. Build the first layout on the real page in the chosen look. Ayushman reviews it before the rest.
 6. Build the other layouts behind a toggle; then the arrival animation and the one-page download for each.
@@ -72,18 +75,26 @@ Ayushman: "go with your picks". So every row marked Keep is on the page, row 5 i
 
 Not proposed, from Account 360: Top line delta (it needs a normalized list price, which the workbook does not have), Margin % (no definition), deal and opportunity counts (only 11 accounts' bookings carry an opportunity id), the AI briefing. Competitive losses could be drawn from the `win_loss` sheet; George questioned win-loss at single-account level on 15 Dec, so it is left out unless asked for.
 
-## Step 3: the looks (v9.1, 24 Dec)
+## Step 3: the looks (v9.1 and v9.2, 24 Dec)
+
+**Decided: Sky, on the Overview tab only.** v9.1 applied a look to every themed tab; Ayushman did not want that, so since v9.2 `render()` calls `v9LookApply()`, which sets `data-look` only while an account's Overview tab is open and removes it everywhere else. Moving from the Overview to another tab, the top bar goes from white and 48px back to stone and 64px (as it already goes to black on Company).
 
 A look is a second set of values over the themed page's token sheet, keyed by `data-look` on `<html>`. It takes nothing away: without the attribute the page is v8's.
 
 - **Paper:** the same brand without the brown. White bar, neutral greys, cooler inks, Pure Orange still the one accent, Familjen Grotesk kept.
 - **Sky:** George's own palette, which the Deals pages (`.pl4`, `.pr4`, `.wl4`) and his earlier layout already use (ink `#121317`, slate, the blue `#006BA2`, Archivo), brought to the frame. A white sheet on a pale blue-grey ground, blue as the accent, crisper corners. With Sky the frame and the Deals pages agree for the first time.
 - **Both:** the top bar is 48px (64 in stone), the gutter 16px (24), the account header tighter, so the page's content starts at 184px, not 230px. Geist Mono replaces Space Mono for the small labels. The sheet's hairline runs round the white bar. The company's mark in the closing band stays orange.
-- **The picker:** Stone | Paper | Sky, floating over the empty middle of the top bar (it is not part of the bar). It is for choosing; `pick: false` removes it.
+- **The picker:** Stone | Paper | Sky, floating over the empty middle of the top bar (it is not part of the bar). It was for choosing and is off now; `pick: true` brings it back, on the Overview tab.
 
-`const V9_LOOK = { v: 'sky', pick: true }` sits beside the `OVS_` switches; styles are in `<style id="sentinel-v9-looks">`, after the v8 Overview's block. `v: 'stone', pick: false` gives v8.12 to the pixel (checked on the Overview, two layouts, two accounts).
+`const V9_LOOK = { v: 'sky', pick: false, scope: 'overview' }` sits beside the `OVS_` switches; styles are in `<style id="sentinel-v9-looks">`, after the v8 Overview's block.
 
-What a look does not reach:
+- `v: 'stone'` gives v8.12's Overview to the pixel (checked on two layouts, two accounts).
+- `v: 'paper'` is the other look.
+- `scope: 'all'` puts the look on every themed tab, as v9.1 did. Do not use it unless Ayushman asks.
+
+Checked on v9.2: Bookings (also scrolled), CLV, Renewals, Pipeline, Fleet (also scrolled), Cases and Company, for two accounts, each opened after the Overview: the same picture as v8.12 apart from the few pixels of the page's own moving marks, which v8 shows against itself. Clicking Overview, Financials, Overview, Company, Overview switches the look on and off each time with no script errors. The v8 one-pager prints on one page in Sky for three accounts (A4 and Letter).
+
+What a look does not reach when its scope is `'all'`:
 
 - **The Company tab.** It is still George's earlier layout (no theme, black top bar), as in v8. The picker hides there.
 - **The palette inside the Deals pages**, which is scoped to those pages (already cool and blue).
