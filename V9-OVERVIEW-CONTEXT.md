@@ -4,8 +4,10 @@ File: `sentinel-mockup-dev-v9.html` (opens the same way as v8, workbook beside i
 
 ## Where things stand
 
-- `1316b2f` v9 as copied from v8.12. Nothing on the page differs from v8 yet.
-- Step 2 of the plan below is with Ayushman: the metric list in this note is a proposal, not a decision.
+- `1316b2f` v9 as copied from v8.12.
+- Step 2 is decided: Ayushman took the picks in the metric table below as they stand (24 Dec).
+- v9.1 (see `git log --oneline`): two lighter looks, Paper and Sky, behind `V9_LOOK`, with a picker in the top bar. **Step 3 is with Ayushman: he picks the look.** Until he does the file opens in Sky.
+- The Overview itself is still v8's (its four layouts), as a stand-in. The new Overview starts at step 5.
 
 ## Why v9 exists
 
@@ -37,16 +39,16 @@ Carried over from v8 unless Ayushman says otherwise: no health score, no AI-writ
 ## The plan (agreed 24 Dec)
 
 1. Set up v9: copy, commit, handover folder out of git. **Done.**
-2. Agree the metric set. **Proposed below; waiting for Ayushman.**
-3. Choose the look: two or three lighter looks as colour sets over the file's token sheet, with a slimmer top bar, shown on real pages. Ayushman picks one.
+2. Agree the metric set. **Done: the picks below.**
+3. Choose the look: two or three lighter looks as colour sets over the file's token sheet, with a slimmer top bar, shown on real pages. Ayushman picks one. **Built as v9.1; waiting for his pick.**
 4. Sketch four layouts in the chat with the agreed metrics, each with a different skeleton and its chart forms. Ayushman picks which to build (three suggested).
 5. Build the first layout on the real page in the chosen look. Ayushman reviews it before the rest.
 6. Build the other layouts behind a toggle; then the arrival animation and the one-page download for each.
 7. Check and hand off: renders for full, sparse and group accounts, a one-page print check, a sweep of the other tabs under the new look, this note brought up to date. Each step is committed separately.
 
-## Step 2: the metric set, as proposed
+## Step 2: the metric set (decided 24 Dec)
 
-Values are Kentworth Group's (`A-0005`), as of 14 Nov 2026. "Accounts" is how many of the 81 in the workbook have the data. The pick is this thread's suggestion.
+Ayushman: "go with your picks". So every row marked Keep is on the page, row 5 is left out, and the two rows marked Optional (11 and 14) stay off the first builds and can be added later. Values are Kentworth Group's (`A-0005`), as of 14 Nov 2026. "Accounts" is how many of the 81 in the workbook have the data.
 
 | # | Metric | What it is | Kentworth Group | Accounts | Pick |
 |---|---|---|---|---|---|
@@ -69,6 +71,25 @@ Values are Kentworth Group's (`A-0005`), as of 14 Nov 2026. "Accounts" is how ma
 | 17 | Company line | One line on who they are, only with a named source | shown | 46 | Keep |
 
 Not proposed, from Account 360: Top line delta (it needs a normalized list price, which the workbook does not have), Margin % (no definition), deal and opportunity counts (only 11 accounts' bookings carry an opportunity id), the AI briefing. Competitive losses could be drawn from the `win_loss` sheet; George questioned win-loss at single-account level on 15 Dec, so it is left out unless asked for.
+
+## Step 3: the looks (v9.1, 24 Dec)
+
+A look is a second set of values over the themed page's token sheet, keyed by `data-look` on `<html>`. It takes nothing away: without the attribute the page is v8's.
+
+- **Paper:** the same brand without the brown. White bar, neutral greys, cooler inks, Pure Orange still the one accent, Familjen Grotesk kept.
+- **Sky:** George's own palette, which the Deals pages (`.pl4`, `.pr4`, `.wl4`) and his earlier layout already use (ink `#121317`, slate, the blue `#006BA2`, Archivo), brought to the frame. A white sheet on a pale blue-grey ground, blue as the accent, crisper corners. With Sky the frame and the Deals pages agree for the first time.
+- **Both:** the top bar is 48px (64 in stone), the gutter 16px (24), the account header tighter, so the page's content starts at 184px, not 230px. Geist Mono replaces Space Mono for the small labels. The sheet's hairline runs round the white bar. The company's mark in the closing band stays orange.
+- **The picker:** Stone | Paper | Sky, floating over the empty middle of the top bar (it is not part of the bar). It is for choosing; `pick: false` removes it.
+
+`const V9_LOOK = { v: 'sky', pick: true }` sits beside the `OVS_` switches; styles are in `<style id="sentinel-v9-looks">`, after the v8 Overview's block. `v: 'stone', pick: false` gives v8.12 to the pixel (checked on the Overview, two layouts, two accounts).
+
+What a look does not reach:
+
+- **The Company tab.** It is still George's earlier layout (no theme, black top bar), as in v8. The picker hides there.
+- **The palette inside the Deals pages**, which is scoped to those pages (already cool and blue).
+- **Chart colours set in script** (`PAL`, read once at load, and `BK4_H`): the Bookings, Install base and Service charts keep their colours in every look. The new Overview's charts will be drawn in the look's palette.
+
+Checked: the Overview, Bookings (also scrolled, with the docked strip), CLV, Renewals, Pipeline, Fleet and Cases for Kentworth Group in each look, with no script errors and no text overflowing its box; the picker by mouse and keyboard, carried across accounts and tabs. Not checked: print in the new looks (the one-pager will be rebuilt with the new Overview), a screen reader, Safari or Firefox.
 
 ## What the data check found (24 Dec)
 

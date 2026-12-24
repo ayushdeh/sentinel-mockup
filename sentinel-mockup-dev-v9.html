@@ -21168,6 +21168,53 @@ html[data-theme="everpure"] #panel .ovs-card { box-shadow: var(--shadow-hero) !i
   #panel .ovs.goq * { animation: none !important; }
 }
 </style>
+<style id="sentinel-v9-looks">
+/* ── Sentinel v9.1 (24 Dec 2026) · the look (V9_LOOK). George, 15 and 24 Dec: the stone and walnut scheme reads as old, the top bar
+   is too large; lighter, more modern, light colours. A look is a second set of values over the themed page's own token sheet
+   (:root[data-theme="everpure"]), keyed by data-look on <html>, so it reaches every themed page at once and takes nothing away:
+   without data-look the page is v8's, stone for stone.
+     paper · the same brand without the brown: white bar, neutral greys, Ash-cool inks, Pure Orange still the one accent.
+     sky   · George's own palette, which the Deals pages and his earlier layout already use (ink #121317, slate, the blue
+             #006BA2), brought to the frame: a white sheet on a pale blue-grey ground, blue as the accent, crisper corners.
+   Both: a 48px top bar (64 in stone), a 16px gutter (24), a tighter account header, and Geist Mono for the small labels in
+   place of Space Mono. Not reached by a look: the Company tab (it is still George's earlier layout, with its black bar), the
+   palette inside the Deals pages (scoped to .pl4 / .pr4 / .wl4), and chart colours set in script (PAL, BK4_H). ── */
+:root[data-theme="everpure"][data-look] { --bar-h: 48px; --gutter: 16px;
+  --font-mono: 'Geist Mono', ui-monospace, 'SF Mono', Menlo, monospace; }
+:root[data-theme="everpure"][data-look="paper"] {
+  --ground: #FFFFFF; --paper: #FFFFFF; --panel: #FFFFFF; --desk: #F5F6F7; --plate: #1F2329; --plate-raise: #3A404A;
+  --hair: #E3E5E8; --hair-strong: #8C929B; --hover: #EEF0F2;
+  --chrome-bg: #FFFFFF; --chrome-fg: #1F2329; --chrome-rule: #E3E5E8; --chrome-line: #C9CDD3; --chrome-hover: #EEF0F2;
+  --ink: #1F2329; --ink-2: #3D434C; --ink-3: #646B76; --ink-inverse: #FFFFFF; --ink-inverse-2: #C9CDD3; --ink-accent: #59616C;
+  --brand: #FF7023; --brand-soft: #FFE8DC;
+  --track: #EEF0F2; --mark: #3D434C; --mark-dim: #DFE2E6; --live: #646B76; --flow-drop: #E6E8EB; }
+:root[data-theme="everpure"][data-look="sky"] {
+  --ground: #F3F6F8; --paper: #FFFFFF; --panel: #FFFFFF; --desk: #F2F5F7; --plate: #121317; --plate-raise: #3C3F47;
+  --hair: #D9E1E4; --hair-strong: #9DB0BC; --hover: #EEF2F5;
+  --chrome-bg: #FFFFFF; --chrome-fg: #121317; --chrome-rule: #D9E1E4; --chrome-line: #B7C6CF; --chrome-hover: #EEF2F5;
+  --ink: #121317; --ink-2: #3C3F47; --ink-3: #5E6E79; --ink-inverse: #FFFFFF; --ink-inverse-2: #B7C6CF; --ink-accent: #3F6582;
+  --brand: #006BA2; --brand-soft: #E1EEF6;
+  --track: #EBEFF1; --mark: #3C3F47; --mark-dim: #D9E1E4; --live: #66757F; --flow-drop: #E4EAEE;
+  --font-sans: 'Archivo', 'Familjen Grotesk', Helvetica, Arial, sans-serif;
+  --r-sheet: 16px; --r-card: 14px; }
+/* the sheet's hairline edge runs round the white bar too (in stone the bar's own colour was its edge) */
+html[data-theme="everpure"][data-look] #topbar { border-top: var(--sheet-edge) solid var(--hair); border-left-color: var(--hair); border-right-color: var(--hair); }
+/* the company's mark keeps the company's orange whatever the look's accent is */
+html[data-theme="everpure"][data-look] .ep-lock .ep-mark { fill: #FF7023; }
+/* the slimmer frame */
+html[data-theme="everpure"][data-look] #topbar .mark, html[data-theme="everpure"][data-look] #topbar .mark i { height: 28px; }
+html[data-theme="everpure"][data-look] #topbar .mark i, html[data-theme="everpure"][data-look] #topbar .mark i > svg:not(.ep-mark) { width: 28px; height: 28px; }
+html[data-theme="everpure"][data-look] #topbar .mark .wordmark { font-size: 20px; }
+html[data-theme="everpure"][data-look] #rechead { padding: 14px var(--sp-6) 8px; }
+html[data-theme="everpure"][data-look] #rechead #crumbs { margin-bottom: 4px; }
+/* the look's picker: for choosing between looks while v9 is being shaped (V9_LOOK.pick). It floats over the empty middle of the top bar and is no part of it */
+#v9look { position: fixed; z-index: 701; top: calc(var(--gutter, 0px) + (var(--bar-h, 56px) - 30px) / 2); left: calc(max(var(--gutter, 0px), (100vw - var(--sheet-max, 1280px)) / 2) + 210px); display: inline-flex; gap: 2px; padding: 2px; border: 1px solid var(--chrome-line, #B7C6CF); border-radius: 999px; background: var(--panel, #FFFFFF); }
+#v9look button { margin: 0; padding: 6px 11px; border: 0; border-radius: 999px; background: none; font: 500 12px/1 var(--font-sans, 'Archivo', Helvetica, Arial, sans-serif); letter-spacing: 0; text-transform: none; color: var(--ink-2, #3C3F47); cursor: pointer; }
+#v9look button:hover { color: var(--ink, #121317); }
+#v9look button[aria-pressed="true"] { background: var(--plate, #121317); color: var(--ink-inverse, #FFFFFF); }
+html:not([data-theme="everpure"]) #v9look { display: none; }   /* George's earlier layout (the Company tab) takes no look */
+@media print { #v9look { display: none !important; } }
+</style>
 </head>
 <body>
 <a class="skiplink" href="#panel">Skip to the content</a>
@@ -61386,6 +61433,17 @@ const OVS_ALERT_EXPAND = { on: true, open: false };   /* Sentinel v8.7 (22 Dec 2
 const OVS_PRINT_FIT = true;   /* Sentinel v8.8 (22 Dec 2026): the one-pager's print sheet drops the app frame's gutter and its empty last row, so the fullest account fits one A4 page. false: the sheet as in v8.7 */
 const OVS_HEADLINE_LEAD = true;   /* Sentinel v8.10 (23 Dec 2026): Headline set like a front page, so that it stands apart from Lifecycle: one lead figure (what the account is worth), two seconds beside it (renewals due, pipeline), the other five as one running line. false: the Headline of v8.9 (three equal figures in a row, five facts in columns) */
 const OVS_LC_BAND = 'inset';   /* Sentinel v8.11 (23 Dec 2026): Lifecycle's stone band ends where the content ends, with even space around and inside it. 'bleed': the band of v8.6, 24px into the card's padding */
+/* Sentinel v9.1 (24 Dec 2026) · the look. v: 'sky' or 'paper' (the lighter looks, styles in #sentinel-v9-looks) or 'stone' (v8's look, untouched).
+   pick: the small Stone | Paper | Sky control over the top bar, for choosing between them; false removes it. */
+const V9_LOOK = { v: 'sky', pick: true };
+(function () { const L = [['stone', 'Stone'], ['paper', 'Paper'], ['sky', 'Sky']], h = document.documentElement;
+  const set = v => { V9_LOOK.v = L.some(x => x[0] === v) ? v : 'stone'; if (V9_LOOK.v === 'stone') h.removeAttribute('data-look'); else h.setAttribute('data-look', V9_LOOK.v); };
+  set(V9_LOOK.v); if (!V9_LOOK.pick) return;
+  const mount = () => { if (document.getElementById('v9look')) return;
+    const box = pl2E('div', null, L.map(([v, l]) => pl2E('button', null, l, { type: 'button', 'aria-pressed': String(V9_LOOK.v === v),
+      onclick: () => { if (V9_LOOK.v === v) return; set(v); box.querySelectorAll('button').forEach((b, i) => b.setAttribute('aria-pressed', String(L[i][0] === v))); try { render(); } catch (e) { c360Err(e, 'v9:look'); } } })),
+      { id: 'v9look', role: 'group', 'aria-label': 'Look' }); document.body.append(box); };
+  if (document.body) mount(); else document.addEventListener('DOMContentLoaded', mount); })();
 const OVS_LEAD_WIDE = true;   /* Sentinel v8.5 (21 Dec 2026): the company line across the card's full width at 24px. false: capped at 74ch at 18px, as before */
 const OVS_WORTH = 'stone';   /* Sentinel v8.3: 'ash' sets the worth panel in Ash with white figures, the page's one dark block; 'stone' keeps it on the stone tint */
 const OV10 = { off: false };   /* v10 (26 Nov 2026): the Overview top as profile + health on the left, the five sections on the right, the four figures, What to watch; off: the v8.7 layout */   /* phone: which quadrants are open (null: the worst one) */
