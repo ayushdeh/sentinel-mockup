@@ -9,8 +9,11 @@ File: `sentinel-mockup-dev-v9.html` (opens the same way as v8, workbook beside i
 - `330d61e` v9.1: two lighter looks, Paper and Sky, behind `V9_LOOK`, with a picker in the top bar.
 - v9.2 (see `git log --oneline`): **Step 3 is decided.** Ayushman chose Sky, and the look is on for the Overview tab only. The picker is off.
 - Step 4: four layouts were sketched in the chat (Timeline, Bands, Mosaic, Split). Ayushman asked for Timeline to be built first.
-- v9.3 (see `git log --oneline`): **Step 5, the Timeline layout, is on the real page** (`OV9`). It is the only layout so far and has no toggle. Ayushman reviews it before anything else is built.
-- Next: his review of Timeline. Then step 6 (the other layouts behind a toggle, a fuller arrival, the download for each) if he asks.
+- `81db641` v9.3: **Step 5, the Timeline layout, is on the real page** (`OV9`). It is the only layout so far and has no toggle.
+- 25 Dec, his review of v9.3: "the page looks too short, the reference Account 360 overview had a full fledged analysis and a long page".
+- v9.4 (see `git log --oneline`): **the Overview is now a long page** (`OV9.deep`). The v9.3 card is its first screen and its one-pager; seven sections of analysis follow it.
+- Step 6 (other layouts behind a toggle) had just been started when he said this, and nothing of it was built. It waits until the long page's content is settled, because every layout would need the same depth.
+- Next: his review of the long page, section by section.
 
 ## Why v9 exists
 
@@ -29,6 +32,7 @@ Ayushman's decisions for v9, same day:
 5. The page is metric-led, not question-led.
 6. Quality first on the model: Claude Fable 5.2 for every step.
 7. **v9 work stays on the Overview tab.** When the first looks changed the other tabs too, Ayushman asked "Why are you working on tabs other than Overview?" and then "Yes only Overview tab". Do not restyle, retune or otherwise change another tab in v9 unless he asks.
+8. **The Overview is a long page with a full analysis, as Account 360's is** (25 Dec, after seeing v9.3). The short card stays as the first screen and as the download. This widens George's "key metrics only" for the page as a whole; the first screen still meets it.
 
 Carried over from v8 unless Ayushman says otherwise: no health score, no AI-written text, the five rule-based alerts, one price measure (net bookings), a company line only where it has a named source, the arrival animation, the one-page download.
 
@@ -46,7 +50,7 @@ Carried over from v8 unless Ayushman says otherwise: no health score, no AI-writ
 2. Agree the metric set. **Done: the picks below.**
 3. Choose the look: two or three lighter looks as colour sets over the file's token sheet, with a slimmer top bar, shown on real pages. Ayushman picks one. **Done: Sky, on the Overview tab only (v9.2).**
 4. Sketch four layouts in the chat with the agreed metrics, each with a different skeleton and its chart forms. **Done: Timeline, Bands, Mosaic, Split. He asked for Timeline first; Bands and Mosaic were the other two suggested.**
-5. Build the first layout on the real page in the chosen look. Ayushman reviews it before the rest. **Built: Timeline (v9.3). Waiting for his review.**
+5. Build the first layout on the real page in the chosen look. Ayushman reviews it before the rest. **Built: Timeline (v9.3). His review asked for a long page; built as v9.4. Waiting for his review of that.**
 6. Build the other layouts behind a toggle; then the arrival animation and the one-page download for each.
 7. Check and hand off: renders for full, sparse and group accounts, a one-page print check, a sweep of the other tabs under the new look, this note brought up to date. Each step is committed separately.
 
@@ -73,6 +77,8 @@ Ayushman: "go with your picks". So every row marked Keep is on the page, row 5 i
 | 15 | Team | Account manager, customer success, systems engineer | 3 names | 57 have a name | Keep |
 | 16 | Alerts | The five rule-based alerts of v8 | 5 | 73 have one or more | Keep |
 | 17 | Company line | One line on who they are, only with a named source | shown | 46 | Keep |
+
+Since v9.4 the long page also shows row 5 (discount by how they buy, as three facts in the Discount section) and row 11 (capacity in use and data reduction, by family, in the Installed base section). The first screen is still the Keep rows only.
 
 Not proposed, from Account 360: Top line delta (it needs a normalized list price, which the workbook does not have), Margin % (no definition), deal and opportunity counts (only 11 accounts' bookings carry an opportunity id), the AI briefing. Competitive losses could be drawn from the `win_loss` sheet; George questioned win-loss at single-account level on 15 Dec, so it is left out unless asked for.
 
@@ -144,6 +150,56 @@ Known gaps:
 - The lifetime value figure for the largest group reads "$1,152M" (the app's own money format has no billions).
 - An account with no bookings in 36 months leaves the chart area nearly empty.
 - Utilisation, data reduction and People (rows 11 and 14) are not on the page, as decided.
+
+## The long page (v9.4, 25 Dec)
+
+Under the summary card and the team row comes a second card, "In detail", with a row of jump links and seven sections in the summary's own order. Each section has a title that opens its tab, one figure, a few facts, and charts or tables to the right.
+
+| Group | Section | What it shows |
+|---|---|---|
+| So far | Bookings | By fiscal year (up to 12 years, stacked by how they buy); the same years as shares; by product line for 36 months with net, share and discount; the five largest bookings |
+| So far | Discount | By quarter as a line, with the account's own 36-month average dashed (not a goal); each booking's discount against its list price on a log scale; facts: the 36 months before, and by how they buy |
+| Ahead | Pipeline | Open value by stage; the six largest open deals with stage, close date (overdue marked), value and competitor; facts: largest deal, share in advanced stages, Commit, past close date |
+| Ahead | Renewals | Contracts due in 12 months by quote status; the next six to renew; facts: no quote started, of those within 90 days, lapsed |
+| What they run | Installed base | One row a family: arrays, raw capacity, capacity in use, data reduction, load, out of support, ending in 6 months, past end of life; support ending by quarter; the five largest sites by capacity |
+| What they run | Adoption | Features in use by feature group with the industry marked; four coverage measures across the fleet (arrays reporting, Evergreen, software in support, SafeMode) |
+| What they run | Support | Cases opened by quarter for eight quarters (Sev 1 and 2 against Sev 3 and 4); open cases by severity; open escalations |
+
+A blue rule with the Today mark parts Discount from Pipeline, as the summary's spine does.
+
+Where it lives:
+
+- `OV9.deep` (true) draws the sections; **`deep: false` gives v9.3's short page** (checked: the same picture, three accounts). `OV9.sections` lists the sections drawn, so one can be dropped by removing its name.
+- `ov9Deep(c)` builds them; `ov9Kit(c)` holds what it shares with `ov9Timeline` (fiscal quarters, formats, the door and figure buttons, the tooltip, the column chart). Each section is built on its own, so one failing (`ov9:deep:<name>` in the error log) does not take the others down.
+- Styles are in the same `<style id="sentinel-v9-overview">` block, from the comment "v9.4 · the long page". The page root gets the class `ov9d`.
+- **Print leaves the sections out**, so the one-pager is as v9.3 (checked: one page on A4 and Letter, eight accounts).
+
+What it takes from Account 360, and what it does not:
+
+- Taken, as information: bookings over the years, the product against subscription mix, discount over time, the pipeline's largest open deals, the fleet by family with utilisation, data reduction, load and the three contract counts.
+- Not taken: its AI-written briefing (no AI text on this page, as before), its 78% goal line, its two price measures (net bookings only), its drawers and filters, its look.
+- Not in Account 360 but on this page: renewals, adoption and support.
+
+Rules it follows, beyond those of the summary:
+
+- "Support ending" places an array by the months of support it has left, the measure the family table and the summary use. The workbook's contract end dates do not always agree with that figure (six of Kentworth's arrays), because the made-up data was built around an earlier "today".
+- Sites are ranked by raw capacity. Deal names drop a leading account name. Largest bookings are named by model.
+- Cases use two tones of one slate (ordered severity), not series colours.
+
+Checked on v9.4 (Chromium, 1440 by 900):
+
+- All 81 accounts open with all seven sections, no script errors, no numbers or headers cut off, nothing drawn outside the card, no "NaN" or "undefined" in the text. Row names shorten with an ellipsis in 34 accounts (site and contract names); the full name is in the hover title.
+- The seven section titles open the right tabs; the seven jump links land their section just under the docked strip; the tab key reaches every one with a focus ring; the new charts' tooltips show.
+- The other tabs are the same picture as v8.12 apart from the page's own moving marks.
+- 1100px and 760px were looked at once: the sections stack; not tuned.
+- Not checked: a screen reader, Safari or Firefox.
+
+Known gaps:
+
+- The page is about 3,600px tall for Kentworth Group (1,900 to 2,700px of it sections, depending on the account).
+- A sparse account shows thin charts (two bookings make two columns and two dots).
+- The sections have no arrival animation.
+- For the sample accounts (`R-`), the renewals table shows array hostnames, as the Renewals tab does. Do not paste those into a chat or a note.
 
 ## What the data check found (24 Dec)
 

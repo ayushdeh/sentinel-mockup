@@ -21223,7 +21223,7 @@ html[data-theme="everpure"][data-v9look] #v9look { display: inline-flex; }   /* 
    that open their tab (.ov9-t); chart titles are too (.ov9-door). Charts are HTML: a slot a quarter (.ov9-col), a bar of at most
    24px with 2px of surface between its parts, a rounded top and a square foot. Text is always in the page's inks; colour is on
    the marks only. ── */
-#panel .ov9-tl, .ov9-tip { --ov9-s1: #006BA2; --ov9-s2: #F47230; --ov9-s3: #00B894; --ov9-s0: #A8B4BD; --ov9-open: #7E94A5; --ov9-over: var(--block, #DB444B); --ov9-ok: #C3CED6; --ov9-warn: var(--warn, #EBB434); }
+#panel .ov9-tl, #panel .ov9-deep, .ov9-tip { --ov9-s1: #006BA2; --ov9-s2: #F47230; --ov9-s3: #00B894; --ov9-s0: #A8B4BD; --ov9-open: #7E94A5; --ov9-over: var(--block, #DB444B); --ov9-ok: #C3CED6; --ov9-warn: var(--warn, #EBB434); --ov9-sevh: #4A6274; --ov9-sevl: #C3CED6; }
 #panel .ov9-tl { --ov9-h: 100px; --ov9-h2: 40px; flex: 1 1 auto; display: flex; flex-direction: column; row-gap: 12px; margin-top: 12px; font-family: var(--font-sans); color: var(--ink); }
 #panel .ovs-card.ov9c { padding-bottom: 20px; }
 #panel .ovs-card.ov9c .ovs-lead { margin-top: 12px; font-size: 20px; line-height: 1.4; letter-spacing: -.01em; }
@@ -21303,6 +21303,82 @@ html[data-theme="everpure"][data-v9look] #v9look { display: inline-flex; }   /* 
 #panel .ov9-mt { position: relative; display: block; height: 8px; margin: 6px 0 3px; border-radius: 4px; background: var(--brand-soft); }
 #panel .ov9-mt i { display: block; height: 100%; border-radius: 4px; background: var(--brand); }
 #panel .ov9-mt s { position: absolute; top: -4px; bottom: -4px; width: 0; border-left: 1.5px dashed var(--ink-2); text-decoration: none; }
+/* ── v9.4 · the long page (OV9.deep): under the summary card, one section a subject. A section is two columns: its title, figure and
+   facts on the left (.ov9-sa), its charts and tables on the right (.ov9-sb, two blocks a row; .w2 takes the row). Sections are parted
+   by hairlines, not boxed; a blue rule with the Today mark parts what has happened from what is coming. ── */
+@media screen { #panel .ovs.bar.ov9d { grid-template-areas: "bar" "card" "who" "deep" "foot" "src"; } }   /* screen only: the print sheet keeps its own rows, without the sections */
+#panel .ovs > .ov9-deep { grid-area: deep; }
+#panel .ov9-deep { --ov9-h: 132px; --ov9-h2: 64px; min-width: 0; margin-top: 4px; padding: 14px 32px 6px; border: 1px solid var(--hair); border-radius: var(--r-card, 14px); background: var(--panel, #fff); font-family: var(--font-sans); color: var(--ink); }
+#panel .ov9-jump { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 24px; padding-bottom: 12px; border-bottom: 1px solid var(--hair-strong); }
+#panel .ov9-jump button { margin: 0; padding: 0; border: 0; border-radius: 3px; background: none; font: 500 13px/1.3 var(--font-sans); letter-spacing: 0; text-transform: none; color: var(--ink-2); cursor: pointer; }
+#panel .ov9-jump button:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--hair-strong); }
+#panel .ov9-jump button:focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; }
+#panel .ov9-gk { margin-top: 16px; }
+#panel .ov9-today { display: flex; align-items: center; column-gap: 12px; margin: 4px -32px 0; padding-top: 0; border-top: 1.5px solid var(--brand); }
+#panel .ov9-today .ov9-now { border-radius: 0 0 10px 0; }
+#panel .ov9-sec { display: grid; grid-template-columns: 208px minmax(0, 1fr); column-gap: 44px; padding: 20px 0 26px; border-top: 1px solid var(--hair); scroll-margin-top: 30px; }
+#panel .ov9-gk + .ov9-sec, #panel .ov9-today + .ov9-sec { padding-top: 12px; border-top: 0; }
+#panel .ov9-sa { display: flex; flex-direction: column; align-items: flex-start; row-gap: 4px; min-width: 0; }
+#panel .ov9-sa .ov9-door { font-size: 17px; letter-spacing: -.01em; }
+#panel .ovs .ov9-sa .ovs-f { margin-top: 10px; font-size: 32px; line-height: 1; letter-spacing: -.02em; }
+#panel .ovs .ov9-sa .ovs-f.nil { font-size: 24px; color: var(--ink-3); }
+#panel .ov9-fx { align-self: stretch; display: flex; flex-direction: column; row-gap: 5px; margin-top: 12px; padding-top: 11px; border-top: 1px solid var(--hair); }
+#panel .ov9-fa { font: 400 12.5px/1.35 var(--font-sans); color: var(--ink-3); }
+#panel .ov9-fa b { font-weight: 600; font-variant-numeric: tabular-nums; color: var(--ink); }
+#panel .ov9-fa.up b { color: var(--good-text); } #panel .ov9-fa.dn b { color: var(--block-text); }
+#panel .ov9-sb { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 44px; align-content: start; align-items: start; min-width: 0; }
+#panel .ov9-sb.a { grid-template-columns: minmax(0, .62fr) minmax(0, 1.38fr); }
+#panel .ov9-sb.one { grid-template-columns: minmax(0, 1fr); max-width: 620px; }
+#panel .ov9-bl { min-width: 0; } #panel .ov9-bl.w2 { grid-column: 1 / -1; }
+#panel .ov9-bl.lgo { margin-top: -16px; } #panel .ov9-bl.lgo .ov9-lg { margin-top: 0; }
+#panel .ov9-bh { margin: 0 0 6px; font: 600 13px/1.3 var(--font-sans); color: var(--ink); }
+#panel .ov9-bh span { margin-left: 10px; font-weight: 400; font-size: 12px; color: var(--ink-3); }
+#panel .ov9-deep .ov9-none { border-bottom: 0; padding: 6px 0 0; }
+#panel .ov9-plot.full { padding-top: 16px; } #panel .ov9-plot.full .ov9-in { height: var(--ov9-h, 132px); }
+#panel .ov9-plot.full .ov9-bar { width: min(24px, 62%); } #panel .ov9-plot.full .ov9-bar i:last-child { border-radius: 0; }
+/* tables: rows on hairlines, numbers to the right in tabular figures */
+#panel .ov9-tb > div { display: grid; grid-template-columns: var(--tpl); column-gap: 14px; align-items: center; min-height: 28px; border-bottom: 1px solid var(--hair); font: 400 12.5px/1.25 var(--font-sans); color: var(--ink-2); }
+#panel .ov9-tb > .h { min-height: 24px; align-items: end; padding-bottom: 5px; border-bottom-color: var(--hair-strong); font-size: 11.5px; color: var(--ink-3); }
+#panel .ov9-tb > .r:last-child { border-bottom: 0; }
+#panel .ov9-tb > .t { font-weight: 600; color: var(--ink); border-top: 1px solid var(--hair-strong); margin-top: -1px; }
+#panel .ov9-tb span[role] { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#panel .ov9-tb .r .k { font-weight: 500; color: var(--ink); } #panel .ov9-tb .r .m { color: var(--ink-3); }
+#panel .ov9-tb .n { text-align: right; font-variant-numeric: tabular-nums; } #panel .ov9-tb .r .n { color: var(--ink); }
+#panel .ov9-tb em { font-style: normal; color: var(--block-text); }
+#panel .ov9-tb .z { font-style: normal; color: var(--hair-strong); }
+#panel .ov9-deep .mk { display: inline-block; width: 12px; margin-right: 4px; font-size: 8.5px; font-style: normal; line-height: 1; text-align: center; vertical-align: 1px; }
+#panel .ov9-deep .mk.x { color: var(--ov9-over); } #panel .ov9-deep .mk.w { color: #C8901B; } #panel .ov9-deep .mk.ok { color: #5E7A8C; } #panel .ov9-deep .mk.p { color: #8FA1AD; }
+#panel .ov9-ib { display: block; height: 8px; }
+#panel .ov9-ib i { display: block; height: 100%; min-width: 2px; border-radius: 0 4px 4px 0; background: var(--ov9-open); }
+#panel .ov9-ib i.x { background: var(--ov9-over); } #panel .ov9-ib i.h { background: var(--ov9-sevh); } #panel .ov9-ib i.l { background: var(--ov9-sevl); }
+#panel .ov9-tb .ov9-mt { margin: 0; } #panel .ov9-mt.n { background: var(--track, #EBEFF1); } #panel .ov9-mt.n i { background: var(--ov9-open); }
+#panel .ov9-deep .ov9-seg { margin: 4px 0 4px; } #panel .ov9-seg .p { background: #A8B4BD; } #panel .ov9-deep .ov9-seg .ok { background: #5E7A8C; }
+/* the line: points are HTML so they stay round and can be hovered; the stroke is an SVG stretched over the same slots */
+#panel .ov9-plot.line .ov9-col { position: relative; }
+#panel .ov9-ln { position: absolute; top: 0; left: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+#panel .ov9-ln polyline { fill: none; stroke: var(--brand); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+#panel .ov9-pt { position: absolute; left: 50%; width: 9px; height: 9px; margin: 0 0 -4.5px -4.5px; border-radius: 50%; background: var(--brand); box-shadow: 0 0 0 2px var(--panel, #fff); }
+#panel .ov9-plot.line .ov9-cap { position: absolute; left: 50%; margin: 0; transform: translateX(-50%); }
+#panel .ov9-plot.line .ov9-col:hover .ov9-pt { transform: scale(1.35); }
+#panel .ov9-ref { position: absolute; left: 40px; right: 0; height: 0; border-top: 1.5px dashed var(--ink-3); pointer-events: none; }
+#panel .ov9-lg i.ln, #panel .ov9-lg i.da { width: 16px; height: 0; border-radius: 0; vertical-align: 3px; border-top: 2px solid var(--brand); }
+#panel .ov9-lg i.da { border-top: 1.5px dashed var(--ink-3); }
+#panel .ov9-sc { position: absolute; top: 0; right: 6px; bottom: 0; left: 46px; }
+#panel .ov9-dot { position: absolute; width: 8px; height: 8px; margin: 0 0 -4px -4px; border-radius: 50%; background: var(--ov9-s0); box-shadow: 0 0 0 1.5px var(--panel, #fff); }
+#panel .ov9-dot.sub { background: var(--ov9-s1); } #panel .ov9-dot.hw { background: var(--ov9-s2); } #panel .ov9-dot.sup { background: var(--ov9-s3); }
+#panel .ov9-dot:hover { z-index: 2; transform: scale(1.5); }
+#panel .ov9-xt { position: relative; height: 14px; margin: 5px 6px 0 46px; }
+#panel .ov9-xt span { position: absolute; top: 0; font: 400 10.5px/1.2 var(--font-sans); color: var(--ink-2); white-space: nowrap; transform: translateX(-50%); }
+#panel .ov9-xt span:first-child { transform: none; } #panel .ov9-xt span:last-child { transform: translateX(-100%); }
+@media screen and (max-width: 1180px) {
+  #panel .ov9-sec { grid-template-columns: minmax(0, 1fr); row-gap: 16px; }
+  #panel .ov9-fx { flex-direction: row; flex-wrap: wrap; column-gap: 22px; }
+}
+@media screen and (max-width: 860px) {
+  #panel .ov9-sb, #panel .ov9-sb.a { grid-template-columns: minmax(0, 1fr); }
+  #panel .ov9-tb { overflow-x: auto; } #panel .ov9-tb > div { min-width: 560px; }
+}
+@media print { #panel .ovs > .ov9-deep { display: none; } }
 /* the charts' tooltip: values lead, names follow; a short stroke keys the series */
 .ov9-tip { position: fixed; z-index: 900; max-width: 300px; padding: 8px 11px 9px; border-radius: 8px; background: var(--plate, #121317); font: 400 12px/1.45 var(--font-sans, 'Archivo', Helvetica, Arial, sans-serif); color: var(--ink-inverse, #FFFFFF); pointer-events: none; }
 .ov9-tip[hidden] { display: none; }
@@ -61581,42 +61657,58 @@ function v9LookApply() { const h = document.documentElement, on = !state.home &&
    Every figure and every chart title opens the tab that holds its working. The charts are HTML, so the print sheet can set their heights.
    Chart colours: three series checked with the dataviz validator on white (#006BA2, #F47230, #00B894; orange and aqua are under 3:1, so
    the legend names them and prints their shares); open money is slate, not a series colour; red and amber are kept for overdue and ending. ── */
-const OV9 = { on: true, lay: 'timeline' };
+const OV9 = { on: true, lay: 'timeline', deep: true, sections: ['bookings', 'discount', 'pipeline', 'renewals', 'base', 'adoption', 'support'] };
 let OV9_TIP = null;
 function ov9TipHide() { if (OV9_TIP) OV9_TIP.hidden = true; }
 function ov9TipShow(target, head, rows) {
   if (!OV9_TIP || !OV9_TIP.isConnected) { OV9_TIP = pl2E('div', 'ov9-tip', null, { role: 'tooltip' }); document.body.append(OV9_TIP); }
   const t = OV9_TIP; t.replaceChildren(pl2E('p', 'h', head), ...rows.map(r => pl2E('p', 'r', [r[0] ? pl2E('i', null, null, { style: 'background:' + r[0] }) : null, pl2E('b', null, r[2]), pl2E('span', null, r[1])])));
   t.hidden = false; t.style.left = '0px'; t.style.top = '0px';
-  const b = (target.querySelector('.ov9-cap') || target.querySelector('.ov9-bar') || target).getBoundingClientRect(), w = t.offsetWidth, h = t.offsetHeight, x = Math.max(8, Math.min(b.left + b.width / 2 - w / 2, (window.innerWidth || w) - w - 8));
+  const b = (target.querySelector('.ov9-cap') || target.querySelector('.ov9-bar') || target.querySelector('.ov9-pt') || target).getBoundingClientRect(), w = t.offsetWidth, h = t.offsetHeight, x = Math.max(8, Math.min(b.left + b.width / 2 - w / 2, (window.innerWidth || w) - w - 8));
   let y = b.top - h - 8; if (y < 8) y = b.bottom + 8;
   t.style.left = Math.round(x) + 'px'; t.style.top = Math.round(y) + 'px';
 }
-function ov9Timeline(c) {
-  const { A, T0, M, E, go, fm, figE } = c, num = v => Number(v) || 0, sum = (xs, f) => xs.reduce((t, x) => t + f(x), 0);
+/* what the summary and the sections under it share: fiscal quarters, formats, the door and figure buttons, the tooltip, and the column chart */
+function ov9Kit(c) {
+  const { T0, E, go, fm, figE } = c, num = v => Number(v) || 0, sum = (xs, f) => xs.reduce((t, x) => t + f(x), 0);
   const fyOf = d => { const x = new Date(d); return x.getMonth() + 1 >= 2 ? x.getFullYear() + 1 : x.getFullYear(); }, qiOf = d => { const x = new Date(d); return Math.floor(((x.getMonth() + 1 - 2 + 12) % 12) / 3); };
   const qLab = (fy, qi) => 'FY' + String(fy).slice(2) + ' Q' + (qi + 1), qOf = d => qLab(fyOf(d), qiOf(d));
   const step = k => { let q = qiOf(T0) + k, f = fyOf(T0); while (q < 0) { q += 4; f--; } while (q > 3) { q -= 4; f++; } return { fy: f, qi: q, lab: qLab(f, q) }; };
   const back = m => { const d = new Date(T0); d.setMonth(d.getMonth() - m); return d.getTime(); };
-  const pc = x => String(+(Math.round(x * 10) / 10).toFixed(1)) + '%';
+  const pc = x => String(+(Math.round(x * 10) / 10).toFixed(1)) + '%', yes = v => v === true || v === 1 || /^(true|yes|1)$/i.test(String(v));
+  const capF = tb => tb >= 9950 ? `${fmtNum(Math.round(tb / 1000))} PB` : tb >= 1000 ? `${+(tb / 1000).toFixed(1)} PB` : `${Math.round(tb)} TB`;
   const tip = (el, head, rows) => { el.addEventListener('pointerenter', () => ov9TipShow(el, head, rows)); el.addEventListener('pointerleave', ov9TipHide); return el; };
   const door = (label, to) => E('button', 'ov9-door', label, { type: 'button', onclick: go(to[0], to[1]), 'aria-label': `${label}. Opens ${to[2]}.` });
   const fig = txt => { const f = figE(txt); if (!/\d/.test(f.textContent)) f.classList.add('nil'); return f; }, say = f => f.textContent.replace(/(\d)([a-z])/g, '$1 $2');
   const tile = (label, to, f, det, tone, extra) => E('button', 'ov9-t' + (extra && extra.hero ? ' hero' : ''), [E('span', 'ov9-lb', label), f, det ? E('span', 'ov9-td' + (tone ? ' ' + tone : ''), det) : null, extra && extra.det2 ? E('span', 'ov9-td' + (extra.tone2 ? ' ' + extra.tone2 : ''), extra.det2) : null],
     { type: 'button', onclick: go(to[0], to[1]), 'aria-label': `${label}: ${say(f)}${det ? ', ' + det : ''}${extra && extra.det2 ? ', ' + extra.det2 : ''}. Opens ${to[2]}.` });
+  /* how they buy: three series and a grey for the rest. The colour follows the series wherever it is drawn */
+  const SER = [['sub', 'Subscription', 'var(--ov9-s1)'], ['hw', 'Hardware', 'var(--ov9-s2)'], ['sup', 'Support renewals', 'var(--ov9-s3)'], ['oth', 'Other', 'var(--ov9-s0)']];
+  const cls = b => /^Subscription/.test(b.motion || '') ? 'sub' : b.motion === 'Hardware' ? 'hw' : b.motion === 'Support renewal' ? 'sup' : 'oth';
+  /* the change on the window before; a swing past 300% is written as a multiple */
+  const chgOn = (cur, pri, n) => { const ch = pri > 0 ? (cur / pri - 1) * 100 : null; return !n ? ['no bookings', ''] : ch == null ? ['prior 36 months: none', ''] : Math.abs(ch) < 0.5 ? ['level on prior 36 months', '']
+    : ch > 300 ? [`${Math.round(cur / pri)}× the prior 36 months`, 'up'] : [`${ch > 0 ? '▲' : '▼'} ${Math.abs(Math.round(ch))}% on prior 36 months`, ch > 0 ? 'up' : 'dn']; };
+  /* columns: one slot each, the bar 24px at most, 2px of surface between its parts, a rounded top and a square foot */
+  const nice = (mx, int) => { if (!(mx > 0)) return { top: 1, ticks: [] }; const p = Math.pow(10, Math.floor(Math.log10(mx))), st = (int && p <= 1 ? [1, 2, 5, 10] : [1, 2, 2.5, 5, 10]).map(m => m * p).find(s => mx / s <= 3) || p * 10, top = Math.ceil(mx / st - 1e-9) * st; return { top, ticks: [...Array(Math.max(1, Math.round(top / st)))].map((_, i) => (i + 1) * st) }; };
+  const cols = (S, grid, o) => { o = o || {}; const mx = Math.max(0, ...S.map(s => s.tot)), sc = o.top ? { top: o.top, ticks: [] } : grid ? nice(mx, o.int) : { top: mx || 1, ticks: [] };
+    return E('div', 'ov9-plot' + (grid ? ' grid' : '') + (o.cls ? ' ' + o.cls : ''), E('div', 'ov9-in', [...sc.ticks.map(t => E('span', 'ov9-gl', E('i', null, (o.fmt || fm)(t)), { style: `bottom:${t / sc.top * 100}%` })),
+      E('div', 'ov9-cols', S.map(s => { const pos = (s.segs || []).filter(g => g[1] > 0), h = s.tot > 0 ? Math.max(2, s.tot / sc.top * 100) : 0;
+        const col = E('div', 'ov9-col' + (s.cls ? ' ' + s.cls : ''), [s.cap ? E('span', 'ov9-cap', s.cap) : null, h ? E('span', 'ov9-bar', pos.map(g => E('i', null, null, { style: `flex:${g[1]} 1 0;background:${g[0]}` })), { style: `height:${h}%` }) : null]);
+        return s.tipHead ? tip(col, s.tipHead, s.tipRows) : col; }))])); };
+  const xrow = (S, grid, lab2) => E('div', 'ov9-x' + (grid ? ' grid' : ''), S.map((s, i) => E('span', null, [E('b', null, s.qi == null ? s.lab : 'Q' + (s.qi + 1)), E('i', null, lab2(s, i))])));
+  return { num, sum, fyOf, qiOf, qLab, qOf, step, back, pc, yes, capF, tip, door, fig, say, tile, SER, cls, chgOn, nice, cols, xrow };
+}
+function ov9Timeline(c) {
+  const { A, T0, M, E, go, fm } = c, { num, sum, qOf, step, back, pc, yes, capF, door, fig, tile, SER, cls, chgOn, cols, xrow } = ov9Kit(c);
 
   /* bought: the last 36 months, the Bookings tab's own window */
   const bk = forAccount('bookings', A).filter(b => b.date && Date.parse(b.date) <= T0), inW = (b, a, z) => { const t = Date.parse(b.date); return t > back(a) && t <= back(z); };
   const W = bk.filter(b => inW(b, 36, 0)), w36 = sum(W, b => num(b.net_bookings)), p36 = sum(bk.filter(b => inW(b, 72, 36)), b => num(b.net_bookings));
-  const SER = [['sub', 'Subscription', 'var(--ov9-s1)'], ['hw', 'Hardware', 'var(--ov9-s2)'], ['sup', 'Support renewals', 'var(--ov9-s3)'], ['oth', 'Other', 'var(--ov9-s0)']];
-  const cls = b => /^Subscription/.test(b.motion || '') ? 'sub' : b.motion === 'Hardware' ? 'hw' : b.motion === 'Support renewal' ? 'sup' : 'oth';
   const H = [...Array(13)].map((_, i) => Object.assign(step(i - 12), { v: { sub: 0, hw: 0, sup: 0, oth: 0 }, tot: 0, n: 0 })), hBy = Object.fromEntries(H.map(s => [s.lab, s]));
   W.forEach(b => { const s = hBy[b.fq] || hBy[qOf(b.date)]; if (!s) return; const v = num(b.net_bookings); s.v[cls(b)] += v; s.tot += v; s.n++; });
   const mixT = {}; SER.forEach(([k]) => { mixT[k] = Math.max(0, sum(H, s => s.v[k])); }); const mixAll = sum(SER, ([k]) => mixT[k]);
   const lr = W.filter(b => num(b.list_price) > 0), lsum = sum(lr, b => num(b.list_price)), disc = lsum > 0 ? (1 - sum(lr, b => num(b.net_bookings)) / lsum) * 100 : null;
-  const chg = p36 > 0 ? (w36 / p36 - 1) * 100 : null;
-  const chgT = !W.length ? ['no bookings', ''] : chg == null ? ['prior 36 months: none', ''] : Math.abs(chg) < 0.5 ? ['level on prior 36 months', '']
-    : chg > 300 ? [`${Math.round(w36 / p36)}× the prior 36 months`, 'up'] : [`${chg > 0 ? '▲' : '▼'} ${Math.abs(Math.round(chg))}% on prior 36 months`, chg > 0 ? 'up' : 'dn'];
+  const chgT = chgOn(w36, p36, W.length);
 
   /* coming: open deals by close date and renewals by end date, on one row of quarters. Overdue first, then this quarter and the next three, then Later */
   const F = [{ lab: 'Overdue', od: true }].concat([0, 1, 2, 3].map(k => step(k)), [{ lab: 'Later', lt: true }]);
@@ -61624,23 +61716,14 @@ function ov9Timeline(c) {
   const op = c.op || [], due = c.due || [], lap = c.lap || [], PL = lane(op, o => Date.parse(o.close_date) || 0), RN = lane(lap.concat(due), r => r.t || 0);
 
   /* running: the systems on record */
-  const sy = forAccount('systems', A).filter(s => s.active !== false && s.active !== 0 && String(s.active).toLowerCase() !== 'false'), yes = v => v === true || v === 1 || /^(true|yes|1)$/i.test(String(v));
-  const tb = sum(sy, s => num(s.raw_tb)), cap = tb >= 9950 ? `${fmtNum(Math.round(tb / 1000))} PB` : tb >= 1000 ? `${+(tb / 1000).toFixed(1)} PB` : `${Math.round(tb)} TB`;
+  const sy = forAccount('systems', A).filter(s => s.active !== false && s.active !== 0 && String(s.active).toLowerCase() !== 'false');
+  const tb = sum(sy, s => num(s.raw_tb)), cap = capF(tb);
   const mo = s => s.support_months_left == null || s.support_months_left === '' || isNaN(Number(s.support_months_left)) ? null : Number(s.support_months_left);
   const oos = sy.filter(s => yes(s.out_of_support)).length, le6 = sy.filter(s => !yes(s.out_of_support) && mo(s) != null && mo(s) <= 6).length, okN = sy.filter(s => !yes(s.out_of_support) && mo(s) != null && mo(s) > 6).length, unk = sy.length - oos - le6 - okN, eol = sy.filter(s => yes(s.eol_exposed)).length;
   const fam = {}; sy.forEach(s => { const k0 = String(s.array_family || s.family || 'Other'), k = /^others?$/i.test(k0) ? 'Other' : k0; fam[k] = (fam[k] || 0) + 1; });
   const famR = Object.entries(fam).filter(x => x[0] !== 'Other').sort((a, b) => b[1] - a[1]), famTop = famR.slice(0, 4), famOther = (fam.Other || 0) + sum(famR.slice(4), x => x[1]);
   if (famOther) famTop.push(['Other', famOther]);
   const fa = (c.HF || {}).featadopt || {}, gotFa = !!(fa.fig && !/^(no data|too few)/i.test(fa.fig)), ind = /^industry\s+(\S+)$/.exec(fa.ac || '');
-
-  /* columns: one slot a quarter, the bar 24px at most, 2px of surface between its parts, a rounded top and a square foot */
-  const nice = mx => { if (!(mx > 0)) return { top: 1, ticks: [] }; const p = Math.pow(10, Math.floor(Math.log10(mx))), st = [1, 2, 2.5, 5, 10].map(m => m * p).find(s => mx / s <= 3) || p * 10, top = Math.ceil(mx / st - 1e-9) * st; return { top, ticks: [...Array(Math.max(1, Math.round(top / st)))].map((_, i) => (i + 1) * st) }; };
-  const cols = (S, grid) => { const mx = Math.max(0, ...S.map(s => s.tot)), sc = grid ? nice(mx) : { top: mx || 1, ticks: [] };
-    return E('div', 'ov9-plot' + (grid ? ' grid' : ''), E('div', 'ov9-in', [...sc.ticks.map(t => E('span', 'ov9-gl', E('i', null, fm(t)), { style: `bottom:${t / sc.top * 100}%` })),
-      E('div', 'ov9-cols', S.map(s => { const pos = (s.segs || []).filter(g => g[1] > 0), h = s.tot > 0 ? Math.max(2, s.tot / sc.top * 100) : 0;
-        const col = E('div', 'ov9-col' + (s.cls ? ' ' + s.cls : ''), [s.cap ? E('span', 'ov9-cap', s.cap) : null, h ? E('span', 'ov9-bar', pos.map(g => E('i', null, null, { style: `flex:${g[1]} 1 0;background:${g[0]}` })), { style: `height:${h}%` }) : null]);
-        return s.tipHead ? tip(col, s.tipHead, s.tipRows) : col; }))])); };
-  const xrow = (S, grid, lab2) => E('div', 'ov9-x' + (grid ? ' grid' : ''), S.map((s, i) => E('span', null, [E('b', null, s.qi == null ? s.lab : 'Q' + (s.qi + 1)), E('i', null, lab2(s, i))])));
 
   /* the history: each quarter's bookings by how they buy; the peak and the latest quarter carry their totals */
   const peak = H.reduce((a, s) => s.tot > a.tot ? s : a, H[0]), last = H.slice().reverse().find(s => s.tot > 0);
@@ -61690,6 +61773,186 @@ function ov9Timeline(c) {
     tile('Installed base', ['install-base', 'Fleet', 'Install base'], fig(c.ib.v), sy.length ? `${cap} raw` : c.ib.sub, null, sy.length ? { det2: c.ib.sub } : null), famEl, csEl, adEl,
     tile('Support', ['service', 'Cases', 'Service'], fig(c.sv.v), [M.esc ? _pl(M.esc, 'escalation') : 'no escalations', M.sev1 ? `${M.sev1} Sev 1` : null, M.sev2 ? `${M.sev2} Sev 2` : null].filter(Boolean).join(' · '), null, { det2: svD, tone2: c.sv.tone })])]);
   return E('div', 'ov9-tl', [E('div', 'ov9-sp', [so, ah]), base]);
+}
+/* ── Sentinel v9.4 (25 Dec 2026) · the Overview as a long page (OV9.deep). Ayushman, on seeing v9.3: "the page looks too short, the reference
+   Account 360 overview had a full fledged analysis and a long page". The summary card stays as the first screen and as the one-pager.
+   Under it the page goes on in the summary's own order, one section a subject, each with its figure, a few facts and its charts or tables:
+     · So far: Bookings (by fiscal year, the mix by fiscal year, by product line, the largest bookings) and Discount (by quarter against the
+       36-month average, and each booking's discount against its list price).
+     · Ahead, past a rule that marks today: Pipeline (by stage, the largest open deals) and Renewals (by quote status, the next to renew).
+     · What they run: Installed base (by family with capacity in use, data reduction, load and contract status; support ending by quarter;
+       the largest sites), Adoption (by feature group against the industry) and Support (cases opened by quarter, open cases by severity,
+       open escalations).
+   Account 360 is the source for what is covered, not for how it is drawn, and its AI-written briefing is not carried over (no AI text on
+   this page). No goal line on discount. Every section title opens the tab that holds its working. OV9.deep = false gives the short page
+   of v9.3; OV9.sections lists the sections drawn, in order of the page. Print leaves the sections out, so the one-pager is unchanged. ── */
+function ov9Deep(c) {
+  const { A, T0, M, E, fm } = c, { num, sum, fyOf, qOf, step, back, pc, yes, capF, tip, door, fig, SER, cls, chgOn, cols, xrow } = ov9Kit(c), HF = c.HF || {}, DAY = 864e5;
+  const want = k => !OV9.sections || OV9.sections.includes(k), hf = k => { const x = HF[k]; return x && x.fig && !/^(no data|too few|—|-)/i.test(x.fig) ? x : null; };
+  const net = b => num(b.net_bookings), share = (v, t) => t > 0 ? (Math.round(v / t * 100) || (v > 0 ? '<1' : 0)) + '%' : '—', dt = d => c.dSy(typeof d === 'number' ? d : Date.parse(d));
+  const fact = (v, label, tone) => v == null || v === '' ? null : E('span', 'ov9-fa' + (tone ? ' ' + tone : ''), [E('b', null, String(v)), ' ' + label]);
+  const lead = (str, tone) => { const m = /^([▲▼]?\s*[\d.,]+%?)\s+(.*)$/.exec(String(str || '')); return m ? fact(m[1], m[2], tone) : null; };
+  const none = msg => E('p', 'ov9-none', msg);
+  const block = (title, sub, kids, wide) => E('div', 'ov9-bl' + (wide ? ' w2' : ''), [E('p', 'ov9-bh', [title, sub ? E('span', null, sub) : null])].concat(kids));
+  const sec = (id, title, to, f, flab, ftone, facts, blocks, lay) => { const fx = facts.filter(Boolean);
+    return E('section', 'ov9-sec', [E('div', 'ov9-sa', [door(title, to), f, flab ? E('span', 'ov9-td' + (ftone ? ' ' + ftone : ''), flab) : null, fx.length ? E('div', 'ov9-fx', fx) : null]),
+      E('div', 'ov9-sb' + (lay ? ' ' + lay : ''), blocks.filter(Boolean))], { id: 'ov9-' + id, 'aria-label': title }); };
+  const cell = (h, x, role) => E('span', h[1] || null, x, { role, title: typeof x === 'string' && x.length > 14 ? x : null });
+  const tbl = (tpl, head, rows, total) => E('div', 'ov9-tb', [E('div', 'h', head.map(h => cell(h, h[0], 'columnheader')), { role: 'row' })]
+    .concat(rows.map(r => E('div', 'r', r.map((x, i) => cell(head[i], x, 'cell')), { role: 'row' })), total ? [E('div', 'r t', total.map((x, i) => cell(head[i], x, 'cell')), { role: 'row' })] : []), { style: `--tpl:${tpl}`, role: 'table' });
+  const ib = (v, mx, k) => E('span', 'ov9-ib', v > 0 && mx > 0 ? E('i', k || null, null, { style: `width:${v / mx * 100}%` }) : null);
+  const mk = (k, ch, n) => n > 0 ? [E('i', 'mk ' + k, ch), fmtNum(n)] : E('i', 'z', '0');
+  const meter = (p, t, k) => E('span', 'ov9-mt' + (k ? ' ' + k : ''), [E('i', null, null, { style: `width:${Math.max(0, Math.min(100, p))}%` }), t != null && !isNaN(t) ? E('s', null, null, { style: `left:${Math.max(0, Math.min(100, t))}%` }) : null]);
+  const lg = keys => E('div', 'ov9-lg', keys.map(k => E('span', null, [E('i', k[2] || null, null, { style: k[1] ? 'background:' + k[1] : null }), k[0]])));
+  const safe = (k, f) => { if (!want(k)) return null; try { return f(); } catch (e) { c360Err(e, 'ov9:deep:' + k); return null; } };
+  const qx = (s, i, n) => i === n - 1 ? 'to date' : (i === 0 || s.qi === 0) ? 'FY' + String(s.fy).slice(2) : '';
+
+  /* bookings: the 36 months of the Bookings tab, the 36 before, and the same 13 quarter slots as the summary */
+  const bk = forAccount('bookings', A).filter(b => b.date && Date.parse(b.date) <= T0), inW = (b, a, z) => { const t = Date.parse(b.date); return t > back(a) && t <= back(z); };
+  const W = bk.filter(b => inW(b, 36, 0)), P = bk.filter(b => inW(b, 72, 36)), w36 = sum(W, net), hasL = b => num(b.list_price) > 0;
+  const dOf = rows => { const r = rows.filter(hasL), l = sum(r, b => num(b.list_price)); return l > 0 ? (1 - sum(r, net) / l) * 100 : null; }, disc = dOf(W), discP = dOf(P);
+  const Hq = [...Array(13)].map((_, i) => Object.assign(step(i - 12), { tot: 0, n: 0, list: 0, nl: 0, nb: 0 })), hBy = Object.fromEntries(Hq.map(s => [s.lab, s]));
+  W.forEach(b => { const s = hBy[b.fq] || hBy[qOf(b.date)]; if (!s) return; s.tot += net(b); s.n++; if (hasL(b)) { s.list += num(b.list_price); s.nl += net(b); s.nb++; } });
+  const serLg = used => lg(SER.filter(([k]) => used[k]).map(([k, nm, col]) => [nm, col]));
+
+  const bookings = () => { if (!bk.length) return sec('bookings', 'Bookings', ['revenue', 'Bookings', 'Bookings'], fig('None'), 'no bookings on record', '', [], [none('No bookings on record')], 'one');
+    const fyNow = fyOf(T0), yOf = b => num(b.fy) > 1900 ? num(b.fy) : fyOf(b.date), fyA = Math.max(Math.min(...bk.map(yOf)), fyNow - 11), FY = [], used = {};
+    for (let y = fyA; y <= fyNow; y++) FY.push({ fy: y, lab: 'FY' + String(y).slice(2), v: { sub: 0, hw: 0, sup: 0, oth: 0 }, tot: 0, n: 0 });
+    bk.forEach(b => { const s = FY[yOf(b) - fyA]; if (!s) return; const v = net(b), k = cls(b); s.v[k] += v; s.tot += v; s.n++; if (v > 0) used[k] = 1; });
+    const pk = FY.reduce((a, s) => s.tot > a.tot ? s : a, FY[0]), la = FY.slice().reverse().find(s => s.tot > 0);
+    FY.forEach(s => { s.segs = SER.map(([k, nm, col]) => [col, s.v[k], nm]); s.cap = s.tot > 0 && (s === pk || s === la) ? fm(s.tot) : null;
+      if (s.n) { s.tipHead = `${s.lab}${s.fy === fyNow ? ' to date' : ''} · ${fm(s.tot)}`; s.tipRows = SER.filter(([k]) => s.v[k] !== 0).map(([k, nm, col]) => [col, nm, fm(s.v[k])]).concat([[null, '', _pl(s.n, 'booking')]]); } });
+    const MX = FY.map(s => { const pos = SER.map(([k, nm, col]) => [col, Math.max(0, s.v[k]), nm]), t = sum(pos, g => g[1]);
+      return { fy: s.fy, lab: s.lab, tot: t > 0 ? 1 : 0, segs: pos, tipHead: t > 0 ? `${s.lab}${s.fy === fyNow ? ' to date' : ''} · share of ${fm(t)}` : null, tipRows: t > 0 ? pos.filter(g => g[1] > 0).map(g => [g[0], g[2], share(g[1], t)]) : null }; });
+    const fyL = s => s.fy === fyNow ? 'to date' : '';
+    const grp = (rows, kf) => { const m = new Map(); rows.forEach(r => { const k = String(kf(r) || 'Not recorded'); let g = m.get(k); if (!g) m.set(k, g = { k, rows: [], net: 0 }); g.rows.push(r); g.net += net(r); }); return [...m.values()].sort((a, b) => b.net - a.net); };
+    const PLs = grp(W, b => b.product_line), plTop = PLs.slice(0, 6); if (PLs.length > 6) { const rest = PLs.slice(6); plTop.push({ k: `${rest.length} more`, rows: rest.flatMap(g => g.rows), net: sum(rest, g => g.net) }); }
+    const plMax = Math.max(0, ...plTop.map(g => g.net)), big = W.slice().sort((a, b) => net(b) - net(a)).slice(0, 5), pq = Hq.reduce((a, s) => s.tot > a.tot ? s : a, Hq[0]);
+    const ct = chgOn(w36, sum(P, net), W.length), ch12 = M.bk && M.bk.pri > 0 ? (M.bk.cur / M.bk.pri - 1) * 100 : null;
+    return sec('bookings', 'Bookings', ['revenue', 'Bookings', 'Bookings'], fig(W.length ? fm(w36) : 'None'), W.length ? 'last 36 months' : 'in the last 36 months', '',
+      [W.length ? fact(ct[0].replace(/ on prior 36 months$/, ''), /on prior 36 months$/.test(ct[0]) ? 'on the prior 36 months' : '', ct[1]) : null,
+       ch12 != null && Math.abs(ch12) >= 0.5 ? fact(`${ch12 > 0 ? '▲' : '▼'} ${Math.abs(Math.round(ch12))}%`, 'last 12 months on the 12 before', ch12 > 0 ? 'up' : 'dn') : null,
+       W.length ? fact(fmtNum(W.length), W.length === 1 ? 'booking' : 'bookings') : null, pq.tot > 0 ? fact(fm(pq.tot), `in ${pq.lab}, the largest quarter`) : null,
+       fact(fm(M.pv || sum(bk, net)), c.since && c.since.since ? `lifetime, since ${c.mY(c.since.since)}` : 'lifetime')],
+      [block('By fiscal year', 'net bookings, by how they buy', [cols(FY, true), xrow(FY, true, fyL)]),
+       block('How they buy', 'share of each fiscal year', [cols(MX, false, { top: 1, cls: 'full' }), xrow(MX, false, fyL)]),
+       E('div', 'ov9-bl w2 lgo', serLg(used)),
+       block('By product line', 'last 36 months', W.length ? [tbl('minmax(0, 1.1fr) minmax(48px, 1fr) 58px 46px 64px', [['Product line', 'k'], ['', null], ['Net', 'n'], ['Share', 'n'], ['Discount', 'n']],
+         plTop.map(g => { const d = dOf(g.rows); return [g.k, ib(g.net, plMax), fm(g.net), share(g.net, w36), d == null ? '—' : pc(d)]; }))] : [none('No bookings in the last 36 months')]),
+       block('Largest bookings', 'last 36 months', W.length ? [tbl('68px minmax(0, .8fr) minmax(0, 1.2fr) 54px 60px', [['Booked', 'm'], ['What', 'k'], ['How', null], ['Net', 'n'], ['Discount', 'n']],
+         big.map(b => [c.mY(b.date), String(b.model || b.product_line || '—'), String(b.motion || '—'), fm(net(b)), hasL(b) ? pc((1 - net(b) / num(b.list_price)) * 100) : '—']))] : [none('No bookings in the last 36 months')])]); };
+
+  /* discount: 1 less net over list, by quarter and booking by booking. The dashed line is this account's own 36-month average, not a goal */
+  const discount = () => { const to = ['deals', 'Pricing', 'Deals'], Q = Hq.map(s => Object.assign({}, s, { d: s.list > 0 ? (1 - s.nl / s.list) * 100 : null })), vals = Q.filter(s => s.d != null).map(s => s.d);
+    if (disc == null || !vals.length) return sec('discount', 'Discount', to, fig('—'), 'no list price on record, last 36 months', '', [discP != null ? fact(pc(discP), 'in the 36 months before') : null], [none('No list price on the bookings of the last 36 months')], 'one');
+    const rng = (xs, pad) => { const a = Math.min(...xs), b = Math.max(...xs), st = b - a <= 12 ? 5 : b - a <= 32 ? 10 : 20, lo = Math.floor((a - pad) / st) * st, hi = Math.max(lo + st, Math.ceil((b + pad) / st) * st), ticks = []; for (let t = lo; t <= hi + 1e-9; t += st) ticks.push(t); return { lo, hi, ticks, y: v => (Math.max(lo, Math.min(hi, v)) - lo) / (hi - lo) * 100 }; };
+    const gl = R => R.ticks.map(t => E('span', 'ov9-gl', E('i', null, t + '%'), { style: `bottom:${R.y(t)}%` }));
+    const R = rng(vals.concat([disc]), 1), n = Q.length, svg = pl2S('svg', { class: 'ov9-ln', viewBox: '0 0 100 100', preserveAspectRatio: 'none', 'aria-hidden': 'true' });
+    let run = []; const flush = () => { if (run.length > 1) svg.append(pl2S('polyline', { points: run.map(p => p[0].toFixed(2) + ',' + p[1].toFixed(2)).join(' '), 'vector-effect': 'non-scaling-stroke' })); run = []; };
+    Q.forEach((s, i) => { if (s.d != null) run.push([(i + .5) / n * 100, 100 - R.y(s.d)]); else flush(); }); flush();
+    const hiS = Q.reduce((a, s) => s.d != null && (!a || s.d > a.d) ? s : a, null), laS = Q.slice().reverse().find(s => s.d != null);
+    const lineEl = E('div', 'ov9-plot grid line', E('div', 'ov9-in', gl(R).concat([E('span', 'ov9-ref', null, { style: `bottom:${R.y(disc)}%` }),
+      E('div', 'ov9-cols', [svg].concat(Q.map(s => { if (s.d == null) return E('div', 'ov9-col');
+        return tip(E('div', 'ov9-col', [s === hiS || s === laS ? E('span', 'ov9-cap', pc(s.d), { style: `bottom:calc(${R.y(s.d)}% + 9px)` }) : null, E('span', 'ov9-pt', null, { style: `bottom:${R.y(s.d)}%` })]),
+          `${s.lab} · ${pc(s.d)} off list`, [[null, 'list', fm(s.list)], [null, 'net', fm(s.nl)], [null, '', _pl(s.nb, 'booking')]]); })))])));
+    /* each booking: list price along a log scale (deal sizes run over several powers of ten), discount up the side */
+    const dB = b => (1 - net(b) / num(b.list_price)) * 100, sp = W.filter(hasL).sort((a, b) => num(b.list_price) - num(a.list_price)).slice(-400).reverse(), used = {};
+    const lx = v => Math.log10(Math.max(1, v)), ls = sp.map(b => num(b.list_price)), mn = Math.min(...ls), mxl = Math.max(...ls), st125 = []; for (let k = 0; k <= 12; k++) [1, 2, 5].forEach(m => st125.push(m * Math.pow(10, k)));
+    const a0 = st125.filter(v => v <= mn).pop() || 1, a1 = st125.find(v => v >= mxl && v > a0) || a0 * 10, xP = v => (lx(v) - lx(a0)) / (lx(a1) - lx(a0)) * 100;
+    const R2 = rng(sp.map(dB), 2), xt = st125.filter(v => v >= a0 && v <= a1).map(v => E('span', null, fm(v), { style: `left:${xP(v)}%` }));
+    const scat = E('div', 'ov9-plot grid', E('div', 'ov9-in', gl(R2).concat([E('div', 'ov9-sc', sp.map(b => { const k = cls(b); used[k] = 1;
+      return tip(E('span', 'ov9-dot ' + k, null, { style: `left:${xP(num(b.list_price))}%;bottom:${R2.y(dB(b))}%` }), `${c.mY(b.date)} · ${pc(dB(b))} off list`, [[null, 'list', fm(num(b.list_price))], [null, 'net', fm(net(b))], [null, '', [b.model, b.motion].filter(Boolean).join(' · ')]]); }))])));
+    const byT = SER.map(([k, nm]) => { const d = dOf(W.filter(b => cls(b) === k)); return d == null ? null : fact(pc(d), nm.toLowerCase()); });
+    return sec('discount', 'Discount', to, fig(pc(disc)), 'off list, last 36 months', '', [discP != null ? fact(pc(discP), 'in the 36 months before') : null].concat(byT),
+      [block('By quarter', 'net against list', [lineEl, xrow(Q, true, (s, i) => qx(s, i, n)), lg([['Each quarter', null, 'ln'], [`36-month average ${pc(disc)}`, null, 'da']])]),
+       block('Against list price', 'each booking, last 36 months', [scat, E('div', 'ov9-xt', xt), serLg(used)])]); };
+
+  /* pipeline: the open deals the summary counts */
+  const pipeline = () => { const to = ['deals', 'Pipeline', 'Deals'], op = c.op || [], opV = sum(op, o => num(o.value));
+    if (!op.length) return sec('pipeline', 'Pipeline', to, fig('None'), 'no open deals', '', [], [none('No open deals')], 'one');
+    const stN = s => { const m = /^(\d+)\.\s*(.*)$/.exec(String(s || '')); return m ? [Number(m[1]), m[2]] : [99, String(s || 'Not recorded')]; }, sg = new Map();
+    op.forEach(o => { const [ord, nm] = stN(o.stage); let g = sg.get(nm); if (!g) sg.set(nm, g = { nm, ord, v: 0, n: 0 }); g.v += num(o.value); g.n++; });
+    const SG = [...sg.values()].sort((a, b) => a.ord - b.ord), sgMax = Math.max(0, ...SG.map(g => g.v)), late = op.filter(o => Date.parse(o.close_date) < T0), top = op.slice().sort((a, b) => num(b.value) - num(a.value)).slice(0, 6), tMax = Math.max(0, ...top.map(o => num(o.value)));
+    const commit = sum(op.filter(o => /commit/i.test(String(o.forecast_category || ''))), o => num(o.value));
+    return sec('pipeline', 'Pipeline', to, fig(fm(opV)), `open, in ${_pl(op.length, 'deal')}`, '',
+      [fact(fm(Math.max(...op.map(o => num(o.value)))), 'the largest deal'), M.adv && M.adv.tot > 0 ? fact(share(M.adv.advV, M.adv.tot), 'in advanced stages') : null, commit > 0 ? fact(fm(commit), 'in Commit') : null,
+       late.length ? fact(fm(sum(late, o => num(o.value))), `past ${late.length === 1 ? 'its' : 'their'} close date`, 'dn') : null],
+      [block('By stage', 'open value', [tbl('92px minmax(28px, 1fr) 52px 38px', [['Stage', 'k'], ['', null], ['Value', 'n'], ['Deals', 'n']], SG.map(g => [g.nm, ib(g.v, sgMax), fm(g.v), fmtNum(g.n)]))]),
+       block('Largest open deals', op.length > top.length ? `${top.length} of ${op.length}` : null, [tbl('minmax(0, 1.5fr) 92px 148px minmax(32px, .5fr) 54px 62px', [['Deal', 'k'], ['Stage', null], ['Closes', null], ['', null], ['Value', 'n'], ['Against', 'm']],
+         top.map(o => { const t = Date.parse(o.close_date), od = t < T0; return [String(o.name || o.id || '—').replace(/^[^—–]{2,48}\s[—–]\s+/, ''), stN(o.stage)[1], od ? [E('i', 'mk x', '■'), dt(t), E('em', null, ' overdue')] : (t ? dt(t) : '—'), ib(num(o.value), tMax, od ? 'x' : null), fm(num(o.value)), String(o.competitor || '—')]; }))])], 'a'); };
+
+  /* renewals: what is due in 12 months, by how far its quote has got */
+  const renewals = () => { const to = ['revenue', 'Renewals', 'Renewals'], due = c.due || [], lap = c.lap || [], nq = c.nq || [], dueV = sum(due, r => num(r.value));
+    const facts = [lap.length ? fact(fm(sum(lap, r => num(r.value))), `lapsed, in ${_pl(lap.length, 'contract')}`, 'dn') : null];
+    if (!due.length) return sec('renewals', 'Renewals', to, fig('None'), 'nothing due in 12 months', '', facts, [none('Nothing due in the next 12 months')], 'one');
+    const kOf = s => /not started/i.test(s) ? ['w', '▲'] : /deliver|accept|renewed|won|booked|closed/i.test(s) ? ['ok', '●'] : ['p', '◆'], sm = new Map();
+    due.forEach(r => { const s = String(r.status || 'Not recorded'); let g = sm.get(s); if (!g) sm.set(s, g = { s, n: 0, v: 0, k: kOf(s) }); g.n++; g.v += num(r.value); });
+    const ord = { w: 0, p: 1, ok: 2 }, SS = [...sm.values()].sort((a, b) => ord[a.k[0]] - ord[b.k[0]] || b.n - a.n), nq90 = nq.filter(r => r.t <= T0 + 90 * DAY), next = due.slice().sort((a, b) => a.t - b.t).slice(0, 6);
+    const qc = s => { const k = kOf(String(s || '')); return [E('i', 'mk ' + k[0], k[1]), String(s || 'Not recorded')]; };
+    return sec('renewals', 'Renewals', to, fig(fm(dueV)), `due in 12 months, in ${_pl(due.length, 'contract')}`, '',
+      [nq.length ? fact(fmtNum(nq.length), 'with no quote started', 'dn') : fact('Every one', 'has a quote started'), nq90.length ? fact(fmtNum(nq90.length), 'of those end within 90 days', 'dn') : null].concat(facts),
+      [block('By quote', 'contracts due in 12 months', [E('span', 'ov9-seg', SS.map(g => E('i', g.k[0], null, { style: `flex:${g.n} 1 0` }))),
+         tbl('minmax(0, 1fr) 64px 58px', [['', 'k'], ['Contracts', 'n'], ['Value', 'n']], SS.map(g => [[E('i', 'mk ' + g.k[0], g.k[1]), g.s], fmtNum(g.n), fm(g.v)]))]),
+       block('Next to renew', due.length > next.length ? `${next.length} of ${due.length}` : null, [tbl('88px minmax(0, 1fr) minmax(0, 1.2fr) 58px 128px', [['Ends', 'm'], ['Contract', 'k'], ['Model and site', null], ['Value', 'n'], ['Quote', null]],
+         next.map(r => [dt(r.t), String(r.label || r.id || '—'), [r.model, r.site].filter(Boolean).join(' · ') || '—', fm(num(r.value)), qc(r.status)]))])], 'a'); };
+
+  /* installed base: one row a family, the columns Account 360 shows for a fleet (capacity is raw, not effective) */
+  const base = () => { const to = ['install-base', 'Fleet', 'Install base'], sy = forAccount('systems', A).filter(s => s.active !== false && s.active !== 0 && String(s.active).toLowerCase() !== 'false');
+    if (!sy.length) return sec('base', 'Installed base', to, fig('None'), 'no arrays on record', '', [], [none('No arrays on record')], 'one');
+    const has = (s, f) => s[f] != null && s[f] !== '' && !isNaN(Number(s[f])), mo = s => has(s, 'support_months_left') ? Number(s.support_months_left) : null;
+    const wavg = (rows, f) => { const r = rows.filter(s => has(s, f) && num(s.raw_tb) > 0), w = sum(r, s => num(s.raw_tb)); return w > 0 ? sum(r, s => Number(s[f]) * num(s.raw_tb)) / w : null; }, avg = (rows, f) => { const r = rows.filter(s => has(s, f)); return r.length ? sum(r, s => Number(s[f])) / r.length : null; };
+    const st = rows => ({ n: rows.length, tb: sum(rows, s => num(s.raw_tb)), used: wavg(rows, 'used_pct'), drr: wavg(rows, 'drr'), load: avg(rows, 'busyness'), oos: rows.filter(s => yes(s.out_of_support)).length, le6: rows.filter(s => !yes(s.out_of_support) && mo(s) != null && mo(s) <= 6).length, eol: rows.filter(s => yes(s.eol_exposed)).length });
+    const fk = s => { const k = String(s.array_family || s.family || 'Other'); return /^others?$/i.test(k) ? 'Other' : k; }, fm0 = new Map(); sy.forEach(s => { const k = fk(s); if (!fm0.has(k)) fm0.set(k, []); fm0.get(k).push(s); });
+    const FG = [...fm0.entries()].sort((a, b) => (a[0] === 'Other') - (b[0] === 'Other') || b[1].length - a[1].length), row = (k, x) => [k, fmtNum(x.n), capF(x.tb), x.used == null ? E('i', 'z', '—') : meter(x.used, null, 'n'), x.used == null ? '' : Math.round(x.used) + '%', x.drr == null ? '—' : x.drr.toFixed(1) + ':1', x.load == null ? '—' : Math.round(x.load) + '%', mk('x', '■', x.oos), mk('w', '▲', x.le6), x.eol > 0 ? fmtNum(x.eol) : E('i', 'z', '0')];
+    const all = st(sy), famT = tbl('minmax(0, 1fr) 52px 84px minmax(56px, 1.3fr) 40px 96px 48px 104px 126px 108px', [['Family', 'k'], ['Arrays', 'n'], ['Raw capacity', 'n'], ['In use', null], ['', 'n'], ['Data reduction', 'n'], ['Load', 'n'], ['Out of support', 'n'], ['Ending in 6 months', 'n'], ['Past end of life', 'n']],
+      FG.map(([k, rows]) => row(k, st(rows))), FG.length > 1 ? row('All', all) : null);
+    /* support ending: lapsed first, then this quarter and the next five, then later */
+    const SL = [{ lab: 'Lapsed', od: true }].concat([0, 1, 2, 3, 4, 5].map(k => step(k)), [{ lab: 'Later', lt: true }]).map(s => Object.assign(s, { tot: 0 }));
+    sy.forEach(s => { const m = mo(s), t = m != null ? T0 + m * 30.44 * DAY : Date.parse(s.contract_end), x = yes(s.out_of_support) ? SL[0] : !t ? null : t < T0 ? SL[0] : (SL.find(q => q.lab === qOf(t)) || SL[7]); if (x) x.tot++; });
+    SL.forEach(s => { const col = s.od ? 'var(--ov9-over)' : 'var(--ov9-open)'; s.segs = [[col, s.tot, s.lab]]; s.cap = s.tot > 0 ? fmtNum(s.tot) : null; if (s.tot) { s.tipHead = `${s.lab} · ${_pl(s.tot, 'array')}`; s.tipRows = [[col, s.od ? 'out of support today' : s.lt ? 'support ends after these six quarters' : 'support ends in the quarter', fmtNum(s.tot)]]; } });
+    const sm = new Map(); sy.forEach(s => { const k = s.site_id || '—'; let g = sm.get(k); if (!g) sm.set(k, g = { k, n: 0, tb: 0 }); g.n++; g.tb += num(s.raw_tb); });
+    const SI = [...sm.values()].sort((a, b) => b.tb - a.tb || b.n - a.n), siTop = SI.slice(0, 5), siMax = Math.max(0, ...siTop.map(g => g.tb));
+    const cu = hf('capuse'), dr = hf('datared'), ro = hf('runout'), al = /^(\d[\d,]*) of [\d,]+ arrays peak over 90%/.exec((HF.arrayload || {}).ac || '');
+    return sec('base', 'Installed base', to, fig(c.ib.v), `${capF(all.tb)} raw · ${c.ib.sub}`, '',
+      [cu ? fact(cu.fig, 'of capacity in use') : null, dr ? fact(dr.fig, 'data reduction') : null, ro && /^[1-9]/.test(ro.fig) ? fact(ro.fig, 'due to fill within 12 months') : null, al && num(al[1].replace(/,/g, '')) ? fact(al[1], 'arrays peak over 90% load') : null, lead(c.ib.dl, c.ib.tone)],
+      [block('By family', null, [famT], true),
+       block('Support ending', 'arrays, by quarter', [cols(SL, false), xrow(SL, false, (s, i) => s.qi == null ? '' : (i === 1 || s.qi === 0) ? 'FY' + String(s.fy).slice(2) : '')]),
+       block('Largest sites', SI.length > siTop.length ? `by raw capacity, ${siTop.length} of ${SI.length}` : 'by raw capacity', [tbl('minmax(0, 1fr) minmax(48px, 1fr) 52px 84px', [['Site', 'k'], ['', null], ['Arrays', 'n'], ['Raw capacity', 'n']], siTop.map(g => [String(nodeName(g.k)), ib(g.tb, siMax), fmtNum(g.n), capF(g.tb)]))])]); };
+
+  /* adoption: features in use by group, with the industry's count as the tick */
+  const adoption = () => { const to = ['install-base', 'Fleet', 'Install base'], fa = HF.featadopt || {}, got = !!(fa.fig && !/^(no data|too few)/i.test(fa.fig)), ind = /^industry\s+(\S+)$/.exec(fa.ac || ''), cats = (M.cats || []).filter(x => x && num(x.a) > 0);
+    const CV = [['reporting', 'Arrays reporting'], ['evergreen', 'Evergreen coverage'], ['swsup', 'Software in support'], ['safemode', 'SafeMode coverage']].map(([k, nm]) => { const x = hf(k), p = x ? parseFloat(x.fig) : NaN; return x && !isNaN(p) && /%$/.test(x.fig) ? [nm, meter(p, null), x.fig, String(x.ac || '').replace(/ reporting arrays$| arrays$/, '')] : null; }).filter(Boolean);
+    const cvB = CV.length ? block('Across the fleet', 'share of arrays', [tbl('minmax(0, 1fr) minmax(56px, 1fr) 44px minmax(0, .9fr)', [['Measure', 'k'], ['', null], ['', 'n'], ['Arrays', 'm']], CV)]) : null;
+    if (!got || !cats.length) return sec('adoption', 'Adoption', to, fig('—'), 'no feature telemetry', '', [], [cvB || none('No feature telemetry for this account')], 'one');
+    const ws = hf('whitespace'), CT = cats.slice().sort((a, b) => (num(b.b) - num(b.p)) - (num(a.b) - num(a.p)) || num(b.a) - num(a.a));
+    return sec('adoption', 'Adoption', to, fig(fa.fig), M.adAvail ? `of ${fmtNum(M.adAvail)} features in use` : 'of features in use', '',
+      [ind ? fact(ind[1], 'across the industry') : null, M.adAvail ? fact(`${fmtNum(M.adAdopted)} of ${fmtNum(M.adAvail)}`, 'features in use') : null, ws ? lead(ws.fig) : null],
+      [block('By feature group', 'in use, with the industry marked', [tbl('minmax(0, 1fr) minmax(64px, 1.3fr) 56px 60px', [['Feature group', 'k'], ['', null], ['In use', 'n'], ['Industry', 'n']],
+        CT.map(x => [String(x.cat), meter(num(x.p) / num(x.a) * 100, num(x.b) / num(x.a) * 100), `${num(x.p)} of ${num(x.a)}`, `${num(x.b)} of ${num(x.a)}`]))]), cvB]); };
+
+  /* support: cases as they were opened, what is open now, and the escalations still open */
+  const support = () => { const to = ['service', 'Cases', 'Service'], cs = IX.byAccount.cases ? forAccount('cases', A) : [], sevN = x => { const m = /(\d)/.exec(String(x.severity || '')); return m ? Number(m[1]) : 0; };
+    const CQ = [...Array(8)].map((_, i) => Object.assign(step(i - 7), { hi: 0, lo: 0, tot: 0 })), cBy = Object.fromEntries(CQ.map(s => [s.lab, s]));
+    cs.forEach(x => { const t = Date.parse(x.created); if (!t || t > T0) return; const s = cBy[qOf(t)]; if (!s) return; if (sevN(x) === 1 || sevN(x) === 2) s.hi++; else s.lo++; s.tot++; });
+    const pk = CQ.reduce((a, s) => s.tot > a.tot ? s : a, CQ[0]), la = CQ[CQ.length - 1];
+    CQ.forEach(s => { s.segs = [['var(--ov9-sevh)', s.hi, 'Sev 1 and 2'], ['var(--ov9-sevl)', s.lo, 'Sev 3 and 4']]; s.cap = s.tot > 0 && (s === pk || s === la) ? fmtNum(s.tot) : null; if (s.tot) { s.tipHead = `${s.lab} · ${_pl(s.tot, 'case')} opened`; s.tipRows = s.segs.filter(g => g[1] > 0).map(g => [g[0], g[2], fmtNum(g[1])]); } });
+    const open = cs.filter(x => yes(x.open)), SV = [1, 2, 3, 4].map(k => ({ k, n: open.filter(x => sevN(x) === k).length })), svMax = Math.max(0, ...SV.map(x => x.n));
+    const esc = (IX.byAccount.escalations ? forAccount('escalations', A) : []).filter(e => yes(e.active) || !e.closed).sort((a, b) => Date.parse(a.opened) - Date.parse(b.opened));
+    const ttr = hf('ttr'), old = /oldest ([\d,]+ days?)/.exec(c.sv.sub || ''), svD = (c.sv.dl || '').replace(/\s*\(\d[\d,]*\)\s*$/, '').replace(/ (more|fewer) than a year ago$/, ' on a year ago');
+    return sec('support', 'Support', to, fig(c.sv.v), svD, c.sv.tone,
+      [fact(fmtNum(num(M.sev1) + num(M.sev2)), 'Sev 1 or Sev 2 open', num(M.sev1) ? 'dn' : ''), fact(fmtNum(esc.length), esc.length === 1 ? 'open escalation' : 'open escalations', esc.length ? 'dn' : ''), ttr ? fact(ttr.fig, 'median time to resolve') : null, old ? fact(old[1], 'the oldest open case') : null],
+      [block('Cases opened', 'by quarter', CQ.some(s => s.tot) ? [cols(CQ, true, { fmt: fmtNum, int: true }), xrow(CQ, true, (s, i) => qx(s, i, CQ.length)), lg([['Sev 1 and 2', 'var(--ov9-sevh)'], ['Sev 3 and 4', 'var(--ov9-sevl)']])] : [none('No cases opened in the last eight quarters')]),
+       block('Open cases', 'by severity', open.length ? [tbl('64px minmax(48px, 1fr) 52px', [['Severity', 'k'], ['', null], ['Open', 'n']], SV.map(x => ['Sev ' + x.k, ib(x.n, svMax, x.k <= 2 ? 'h' : 'l'), fmtNum(x.n)]))] : [none('No open cases')]),
+       esc.length ? block('Open escalations', null, [tbl('92px 76px minmax(0, 1fr)', [['Opened', 'm'], ['Level', null], ['Escalation', 'k']], esc.slice(0, 5).map(e => [e.opened ? dt(e.opened) : '—', String(e.level || '—'), String(e.summary || '—')]))], true) : null]); };
+
+  const S = { bookings: safe('bookings', bookings), discount: safe('discount', discount), pipeline: safe('pipeline', pipeline), renewals: safe('renewals', renewals), base: safe('base', base), adoption: safe('adoption', adoption), support: safe('support', support) };
+  const NM = { bookings: 'Bookings', discount: 'Discount', pipeline: 'Pipeline', renewals: 'Renewals', base: 'Installed base', adoption: 'Adoption', support: 'Support' }, got = Object.keys(S).filter(k => S[k]);
+  if (!got.length) return null;
+  const to = id => () => { const el = document.getElementById('ov9-' + id); if (el) el.scrollIntoView({ behavior: pl2Reduced() ? 'auto' : 'smooth', block: 'start' }); };
+  const jump = E('nav', 'ov9-jump', [E('span', 'ov9-k', 'In detail')].concat(got.map(k => E('button', null, NM[k], { type: 'button', onclick: to(k) }))), { 'aria-label': 'Sections of this page' });
+  return E('div', 'ov9-deep', [jump, S.bookings || S.discount ? E('p', 'ov9-k ov9-gk', 'So far') : null, S.bookings, S.discount,
+    S.pipeline || S.renewals ? E('div', 'ov9-today', [E('span', 'ov9-now', `Today · ${c.dSy(T0)}`), E('p', 'ov9-k', 'Ahead')]) : null, S.pipeline, S.renewals,
+    S.base || S.adoption || S.support ? E('p', 'ov9-k ov9-gk', 'What they run') : null, S.base, S.adoption, S.support].filter(Boolean));
 }
 const OVS_LEAD_WIDE = true;   /* Sentinel v8.5 (21 Dec 2026): the company line across the card's full width at 24px. false: capped at 74ch at 18px, as before */
 const OVS_WORTH = 'stone';   /* Sentinel v8.3: 'ash' sets the worth panel in Ash with white figures, the page's one dark block; 'stone' keeps it on the stone tint */
@@ -62817,9 +63080,11 @@ function ov5Page(panel, A, R, dims, T0) {
          is built on (ovxHealthOf), shown as facts with no band and no colour. A question opens the tab that holds its working. ── */
       let SIX = null, LIFE = null, REL = null, HEAD = null, QS = null;
       /* Sentinel v9.3 (24 Dec 2026) · OV9: the new Overview's body (ov9Timeline), in place of the question-led layouts below, which are built only when OV9.on is false */
-      let TL = null;
+      let TL = null, DEEP = null, C9 = null;
       if (OV9.on && OVS_ALERT_BAR) { try { let HF9 = {}; try { HF9 = OVXN ? ovxHealthOf(OVXN).rows : {}; } catch (e) { c360Err(e, 'ov9:health'); }
-        TL = ov9Timeline({ A, T0, M, E, go, fm, figE, mY, dSy, since, lv, ib, sv, due, nq, lap, op, HF: HF9 }); } catch (e) { c360Err(e, 'ov9:timeline'); TL = null; } }
+        C9 = { A, T0, M, E, go, fm, figE, mY, dSy, since, lv, ib, sv, due, nq, lap, op, HF: HF9 }; TL = ov9Timeline(C9); } catch (e) { c360Err(e, 'ov9:timeline'); TL = null; } }
+      /* Sentinel v9.4 (25 Dec 2026) · OV9.deep: the sections under the summary card (ov9Deep). If they fail the short page is drawn */
+      if (TL && OV9.deep) { try { DEEP = ov9Deep(C9); } catch (e) { c360Err(e, 'ov9:deep'); DEEP = null; } }
       const LAY = (OVS_LAYOUT.v === 'headline' && !OVS_LAYOUT.headline) || (OVS_LAYOUT.v === 'questions' && !OVS_LAYOUT.questions) ? 'grid' : OVS_LAYOUT.v;
       if (!TL && OVS_SIX && OVS_ALERT_BAR) { let HF = {}; try { HF = OVXN ? ovxHealthOf(OVXN).rows : {}; } catch (e) { c360Err(e, 'ovp1:six'); }
         const got = id => !!(HF[id] && HF[id].fig && !/^(no data|too few)/i.test(HF[id].fig));
@@ -62938,12 +63203,12 @@ function ov5Page(panel, A, R, dims, T0) {
       const mk = document.querySelector('.ep-foot .ep-mark'), d0 = new Date(T0), fyq = `FY${String(pl4FYOf(T0)).slice(-2)} Q${Math.floor(((d0.getUTCMonth() + 11) % 12) / 3) + 1}`;
       const mast = E('header', 'ovs-mast', [E('div', 'lock', [mk ? mk.cloneNode(true) : null, E('span', null, [E('b', null, 'Sentinel'), ' · Account brief'])].filter(Boolean)), E('h1', null, acc.name || A),
         E('div', 'meta', [E('b', null, `As of ${asOf} · ${fyq}`), E('span', null, 'Internal · confidential')])], { 'aria-hidden': 'true' });
-      return { mast, card, rail, bar, who, lc: !!LIFE, hl: !!HEAD, qs: !!QS, tl: !!TL }; };
+      return { mast, card, rail, bar, who, lc: !!LIFE, hl: !!HEAD, qs: !!QS, tl: !!TL, deep: DEEP }; };
     const footP1 = E('footer', 'ov5-foot ovp1-foot', [E('span', null, `Figures as of ${asOf}`), E('span', 'ov5-fl', [tog('src', 'Sources', 'Hide sources', '.ov5-srcp')])]);
     let B1 = null; try { B1 = briefP1(); } catch (e) { c360Err(e, 'ovp1:brief'); }
     /* the health score, the six categories, What to watch, the status key, How this is judged, Present and the four figures' tiles
        are not drawn: their code above still runs, so Phase 2 can bring the score back */
-    const page = B1 ? E('div', 'ov10 ovp1 ovs' + (OVS_ALERT_BAR ? ' bar' : '') + (OVS_PRINT_FIT ? ' pfit' : '') + (B1.qs ? ' qsl' : '') + (B1.tl ? ' ov9p' : ''), [B1.mast, OVS_ALERT_BAR ? B1.bar : null, B1.card, OVS_ALERT_BAR ? null : B1.rail, B1.who, footP1, srcP].filter(Boolean))
+    const page = B1 ? E('div', 'ov10 ovp1 ovs' + (OVS_ALERT_BAR ? ' bar' : '') + (OVS_PRINT_FIT ? ' pfit' : '') + (B1.qs ? ' qsl' : '') + (B1.tl ? ' ov9p' : '') + (B1.deep ? ' ov9d' : ''), [B1.mast, OVS_ALERT_BAR ? B1.bar : null, B1.card, OVS_ALERT_BAR ? null : B1.rail, B1.who, B1.deep, footP1, srcP].filter(Boolean))
       : E('div', 'ov10 ovp1', [E('p', 'ovp1-fail', 'The Overview could not be drawn for this account; the error is in the console. The other tabs are not affected.')]);
     /* the arrival: once per account in a visit (the company line, each question in turn, then the alerts and the team); not for the
        Overviews drawn off screen to read peers (__ov6Peer), so the first one a person sees still arrives */
