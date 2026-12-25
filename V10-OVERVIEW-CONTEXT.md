@@ -1,0 +1,128 @@
+# Sentinel v10: the executive Overview (context for whoever picks this up)
+
+File: `sentinel-mockup-dev-v10.html` (opens the same way as v9, workbook beside it). Made on 25 Dec 2026 from the Sentinel thread as a copy of v9.4 (`4b67274`) plus one patch. v9 and its note (`V9-OVERVIEW-CONTEXT.md`) stay exactly as committed; read that note, and the v8 one, for everything about the file that v10 has not changed.
+
+## Where things stand
+
+- 25 Dec, Ayushman on v9.3: "the page looks too short". On v9.4, the long page: "No, this is too long now. I want to do a complete design and visual rehaul of the entire Overview tab. Don't carry anything from the existing version and start with creating the best possible Overview for C level execs for an Account 360 view."
+- A six-step plan was agreed: brief, three concepts as pictures, final design, build the first screen in a new file, build the rest, check and hand off.
+- The brief was written and he answered yes to its six decisions (links at the end of this note).
+- The pictures went through four rounds:
+  1. Three concepts in an editorial look. His reply: "very old and dated with square corners and traditional pages. I want it to be modern ... Use pastel colors for a light view".
+  2. The same three redrawn in a modern pastel look. His reply: "too dense and busy with an overload of information not at all suited for C level executives".
+  3. Concept D, the executive cut, on about half the content. His reply: "it's still too much info". A one-screen version, E, was drawn.
+  4. He then chose D ("lets try D") and asked for two more options like it: D2 (numbers first) and D3 (side panel), which hold the same content in other arrangements.
+- "Let's build all the three." **v10 is that build.** The three are on the real Overview behind a small D | D2 | D3 control. See `git log --oneline` for the commit.
+- Next: his review, and which of the three stays. The brief's decisions 2 (nineteen content items) and 4 (two screens) are superseded by D's amount.
+
+## What the page holds
+
+The same nine things in each arrangement, and nothing else:
+
+1. **One sentence**, built by rule from the figures, with the date of the figures beside it. For the made-up account Kentworth Group (`A-0005`): "Kentworth has bought $41.6M from us since 2019. The last twelve months ran 25% ahead of the year before, and $13.0M is now in play."
+2. **Needs attention.** The app's own alert rules, the three most pressing shown, the rest behind "N more".
+3. **Bought.** Lifetime net bookings, twelve small columns, the last twelve months against the year before.
+4. **In play.** Open pipeline plus renewals due in 12 months.
+5. **Running.** Arrays, capacity and sites, split into in contract, ending soon and out of support.
+6. **Bookings by fiscal year.** One colour, the year in progress darker, the record year and this year labelled, one line under it.
+7. **In play, in detail.** Committed, not yet, renewals; the three largest deals; the share due by the end of the fiscal quarter.
+8. **How it is running.** Arrays in contract, features in use against the industry, cases open. Facts only, no judgement.
+9. **Who holds it** (their sponsor, how the contacts feel, our commitments) and **Room to grow** (the largest next best offer on record, and the change in capacity in use).
+
+The three arrangements:
+
+- **D, the executive cut.** The sentence beside what needs attention; the three numbers; bookings beside in play; running, who holds it, room to grow.
+- **D2, numbers first.** The sentence as a strip; the three numbers large in one band; attention beside bookings; in play, running, who holds it; room to grow as a strip.
+- **D3, side panel.** The sentence, what needs attention and who holds it in a panel down the left; the three numbers as tinted tiles, bookings, in play and running to its right.
+
+## The rules in force
+
+- **No AI-written text.** Every sentence on the page is assembled by a rule from the workbook's figures and carries their date.
+- **No score, no scorecard, no bands** (George, 24 Dec).
+- One price measure: net bookings.
+- Only the Overview tab changes. Every other tab is as v9.4 drew it.
+- Nothing is deleted. v9's Overview and v8's four layouts stay in the file, switched off.
+- As little text on the page as possible. No explanatory text beside toggles.
+- Colour means one thing each: violet is what they bought, blue is open pipeline, green is renewals. Rose and amber are kept for "Act now" and "Watch" and always carry the word.
+- No text under 13px; key figures 28px and up.
+- Pictures and notes use made-up accounts only. Do not paste real customer names or hostnames from the workbook into a chat or a note; `company.what_they_do` in the workbook names real customers.
+
+## The switches
+
+All in one object, `OVE`, in the app script (search for `const OVE =`):
+
+| Switch | Now | What it does |
+|---|---|---|
+| `OVE.on` | `true` | `false` brings back v9.4's Overview, its Sky look and its frame, exactly. Checked pixel for pixel against v9.4. |
+| `OVE.lay` | `'d'` | The arrangement drawn first: `'d'`, `'d2'` or `'d3'`. |
+| `OVE.pick` | `true` | The D / D2 / D3 control beside the account's name. `false` removes it. |
+| `OVE.more` | `false` | Whether the attention list is open past its first three. |
+
+When he has chosen one arrangement: set `OVE.lay` to it and `OVE.pick` to `false`. The other two stay in the file.
+
+## Where the code is
+
+- `oveBuild(c)` builds the page for one account and returns `{ root, head }`. `briefP1` (the Overview's builder, inside `ov5Page`) calls it first; when it returns a page, v9's Timeline and v8's layouts are not built. If it throws, the error is logged as `ove:build` and v9.4's page is drawn in v9's frame.
+- `oveApply()` is called by `render()` beside `v9LookApply()`. It sets `data-ove="on"` on `<html>` only while an account's Overview tab is open, and takes the title-row pieces away on every other page.
+- `oveHead(h)` adds to the account's title row: the initials tile, three facts, the layout control and Download one-pager. They leave with the tab.
+- Styles: `<style id="sentinel-v10-overview">`, after v9's block. The page's rules sit under `#panel .ove`. The frame's rules sit under `html[data-ove="on"]`, written three times in each selector to outrank the theme's own frame rules without `!important`.
+- Class and function names start with `ove`. The class `ov10` was already taken in this file by an older Overview.
+- Figtree (SIL Open Font License) is carried in the page as base64, as the file's other faces are.
+- It reuses v9's small kit (`ov9Kit`: fiscal quarters, capacity format, the chart tooltip).
+
+## How each figure is made
+
+- **Money**: one decimal from $1M up to $100M ($41.6M, $13.0M), so the parts of a figure can be seen to add up to it. Elsewhere the app's `finMoney`. Financials itself shows whole millions from $10M up; the values are the same.
+- **Sentence**: lifetime net bookings and the year of the first purchase; the last 365 days against the 365 before (`M.bk`); in play. It has wordings for level, more than three times, no prior year, nothing booked, nothing in play and no bookings at all. The account's short name drops one trailing word such as Group, Inc or Ltd.
+- **Needs attention**: act now: open deals past their close date, renewals due in 12 months with no quote started, open escalations. Watch: lapsed renewals, deals closing within 30 days, contracts ending within 120 days. Sorted act first, then by the money in them. The windows come from `OVP1_RAIL`.
+- **Bought**: the twelve small columns are windows of three months ending today, so the last four are the last twelve months.
+- **In play**: all open deals plus renewals due in 12 months. Committed is the forecast category Commit.
+- **Running**: active arrays. Out of support by the register's flag; ending soon is six months of support or less.
+- **Bookings by fiscal year**: up to nine fiscal years ending with the current one, by the register's own quarter label. Empty leading years are dropped.
+- **Share due to land**: deals with a close date and renewals falling before the end of the current fiscal quarter (the next one if this one has under 30 days to run), over everything in play.
+- **Features in use**: the measure the old score was built on (`featadopt`), shown as a fact; the mark on the ring is the industry figure.
+- **Who holds it**: the contact whose role is Executive sponsor, else the Economic buyer, else the first contact. Commitments are the ones on our side.
+- **Room to grow**: the whitespace row with the largest offer value; capacity growth over six months from the expansion signals (the mean, for a group).
+- A group is its accounts added together. Its title row says "Group of N accounts".
+
+## The frame, while the Overview is open
+
+- Pastel ground; the top bar as one rounded glass bar; the sheet is transparent and 1360px wide instead of 1280, as in the pictures.
+- The tab row sits in the top bar from a window width of 1300px. Narrower, it is a pill row under the account's name.
+- The search opens to its usual 320px field; the tab row steps aside while it is open.
+- The group-level notice under a group's name is hidden; the title row says the same.
+- On every other tab all of this is gone and the frame is v9.4's.
+
+## The download
+
+Download one-pager prints the page, as before. The whole page lands on one landscape sheet, Letter or A4, under the print masthead. The frame is not printed.
+
+## What differs from the pictures he approved
+
+- "Past due" in the deal rows, where the pictures said "Past its close date". The long label cut off deal names in the narrower cards of D2 and D3.
+- Kentworth shows six things needing attention, not five: lapsed renewals are a line of their own.
+- The picture's tab "About the company" is "Company" in the app.
+- In D3, when the three rows shown are not all "Act now", a small "Watch" label sits over the rows it covers.
+- The breadcrumb row stays above the account's name. The pictures did not show it; it is how a reader gets back to the portfolio, the group or a site.
+
+## Checked, and not checked
+
+Checked on 25 Dec, in Chromium, at 1440 by 900 unless said otherwise:
+
+- The app script parses.
+- All 81 accounts open in the new Overview with no script error, no broken figure text and no sideways scrolling (each account in one arrangement, every third in all three).
+- Looked at, one by one: Kentworth Group in all three arrangements; a group, a sparse account and a third account in one or two each.
+- The layout control, the attention list's toggle, the column tooltip, and where each tile, row and "Open" button lands.
+- `OVE.on = false` is pixel-identical to v9.4's Overview.
+- Bookings, Renewals, Pipeline, Fleet, Cases, Company and the portfolio page after visiting the new Overview are pixel-identical to v9.4 visited the same way.
+- Window widths 1920, 1366 and 1100: nothing cut off or overlapping. 390: nothing breaks, but the page is not designed for a phone.
+- The download: one page for Kentworth in all three arrangements, on Letter and A4; also a group and one more account.
+
+Not checked: Safari and Firefox, a wall screen, a screen reader, a real printer. Figures were not reconciled account by account against their tabs; Ayushman asked for a mockup, not a data check.
+
+## Links
+
+- The pictures (D, D2, D3): https://claude.ai/artifact/R5HyFtUZuo6x9GvQFWQAyE
+- The brief: https://claude.ai/artifact/ELkfU27KGtrAUSdggqPGpM
+
+Both are private to Ayushman unless he shares them.
