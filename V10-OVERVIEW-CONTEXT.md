@@ -12,8 +12,11 @@ File: `sentinel-mockup-dev-v10.html` (opens the same way as v9, workbook beside 
   2. The same three redrawn in a modern pastel look. His reply: "too dense and busy with an overload of information not at all suited for C level executives".
   3. Concept D, the executive cut, on about half the content. His reply: "it's still too much info". A one-screen version, E, was drawn.
   4. He then chose D ("lets try D") and asked for two more options like it: D2 (numbers first) and D3 (side panel), which hold the same content in other arrangements.
-- "Let's build all the three." **v10 is that build.** The three are on the real Overview behind a small D | D2 | D3 control. See `git log --oneline` for the commit.
-- Next: his review, and which of the three stays. The brief's decisions 2 (nineteen content items) and 4 (two screens) are superseded by D's amount.
+- "Let's build all the three." **v10 is that build** (`7bb1b8b`). The three are on the real Overview behind a small D | D2 | D3 control. The brief's decisions 2 (nineteen content items) and 4 (two screens) are superseded by D's amount.
+- 28 Dec, v10.1 (`acdcc0f`): the browser tab's title says v10. It still read v8, carried over from the copies. The v9 file's title still says v8.
+- 28 Dec, his review of v10: "we'll keep all three as options. But the 'Who holds it' card needs to go from all the options. Can you think of something related to cases?"
+- v10.2 (see `git log --oneline`): **a Cases card stands where "Who holds it" stood, in all three arrangements** (`OVE.cases`). "Who holds it" is switched off, not deleted.
+- Next: his review of the Cases card. One question is open: "Cases open" is still the third fact of "How it is running", next to the Cases card in D and D2; it could move into the Cases card.
 
 ## What the page holds
 
@@ -27,13 +30,15 @@ The same nine things in each arrangement, and nothing else:
 6. **Bookings by fiscal year.** One colour, the year in progress darker, the record year and this year labelled, one line under it.
 7. **In play, in detail.** Committed, not yet, renewals; the three largest deals; the share due by the end of the fiscal quarter.
 8. **How it is running.** Arrays in contract, features in use against the industry, cases open. Facts only, no judgement.
-9. **Who holds it** (their sponsor, how the contacts feel, our commitments) and **Room to grow** (the largest next best offer on record, and the change in capacity in use).
+9. **Cases** (how many the last twelve months raised, who found them, customer-raised cases against the year before, the median days to close) and **Room to grow** (the largest next best offer on record, and the change in capacity in use).
 
 The three arrangements:
 
-- **D, the executive cut.** The sentence beside what needs attention; the three numbers; bookings beside in play; running, who holds it, room to grow.
-- **D2, numbers first.** The sentence as a strip; the three numbers large in one band; attention beside bookings; in play, running, who holds it; room to grow as a strip.
-- **D3, side panel.** The sentence, what needs attention and who holds it in a panel down the left; the three numbers as tinted tiles, bookings, in play and running to its right.
+- **D, the executive cut.** The sentence beside what needs attention; the three numbers; bookings beside in play; running, cases, room to grow.
+- **D2, numbers first.** The sentence as a strip; the three numbers large in one band; attention beside bookings; in play, running, cases; room to grow as a strip.
+- **D3, side panel.** The sentence, what needs attention and cases in a panel down the left; the three numbers as tinted tiles, bookings, in play and running to its right.
+
+All three stay as options (Ayushman, 28 Dec).
 
 ## The rules in force
 
@@ -43,7 +48,7 @@ The three arrangements:
 - Only the Overview tab changes. Every other tab is as v9.4 drew it.
 - Nothing is deleted. v9's Overview and v8's four layouts stay in the file, switched off.
 - As little text on the page as possible. No explanatory text beside toggles.
-- Colour means one thing each: violet is what they bought, blue is open pipeline, green is renewals. Rose and amber are kept for "Act now" and "Watch" and always carry the word.
+- Colour means one thing each: violet is what they bought, blue is open pipeline, green is renewals. Rose and amber are kept for "Act now" and "Watch" and always carry the word. Everything else is the neutral: the rings, and the case origins as one hue from light to dark.
 - No text under 13px; key figures 28px and up.
 - Pictures and notes use made-up accounts only. Do not paste real customer names or hostnames from the workbook into a chat or a note; `company.what_they_do` in the workbook names real customers.
 
@@ -57,8 +62,9 @@ All in one object, `OVE`, in the app script (search for `const OVE =`):
 | `OVE.lay` | `'d'` | The arrangement drawn first: `'d'`, `'d2'` or `'d3'`. |
 | `OVE.pick` | `true` | The D / D2 / D3 control beside the account's name. `false` removes it. |
 | `OVE.more` | `false` | Whether the attention list is open past its first three. |
+| `OVE.cases` | `true` | The Cases card where "Who holds it" stood, in all three arrangements. `false` brings "Who holds it" back; checked pixel for pixel against the page as it was before. |
 
-When he has chosen one arrangement: set `OVE.lay` to it and `OVE.pick` to `false`. The other two stay in the file.
+He is keeping all three arrangements as options, so `OVE.pick` stays `true`. To show only one: set `OVE.lay` to it and `OVE.pick` to `false`.
 
 ## Where the code is
 
@@ -81,7 +87,8 @@ When he has chosen one arrangement: set `OVE.lay` to it and `OVE.pick` to `false
 - **Bookings by fiscal year**: up to nine fiscal years ending with the current one, by the register's own quarter label. Empty leading years are dropped.
 - **Share due to land**: deals with a close date and renewals falling before the end of the current fiscal quarter (the next one if this one has under 30 days to run), over everything in play.
 - **Features in use**: the measure the old score was built on (`featadopt`), shown as a fact; the mark on the ring is the industry figure.
-- **Who holds it**: the contact whose role is Executive sponsor, else the Economic buyer, else the first contact. Commitments are the ones on our side.
+- **Cases**: counted exactly as the Service tab counts them. The rows come from the tab's own `sv7Rows`; the last twelve months are 365 days; the three origins are the tab's (proactive behind the scenes, proactive seen by the customer, customer-raised); customer-raised is compared with the 365 days before; the median days to close is over the year's closed cases, rounded as the tab rounds it. For Kentworth Group: 169 cases, 107 + 42 + 20, customer-raised 31% down, half closed within 6 days. Accounts with no cases say "No cases on record." (25 of the 81).
+- **Who holds it** (off, `OVE.cases = false`): the contact whose role is Executive sponsor, else the Economic buyer, else the first contact. Commitments are the ones on our side.
 - **Room to grow**: the whitespace row with the largest offer value; capacity growth over six months from the expansion signals (the mean, for a group).
 - A group is its accounts added together. Its title row says "Group of N accounts".
 
@@ -104,6 +111,7 @@ Download one-pager prints the page, as before. The whole page lands on one lands
 - The picture's tab "About the company" is "Company" in the app.
 - In D3, when the three rows shown are not all "Act now", a small "Watch" label sits over the rows it covers.
 - The breadcrumb row stays above the account's name. The pictures did not show it; it is how a reader gets back to the portfolio, the group or a site.
+- The pictures show "Who holds it". The page shows Cases in its place, at his request on 28 Dec.
 
 ## Checked, and not checked
 
@@ -117,6 +125,14 @@ Checked on 25 Dec, in Chromium, at 1440 by 900 unless said otherwise:
 - Bookings, Renewals, Pipeline, Fleet, Cases, Company and the portfolio page after visiting the new Overview are pixel-identical to v9.4 visited the same way.
 - Window widths 1920, 1366 and 1100: nothing cut off or overlapping. 390: nothing breaks, but the page is not designed for a phone.
 - The download: one page for Kentworth in all three arrangements, on Letter and A4; also a group and one more account.
+
+Checked again on 28 Dec for v10.2, the same way:
+
+- The app script parses. All 81 accounts open with the Cases card, with no script error and no broken text; in each, the three origins add up to the year's count.
+- Looked at: Kentworth Group in all three arrangements, and an account with no cases.
+- "Open Service" lands on Service, Cases.
+- `OVE.cases = false` is pixel-identical to the page as it was before, in all three arrangements. Bookings and Service's Cases view are unchanged.
+- The download is still one page in all three, on Letter and A4.
 
 Not checked: Safari and Firefox, a wall screen, a screen reader, a real printer. Figures were not reconciled account by account against their tabs; Ayushman asked for a mockup, not a data check.
 

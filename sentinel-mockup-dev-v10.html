@@ -21599,6 +21599,14 @@ html[data-ove="on"][data-ove][data-ove]:has(#searchwrap:is(:focus-within, :has(>
 #panel .ove .ove-con .ps { display: flex; gap: 6px; flex-wrap: wrap; }
 #panel .ove .ove-who .ove-note { margin-top: 16px; }
 
+/* cases */
+#panel .ove .ove-cn { display: flex; align-items: baseline; gap: 4px 10px; flex-wrap: wrap; margin-top: 16px; font-size: 14px; color: var(--ove-ink2); }
+#panel .ove .ove-cn b { font-size: 46px; line-height: 1; font-weight: 700; letter-spacing: -.035em; }
+#panel .ove .ove-cases .ove-seg { margin-top: 16px; }
+#panel .ove .ove-cases .ove-note { margin-top: 14px; }
+#panel .ove .ove-panel .ove-cn { margin-top: 12px; }
+#panel .ove .ove-panel .ove-cn b { font-size: 38px; }
+
 /* room to grow */
 #panel .ove .ove-grow { display: flex; flex-direction: column; border: 1px solid rgba(255,255,255,.85); background: linear-gradient(150deg, #DFF5EA 0%, #DFEAFF 100%); box-shadow: none; }
 #panel .ove .ove-grow .big { display: block; margin-top: 18px; font-size: 46px; line-height: 1; font-weight: 700; letter-spacing: -.035em; }
@@ -62247,12 +62255,14 @@ function ov9Deep(c) {
            in one band) or 'd3' (the sentence, what needs attention and who holds it in a panel down the left).
      pick  the small D | D2 | D3 control beside the account's name; false removes it.
      more  whether the attention list is open past its first three.
+     cases true puts the Cases card where "Who holds it" stood, in all three arrangements (Ayushman, 28 Dec: "the 'Who holds it' card needs
+           to go from all the options. Can you think of something related to cases?"); false brings "Who holds it" back.
    What the page holds, and nothing else: one sentence built by rule from the figures (no AI-written text; it carries the figures' date), what
-   needs attention, three numbers (bought, in play, running), bookings by fiscal year, what is in play, how it is running, who holds it and
-   room to grow. No score and no bands (George, 24 Dec). Net bookings throughout. Every card opens the tab that holds its working.
+   needs attention, three numbers (bought, in play, running), bookings by fiscal year, what is in play, how it is running, the year's cases
+   and room to grow. No score and no bands (George, 24 Dec). Net bookings throughout. Every card opens the tab that holds its working.
    The frame (ground, top bar, account name, tab row) wears the page's look only while this tab is open: render() calls oveApply, which sets
    data-ove on <html>; the styles are in #sentinel-v10-overview. ── */
-const OVE = { on: true, lay: 'd', pick: true, more: false };
+const OVE = { on: true, lay: 'd', pick: true, more: false, cases: true };
 const OVE_LAYS = [['d', 'D', 'Layout D, the executive cut'], ['d2', 'D2', 'Layout D2, numbers first'], ['d3', 'D3', 'Layout D3, side panel']];
 const OVE_ICON = { clock: '<circle cx="8" cy="8" r="5.75"/><path d="M8 4.75V8l2.25 1.5"/>', download: '<path d="M8 2.5v8M4.75 7.5 8 10.75 11.25 7.5M3 13.5h10"/>',
   up: '<path d="M8 3.5 12.5 11h-9z"/>', down: '<path d="M8 12.5 3.5 5h9z"/>', dot: '<circle cx="8" cy="8" r="3.5"/>' };
@@ -62308,6 +62318,10 @@ function oveBuild(c) {
   const ct = ov5Rows('contacts', A), senK = x => { const s = String(x.sentiment || ''); return /^pos/i.test(s) ? 'pos' : /^neg/i.test(s) ? 'neg' : /^neu/i.test(s) ? 'neu' : null; };
   const sp = ct.find(x => /sponsor/i.test(String(x.role || ''))) || ct.find(x => /economic buyer/i.test(String(x.role || ''))) || ct[0] || null;
   const cm = ov5Rows('commitments', A).filter(x => !/customer/i.test(String(x.owner_side || ''))), met = cm.filter(x => /^met$/i.test(String(x.status || ''))).length, missed = cm.filter(x => /^missed$/i.test(String(x.status || ''))).length;
+  /* cases as the Service tab counts them: its own rows (sv7Rows), its twelve months, its three origins, its median */
+  const CS = (() => { const rows = sv7Rows({ cases: forAccount('cases', A) }), T = TODAY.getTime(), y1 = rows.filter(r => r.t > T - 365 * DAY), y0 = rows.filter(r => r.t <= T - 365 * DAY && r.t > T - 730 * DAY);
+    const n = (xs, k) => xs.filter(r => r.org === k).length, cl = y1.filter(r => !r.open).map(r => r.days).sort((a, b) => a - b);
+    return { all: rows.length, y1: y1.length, bts: n(y1, 'Proactive, behind the scenes'), seen: n(y1, 'Proactive, seen by the customer'), cr1: n(y1, 'Customer-raised'), cr0: n(y0, 'Customer-raised'), mtc: cl.length ? cl[cl.length >> 1] : null }; })();
   const ws = ov5Rows('whitespace', A).filter(x => num(x.offer_value) > 0 && x.next_best_offer).sort((a, b) => num(b.offer_value) - num(a.offer_value))[0] || null;
   const gs = ov5Rows('expansion_signals', A).map(x => x.capacity_growth_6m).filter(v => v != null && v !== '' && !isNaN(Number(v))).map(Number), growth = gs.length ? sum(gs, v => v) / gs.length : null;
 
@@ -62412,17 +62426,29 @@ function oveBuild(c) {
       cm.length ? E('p', 'ove-note', ['We have met ', B(`${fmtNum(met)} of ${fmtNum(cm.length)}`), ` commitment${cm.length === 1 ? '' : 's'}`].concat(missed ? [' and missed ', B(fmtNum(missed)), '.'] : ['.'])) : null]; };
   const who = cls => E('section', 'ove-card ove-who ' + cls, whoBody(), { 'aria-label': 'Who holds it' });
 
+  /* ── cases: how many the year raised, who found them, and how fast they closed. One hue from light to dark, by how far a case reached
+     the customer: handled behind the scenes, seen by the customer, raised by the customer ── */
+  const casesBody = () => { const chg = CS.cr0 ? (CS.cr1 - CS.cr0) / CS.cr0 * 100 : null, d = CS.mtc == null ? null : Math.round(CS.mtc);
+    const K = [[CS.bts, 'var(--ove-neu-l)', ' behind the scenes'], [CS.seen, 'var(--ove-neu-m)', ' seen by the customer'], [CS.cr1, 'var(--ove-neu)', ' customer-raised']];
+    const a = !CS.cr1 ? ['The customer raised none of them' + (CS.cr0 ? `, against ${fmtNum(CS.cr0)} the year before.` : '.')] : chg == null ? ['The customer raised ', B(fmtNum(CS.cr1)), ' of them, after none the year before.']
+      : Math.abs(chg) < 0.5 ? ['Customer-raised cases are level with the year before.'] : ['Customer-raised cases are ', B(`${Math.round(Math.abs(chg))}% ${chg > 0 ? 'up' : 'down'}`), ' on the year before.'];
+    const z = d == null ? [] : CS.mtc < 1 ? [' Half of all cases closed the same day.'] : [' Half of all cases closed within ', B(`${fmtNum(d)} day${d === 1 ? '' : 's'}`), '.'];
+    return [head('Cases', lk('Open Service', ['service', 'Cases']))].concat(!CS.y1 ? [none(CS.all ? 'None in the last 12 months.' : 'No cases on record.')]
+      : [E('div', 'ove-cn', [E('b', null, fmtNum(CS.y1)), E('span', null, 'in the last 12 months')]), seg(K.map(x => [x[0], x[1]]), 'big'),
+         E('div', 'ove-keys', K.filter(x => x[0] > 0).map(x => key(x[1], [B(fmtNum(x[0])), x[2]]))), E('p', 'ove-note', a.concat(z))]); };
+  const cases = cls => E('section', 'ove-card ove-cases ' + cls, casesBody(), { 'aria-label': 'Cases' });
+
   /* ── room to grow: the largest next best offer on record, and whether they are filling what they have ── */
   const grow = strip => { if (!ws) return null; const offer = String(ws.next_best_offer).trim().replace(/[.\s]+$/, '');
     const tx = [E('p', null, `${offer}, the next best offer.`), growth != null && Math.abs(growth) >= 0.5 ? E('p', 'sg', [B(Math.round(Math.abs(growth)) + '%'), ` ${growth > 0 ? 'more' : 'less'} capacity in use than six months ago.`]) : null];
     return E('section', 'ove-card ove-grow' + (strip ? ' strip' : ' f3'), [head('Room to grow'), E('b', 'big', fm(num(ws.offer_value)))].concat(strip ? [E('div', 'tx', tx)] : tx), { 'aria-label': 'Room to grow' }); };
 
   /* ── the three arrangements of the same pieces ── */
-  const row = kids => E('div', 'ove-row', kids.filter(Boolean)), att = cls => E('section', 'ove-card ove-att ' + cls, attention(false), { 'aria-label': 'Needs attention' });
-  const kids = lay === 'd2' ? [E('section', 'ove-strip', [say(), stamp()]), E('div', 'ove-hero', tiles('hero')), row([att('f5'), bookings('f7')]), row([inplay('f4'), running('f5'), who('f4')]), grow(true)]
-    : lay === 'd3' ? [E('div', 'ove-two', [E('section', 'ove-panel', [E('div', null, [stamp(), say()]), E('div', 'ove-in', attention(true)), E('div', 'ove-in ove-who', whoBody())]),
+  const row = kids => E('div', 'ove-row', kids.filter(Boolean)), slot = cls => OVE.cases ? cases(cls) : who(cls), att = cls => E('section', 'ove-card ove-att ' + cls, attention(false), { 'aria-label': 'Needs attention' });
+  const kids = lay === 'd2' ? [E('section', 'ove-strip', [say(), stamp()]), E('div', 'ove-hero', tiles('hero')), row([att('f5'), bookings('f7')]), row([inplay('f4'), running('f5'), slot('f4')]), grow(true)]
+    : lay === 'd3' ? [E('div', 'ove-two', [E('section', 'ove-panel', [E('div', null, [stamp(), say()]), E('div', 'ove-in', attention(true)), OVE.cases ? E('div', 'ove-in ove-cases', casesBody()) : E('div', 'ove-in ove-who', whoBody())]),
         E('div', 'ove-right', [row(tiles('pastel')), bookings(''), row([inplay('f5'), running('f6')]), grow(true)].filter(Boolean))])]
-    : [row([E('section', 'ove-card ove-brief f7', [stamp(), say()]), att('f5')]), row(tiles('white')), row([bookings('f7'), inplay('f5')]), row([running('f5'), who('f4'), grow(false)])];
+    : [row([E('section', 'ove-card ove-brief f7', [stamp(), say()]), att('f5')]), row(tiles('white')), row([bookings('f7'), inplay('f5')]), row([running('f5'), slot('f4'), grow(false)])];
   const low = s => String(s || '').replace(/\b([A-Z])([a-z]+)\b/g, (m, a, b) => a.toLowerCase() + b), has = v => v != null && /[A-Za-z0-9]/.test(String(v)) ? String(v).trim() : null;
   return { root: E('div', 'ove ove-' + lay, kids.filter(Boolean)),
     head: { ini: ini(name), pills: [[has(acc.vertical), has(acc.industry) && acc.industry !== acc.vertical ? low(acc.industry) : null].filter(Boolean).join(', '),
