@@ -21488,9 +21488,9 @@ html[data-ove="on"][data-ove][data-ove]:has(#searchwrap:is(:focus-within, :has(>
 #ove-ax .lt button { min-width: 40px; height: 40px; margin: 0; padding: 0 12px; border: 0; border-radius: 999px; background: none; font: 600 13px 'Figtree', system-ui, sans-serif; letter-spacing: 0; text-transform: none; color: #4A4769; cursor: pointer; }
 #ove-ax .lt button:hover { color: #1E1B3A; }
 #ove-ax .lt button[aria-pressed="true"] { background: #FFFFFF; color: #1E1B3A; box-shadow: 0 2px 8px -2px rgba(62,50,140,.28); }
-#ove-ax .dl { height: 46px; display: flex; align-items: center; gap: 9px; margin: 0; padding: 0 20px; border: 0; border-radius: 999px; background: #1E1B3A; color: #FFFFFF;
+#ove-ax .dl { height: 46px; display: flex; align-items: center; gap: 9px; margin: 0; padding: 0 20px; border: 1px solid rgba(30,27,58,.16); border-radius: 999px; background: #FFFFFF; color: #1E1B3A;
   font: 600 14px 'Figtree', system-ui, sans-serif; letter-spacing: 0; text-transform: none; cursor: pointer; }
-#ove-ax .dl:hover { background: #2C2852; }
+#ove-ax .dl:hover { border-color: rgba(30,27,58,.3); background: #F6F5FB; }
 #ove-ax .dl svg { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 #ove-ax button:focus-visible, #panel .ove button:focus-visible { outline: 2px solid #5B47D6; outline-offset: 2px; }
 
@@ -21525,9 +21525,10 @@ html[data-ove="on"][data-ove][data-ove]:has(#searchwrap:is(:focus-within, :has(>
 #panel .ove .ove-key i { width: 9px; height: 9px; flex: none; border-radius: 999px; }
 
 /* the sentence */
-#panel .ove .ove-brief { display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; gap: 22px; padding: 28px 30px 32px; border: 1px solid rgba(255,255,255,.85);
+#panel .ove .ove-brief { display: flex; flex-direction: column; align-items: flex-start; gap: 22px; padding: 28px 30px 32px; border: 1px solid rgba(255,255,255,.85);
   background: var(--ove-grad); }
 #panel .ove .ove-pill { display: inline-flex; align-items: center; gap: 6px; padding: 6px 13px; border-radius: 999px; background: rgba(255,255,255,.66); font-size: 13px; font-weight: 400; color: var(--ove-ink2); white-space: nowrap; }
+#panel .ove .ove-pill.q { margin-top: auto; padding: 0; background: none; }
 #panel .ove .ove-pill svg { width: 14px; height: 14px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 #panel .ove .ove-say { max-width: 19em; font-size: 38px; line-height: 1.17; font-weight: 600; letter-spacing: -.025em; text-wrap: pretty; color: var(--ove-ink); }
 
@@ -21549,6 +21550,7 @@ html[data-ove="on"][data-ove][data-ove]:has(#searchwrap:is(:focus-within, :has(>
 
 /* the three numbers */
 #panel .ove .ove-tile { flex: 1 1 280px; min-width: 0; box-sizing: border-box; display: flex; flex-direction: column; padding: 28px 30px; border: 1px solid var(--ove-edge); border-radius: 28px; background: #FFFFFF; }
+#panel .ove .ove-tile:hover { border-color: rgba(111,91,232,.55); background: #FBFAFF; }
 #panel .ove .ove-tile .l { font-size: 14px; font-weight: 600; color: var(--ove-ink2); }
 #panel .ove .ove-tile .n { display: flex; align-items: baseline; gap: 4px 10px; flex-wrap: wrap; margin-top: 8px; font-size: 14px; color: var(--ove-ink2); }
 #panel .ove .ove-tile .n b { font-size: 46px; line-height: 1; font-weight: 700; letter-spacing: -.035em; }
@@ -21571,7 +21573,7 @@ html[data-ove="on"][data-ove][data-ove]:has(#searchwrap:is(:focus-within, :has(>
 /* bookings by fiscal year */
 /* the columns share the width exactly (no gap; each keeps 6px a side), so the average line's points fall on their middles at any width.
    Nothing is drawn inside a column: each year's figure stands in a row under the year labels */
-#panel .ove .ove-cols { position: relative; display: flex; align-items: flex-end; height: 162px; margin-top: 16px; border-bottom: 1.5px solid var(--ove-ink); }
+#panel .ove .ove-cols { position: relative; display: flex; align-items: flex-end; height: 162px; margin-top: 16px; border-bottom: 1px solid rgba(30,27,58,.3); }
 #panel .ove .ove-col { flex: 1; min-width: 0; height: 100%; box-sizing: border-box; padding: 0 6px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; }
 #panel .ove .ove-col i { width: 46px; max-width: 88%; border-radius: 9px 9px 0 0; background: var(--ove-vio-l); }
 #panel .ove .ove-col.now i { box-sizing: border-box; border: 1.5px dashed var(--ove-vio); border-bottom: 0; background: rgba(111,91,232,.10); }
@@ -21664,6 +21666,8 @@ html[data-ove="on"][data-ove][data-ove]:has(#searchwrap:is(:focus-within, :has(>
 #panel .ove .ove-hero { display: flex; gap: 28px 36px; flex-wrap: wrap; padding: 30px 30px 32px; border-radius: 28px; border: 1px solid rgba(255,255,255,.85); background: var(--ove-grad); }
 #panel .ove .ove-hero .ove-tile { padding: 0; border: 0; border-radius: 0; background: none; }
 #panel .ove .ove-hero .ove-tile + .ove-tile { padding-left: 36px; border-left: 1.5px solid rgba(255,255,255,.9); }
+#panel .ove .ove-hero .ove-tile:hover { background: none; }
+#panel .ove .ove-hero .ove-tile:hover .l { color: var(--ove-ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 #panel .ove .ove-hero .ove-tile .n { flex-direction: column; align-items: flex-start; flex-wrap: nowrap; gap: 10px; margin-top: 10px; }
 #panel .ove .ove-hero .ove-tile .n b { font-size: 62px; }
 #panel .ove .ove-hero .ove-tile.pl .ft { margin-top: 16px; }
@@ -21690,6 +21694,7 @@ html[data-ove="on"][data-ove][data-ove]:has(#searchwrap:is(:focus-within, :has(>
 
 #panel .ove .ove-right { flex: 8 1 640px; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 24px; }
 #panel .ove .ove-tile.lav { border-color: transparent; background: var(--ove-lav); } #panel .ove .ove-tile.sky { border-color: transparent; background: var(--ove-sky); } #panel .ove .ove-tile.neu { border-color: transparent; background: var(--ove-neu-bg); }
+#panel .ove .ove-tile.lav:hover { border-color: rgba(111,91,232,.45); background: var(--ove-lav); } #panel .ove .ove-tile.sky:hover { border-color: rgba(59,143,232,.5); background: var(--ove-sky); } #panel .ove .ove-tile.neu:hover { border-color: rgba(30,27,58,.2); background: var(--ove-neu-bg); }
 #panel .ove .ove-right > .ove-book { flex: none; }
 #panel .ove .ove-right .ove-tile { flex: 1 1 200px; }
 #panel .ove .ove-right .ove-tile .n { flex-direction: column; align-items: flex-start; flex-wrap: nowrap; gap: 8px; }
@@ -21702,12 +21707,18 @@ html[data-ove="on"][data-ove][data-ove] .ov9-tip { border: 0; border-radius: 14p
 html[data-ove="on"][data-ove][data-ove] .ov9-tip p, html[data-ove="on"][data-ove][data-ove] .ov9-tip b, html[data-ove="on"][data-ove][data-ove] .ov9-tip span { font-family: var(--ove-f); color: #FFFFFF; }
 
 @media (prefers-reduced-motion: no-preference) {
-  #panel .ove .ove-lk, #panel .ove .ove-more, #panel .ove .ove-col i, #ove-ax .lt button, #ove-ax .dl { transition: background-color .15s ease, color .15s ease; }
+  #panel .ove .ove-lk, #panel .ove .ove-more, #panel .ove .ove-col i, #ove-ax .lt button, #ove-ax .dl, #panel .ove .ove-tile { transition: background-color .15s ease, color .15s ease, border-color .15s ease; }
+  /* the one entrance (the page carries .ove-go only when the Overview has just opened): the columns rise from the baseline, left to right, then the average line is drawn across them */
+  #panel .ove.ove-go .ove-col i { transform-origin: 50% 100%; animation: ove-rise .55s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--i, 0) * 45ms); }
+  #panel .ove.ove-go .ove-roll { animation: ove-wipe .7s cubic-bezier(.4,0,.2,1) both; animation-delay: .5s; }
+  @keyframes ove-rise { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+  @keyframes ove-wipe { from { clip-path: inset(-14px 100% -14px -14px); } to { clip-path: inset(-14px -14px -14px -14px); } }
 }
 /* the one-pager (Download one-pager prints the page): the frame is not printed (the app's own rule for the Overview), the page is drawn
    smaller and tighter so the whole of it lands on one landscape sheet, the cards trade their shadows for a hairline and keep their colours */
 @media print {
   #ove-ini, #ove-hx, #ove-ax { display: none !important; }
+  #panel .ove.ove-go .ove-col i, #panel .ove.ove-go .ove-roll { animation: none; }
   #panel .ov10.ovp1.ovs.ove-p { zoom: .6; min-height: 0; }
   #panel .ove-p > .ovs-mast { margin-bottom: 14px; }
   #panel .ove-p > .ovs-mast, #panel .ove-p > .ovs-mast * { font-family: 'Figtree', system-ui, sans-serif; letter-spacing: 0; text-transform: none; }
@@ -62318,7 +62329,7 @@ const oveOn = () => OVE.on && !state.home && !state.contactId && state.sectionId
 function oveHeadOff() { ['ove-ini', 'ove-hx', 'ove-ax'].forEach(id => { const e = document.getElementById(id); if (e) e.remove(); }); }
 /* called by render() before it draws: the frame's look is on for the Overview tab only */
 function oveApply() { const h = document.documentElement;
-  if (oveOn()) { if (h.getAttribute('data-ove') !== 'on') h.setAttribute('data-ove', 'on'); } else { if (h.hasAttribute('data-ove')) h.removeAttribute('data-ove'); oveHeadOff(); } }
+  if (oveOn()) { if (h.getAttribute('data-ove') !== 'on') h.setAttribute('data-ove', 'on'); } else { if (h.hasAttribute('data-ove')) h.removeAttribute('data-ove'); oveHeadOff(); window.__oveSeen = null; } }
 /* the account's title row gains its initials, three facts, the layout control and the download; all of it leaves with the tab */
 function oveHead(h) { oveHeadOff(); if (!h || !oveOn()) return; const row = document.querySelector('#rechead .titlerow'), nm = document.getElementById('acctname'); if (!row || !nm) return;
   const lt = OVE.pick ? pl2E('div', 'lt', OVE_LAYS.map(([v, l, a]) => pl2E('button', null, l, { type: 'button', 'aria-pressed': String(OVE.lay === v), 'aria-label': a,
@@ -62382,7 +62393,7 @@ function oveBuild(c) {
     : cur > 0 ? `The last twelve months brought ${fm(cur)}, after none the year before` : pri > 0 ? 'Nothing was booked in the last twelve months' : 'Nothing has been booked in the last two years';
   const s2 = s2a ? `${s2a}, and ${play > 0 ? fm(play) + ' is now in play' : 'nothing is in play'}.` : play > 0 ? `${fm(play)} is in play.` : '';
   const say = () => E('p', 'ove-say', [s1, s2].filter(Boolean).join(' '));
-  const stamp = () => E('span', 'ove-pill', [oveIcon('clock'), `Written by rule from the figures of ${c.asOf}`]);
+  const stamp = quiet => E('span', 'ove-pill' + (quiet ? ' q' : ''), [oveIcon('clock'), `Written by rule from the figures of ${c.asOf}`]);
 
   /* ── what needs attention: the app's own alert rules, the ones to act on first and then by the money in them ── */
   const N = [], TAG = { act: 'Act now', watch: 'Watch' }, tag = k => E('span', 'ove-tag ' + k, TAG[k]);
@@ -62459,8 +62470,8 @@ function oveBuild(c) {
       const at = (p, c) => E('i', c, null, { style: `left:${(X(p) / n * 100).toFixed(3)}%;bottom:${(H - Y(p)).toFixed(1)}px` });
       return E('div', 'ove-roll', [svg].concat(roll.map((p, i) => at(p, i === m - 1 ? 'z' : 'p'))), { style: `height:${H}px`, 'aria-hidden': 'true' }); };
     const avgOf = f => (roll.find(p => p.fy === f.fy) || {}).v;
-    const colsEl = E('div', 'ove-cols' + (n <= 5 ? ' few' : ''), FYS.map(f => { const now = f.fy === fyNow, av = avgOf(f);
-      return tip(E('div', 'ove-col' + (now ? ' now' : ''), f.v > 0 ? E('i', null, null, { style: `height:${Math.max(3, Math.round(f.v / mx * H))}px` }) : null), fyL(f.fy) + (now ? ' so far' : ''),
+    const colsEl = E('div', 'ove-cols' + (n <= 5 ? ' few' : ''), FYS.map((f, k) => { const now = f.fy === fyNow, av = avgOf(f);
+      return tip(E('div', 'ove-col' + (now ? ' now' : ''), f.v > 0 ? E('i', null, null, { style: `height:${Math.max(3, Math.round(f.v / mx * H))}px;--i:${k}` }) : null), fyL(f.fy) + (now ? ' so far' : ''),
         [[null, 'net bookings', fm(f.v)]].concat(av != null ? [['#1E1B3A', 'four-year average', fm(av)]] : [])); }).concat(roll.length ? [line()] : []),
       { role: 'img', 'aria-label': `Net bookings by fiscal year, ${fyL(FYS[0].fy)} to ${fyL(fyNow)}. ${FYS.map(f => `${fyL(f.fy)}${f.fy === fyNow ? ' so far' : ''} ${fm(f.v)}`).join(', ')}.`
         + (roll.length ? ` Rolling four-year average: ${roll.map(p => `${fyL(p.fy)} ${fm(p.v)}`).join(', ')}.` : '') });
@@ -62537,9 +62548,13 @@ function oveBuild(c) {
   const kids = lay === 'd2' ? [E('section', 'ove-strip', [say(), stamp()]), E('div', 'ove-hero', tiles('hero')), row([att('f5'), bookings('f7')]), row([inplay('f4'), running('f5'), slot('f4')]), grow(true)]
     : lay === 'd3' ? [E('div', 'ove-two', [E('section', 'ove-panel', [E('div', null, [stamp(), say()]), E('div', 'ove-in ove-att', attention()), OVE.cases ? E('div', 'ove-in ove-cases' + (CS.y1 ? '' : ' nil'), casesBody()) : E('div', 'ove-in ove-who', whoBody())]),
         E('div', 'ove-right', [row(tiles('pastel')), bookings(''), row([inplay('f5'), running('f6')]), grow(true)].filter(Boolean))])]
-    : [row([E('section', 'ove-card ove-brief f7', [stamp(), say()]), att('f5')]), row(tiles('white')), row([bookings('f7'), inplay('f5')]), row([running('f5'), slot('f4'), grow(false)])];
+    : [row([E('section', 'ove-card ove-brief f7', [say(), stamp(true)]), att('f5')]), row(tiles('white')), row([bookings('f7'), inplay('f5')]), row([running('f5'), slot('f4'), grow(false)])];
   const low = s => String(s || '').replace(/\b([A-Z])([a-z]+)\b/g, (m, a, b) => a.toLowerCase() + b), has = v => v != null && /[A-Za-z0-9]/.test(String(v)) ? String(v).trim() : null;
-  return { root: E('div', 'ove ove-' + lay, kids.filter(Boolean)),
+  /* the one entrance: the chart's columns rise and its line is drawn, once, when this account's Overview opens in this arrangement. A redraw
+     of the same page (the attention list opening) does not play it again; a second draw within a quarter of a second is the same opening */
+  const seenK = A + '|' + lay, t1 = (window.performance && performance.now()) || 0, S0 = window.__oveSeen;
+  const goIn = !window.__ov6Peer && (!S0 || S0.k !== seenK || t1 - S0.t < 250); if (goIn && !window.__ov6Peer && (!S0 || S0.k !== seenK)) window.__oveSeen = { k: seenK, t: t1 };
+  return { root: E('div', 'ove ove-' + lay + (goIn ? ' ove-go' : ''), kids.filter(Boolean)),
     head: { ini: ini(name), pills: [[has(acc.vertical), has(acc.industry) && acc.industry !== acc.vertical ? low(acc.industry) : null].filter(Boolean).join(', '),
         isParent(A) ? 'Group of ' + _pl(subsOf(A).length, 'account') : [has(acc.theatre), has(acc.region)].filter(Boolean).join(', '), yr ? `Customer since ${yr}` : ''].filter(Boolean),
       print: () => { const t0 = document.title; document.title = `${acc.name || A} - account brief - ${c.asOf}`; window.print(); document.title = t0; } } };
