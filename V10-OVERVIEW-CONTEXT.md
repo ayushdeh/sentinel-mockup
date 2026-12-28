@@ -22,11 +22,11 @@ File: `sentinel-mockup-dev-v10.html` (opens the same way as v9, workbook beside 
   - **The part-year column in Bookings by fiscal year carries no figure.** Only the record year is labelled, so the last twelve months in Bought is the page's one recent figure. The part-year's amount is still in its tooltip.
   - **"Cases open" moved into the Cases card, and "How it is running" has a third ring, Capacity in use.** The Cases card's line now gives what is open and the customer-raised trend; the median days to close left the page and stays in the Service tab.
 - Left as it is, on purpose: the sentence repeats the Bought and In play figures. It is the summary; the tiles are the figures.
-- 28 Dec, on the Bookings by fiscal year card: "the bookings chart looks quite plain . What can we add?", then "can we add a rolling four years average line? Show me a mockup", then "go with A but can we stylize the line?" (A was a figure on every full year). v10.5 (see `git log --oneline`):
-  - **Every full year carries its figure**, the record year in bold. The figures stand in the foot of their columns, so the line never runs through them. A column too short to hold its figure, or one whose foot the line crosses, carries it on top. The part-year still carries none.
-  - **A rolling four-year average line runs over the columns** (`OVE.roll`): smooth, lighter where it starts and dark where it ends, a small dot at its first point and a ring at its last. A key above the chart reads "Four-year average, now $X". The column tooltip gains the year's average.
+- 28 Dec, on the Bookings by fiscal year card: "the bookings chart looks quite plain . What can we add?", then "can we add a rolling four years average line? Show me a mockup", then "go with A but can we stylize the line?" (A was a figure on every full year). v10.5 put the figures inside the columns and drew a gradient line outlined in white. He sent a screenshot of it: "the viz doesn't look good". The line started in mid-air, its outline cut the tops of the columns, and the figures in the columns made it heavy. Shown three reworks, he chose the first: "go ahead with 1". v10.6 (see `git log --oneline`):
+  - **Nothing is drawn inside a column.** Every full year's figure stands in a row under the year labels, the record year in bold. The part-year still carries none. The columns are a little slimmer.
+  - **The rolling four-year average is one thin dark line over the columns** (`OVE.roll`), with a point on each year and a ring on the last. No outline, no colour fade. A key above the chart reads "Four-year average, now $X". The column tooltip gives the year's average.
   - The line needs five full years of bookings to draw two points. 34 of the 81 accounts have that; the other 47 show the chart with its figures and no line and no key.
-  - He was shown two other treatments of the line (dotted; solid with a soft shadow) and a three-year and two-year window (42 and 57 accounts). Neither is built.
+  - Not built, and shown to him: the line run across the whole chart with the early years dotted (the average of the years there are); a mark on each column in place of the line; a three-year and a two-year window (42 and 57 accounts).
 - Next: his review.
 
 ## What the page holds
@@ -38,7 +38,7 @@ The same nine things in each arrangement, and nothing else:
 3. **Bought.** Lifetime net bookings; one line: the last twelve months against the year before.
 4. **In play.** Open pipeline plus renewals due in 12 months; one line: how many open deals and renewals that is.
 5. **Running.** The number of arrays; one line: their capacity and how many sites.
-6. **Bookings by fiscal year.** One colour, the year in progress darker, a figure in each full year's column, the rolling four-year average as a line over them, one line of text under it.
+6. **Bookings by fiscal year.** One colour, the year in progress darker, each full year's figure in a row under the year labels, the rolling four-year average as a thin line with a point on each year, one line of text under it.
 7. **In play, in detail.** Committed, not yet, renewals; the three largest deals; the share due by the end of the fiscal quarter.
 8. **How it is running.** Three rings about the fleet: arrays in contract, features in use against the industry, capacity in use. Facts only, no judgement.
 9. **Cases** (how many the last twelve months raised, who found them, what is open now, customer-raised cases against the year before) and **Room to grow** (the largest next best offer on record, and the change in capacity in use).
@@ -79,7 +79,7 @@ All in one object, `OVE`, in the app script (search for `const OVE =`):
 
 | `OVE.roll` | `true` | The rolling four-year average line on Bookings by fiscal year, and its key. `false` draws the chart without it. |
 
-The v10.4 changes have no switch, at his word. To undo them, revert that commit. In v10.5 the line has a switch; the figures on every full year do not.
+The v10.4 changes have no switch, at his word. To undo them, revert that commit. The line (v10.5, redrawn in v10.6) has a switch; the figures on every full year do not.
 
 He is keeping all three arrangements as options, so `OVE.pick` stays `true`. To show only one: set `OVE.lay` to it and `OVE.pick` to `false`.
 
@@ -131,7 +131,7 @@ Download one-pager prints the page, as before. The whole page lands on one lands
 - The breadcrumb row stays above the account's name. The pictures did not show it; it is how a reader gets back to the portfolio, the group or a site.
 - The pictures show "Who holds it". The page shows Cases in its place, at his request on 28 Dec.
 - The pictures show a small chart in each of the three numbers. The page shows them plain, since 28 Dec.
-- The pictures show the bookings columns with one figure and no line. The page shows a figure in every full year and the four-year average line, since 28 Dec.
+- The pictures show the bookings columns with one figure and no line. The page shows a figure for every full year under the year labels, and the four-year average line, since 28 Dec.
 
 ## Checked, and not checked
 
@@ -159,6 +159,8 @@ Checked again on 28 Dec for v10.3, the same way: the script parses; all 81 accou
 Checked again on 28 Dec for v10.4, the same way: the script parses; all 81 accounts open with no script error and no broken text; in each, the capacity ring shows the figure the Capacity view's own measure gives; no account shows "Cases open" in "How it is running"; the part-year's amount is in its tooltip; Kentworth Group looked at in D and D3; the download is one page in all three, on Letter and A4. The change touches only the Overview's own builder, so other tabs were not compared again.
 
 Checked again on 28 Dec for v10.5, the same way: the script parses; all 81 accounts open with no script error and no broken text; 34 carry the line and its key, 47 carry neither; no figure spills out of its column or runs into its neighbour; the line's two ends stay inside the chart; the tooltip on a column gives the year's average; `OVE.roll = false` removes the line and the key; Kentworth Group looked at in all three arrangements, and the chart alone on four other accounts (one with a steep rise, a group, two with two years of bookings); the download is one page in all three, on Letter and A4, and the line prints. The change touches only the Overview's own builder, so other tabs were not compared again.
+
+Checked again on 28 Dec for v10.6, the same way: the script parses; all 81 accounts open with no script error and no broken text, at 1440 and at 1100 wide; 34 carry the line and its key, 47 carry neither; the line has one point for each year it covers and every point stays inside the chart; no figure spills out of its slot under the axis and each full year with bookings has one; the tooltip on a column gives the year's average; `OVE.roll = false` removes the line and the key; Kentworth Group looked at in all three arrangements, and the chart alone on four other accounts, the one in his screenshot among them; the download is one page in all three, on Letter and A4. The change touches only the Overview's own builder, so other tabs were not compared again.
 
 Not checked: Safari and Firefox, a wall screen, a screen reader, a real printer. Figures were not reconciled account by account against their tabs; Ayushman asked for a mockup, not a data check.
 
