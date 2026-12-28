@@ -37,7 +37,11 @@ File: `sentinel-mockup-dev-v10.html` (opens the same way as v9, workbook beside 
   6. **The three origins of cases are rows**, the count first and right-aligned, where the third key fell alone to a second line.
   7. **Ring captions are one line each.** A long one may take two in D3, and any may in a window under 1280 wide. The rings shrink with their card.
   8. **Accounts with little data**: an account with no cases gets a narrower Cases card with one quiet line in its middle; In play with no deals says "No open deals."; a ring with no figure is an empty track; the chart's columns are wider when there are five years or fewer; the record-year line is left out under three years of bookings.
-- Next: the second pass (9 and 10: card edges and shapes, type sizes and weights), then his review.
+- v10.8 (see `git log --oneline`), the second pass, also with no switches:
+  9. **Card edges and shapes.** The white cards and the three numbers carry a hairline (`--ove-edge`), so they hold their edge where the page's ground fades to near-white. One corner radius for every card, band and strip (28px; the cards inside D3's panel keep 22px). One padding (28px above and below, 30px at the sides), so the sentence, the three numbers and every card's title start on the same line down the page.
+  10. **Type.** Four text sizes where there were eight: 13px for labels, 14px for running text, 15.5px for a row's headline, 17px for a card's title. Three weights where there were five: 400, 600, 700. The figures keep their own sizes. Under the chart the record year is in bold and the other years in the regular weight.
+  - Found on the way: the Everpure theme sets `box-shadow: none !important` on every element, so the shadows this page's styles asked for were never drawn. They are taken out of the styles; the hairline does their work.
+- Next: his review.
 
 ## What the page holds
 
@@ -174,6 +178,8 @@ Checked again on 28 Dec for v10.5, the same way: the script parses; all 81 accou
 Checked again on 28 Dec for v10.6, the same way: the script parses; all 81 accounts open with no script error and no broken text, at 1440 and at 1100 wide; 34 carry the line and its key, 47 carry neither; the line has one point for each year it covers and every point stays inside the chart; no figure spills out of its slot under the axis and each full year with bookings has one; the tooltip on a column gives the year's average; `OVE.roll = false` removes the line and the key; Kentworth Group looked at in all three arrangements, and the chart alone on four other accounts, the one in his screenshot among them; the download is one page in all three, on Letter and A4. The change touches only the Overview's own builder, so other tabs were not compared again.
 
 Checked again on 28 Dec for v10.7, the same way: the script parses; all 81 accounts open in all three arrangements (243 draws) at 1440 and at 1100 wide with no script error, no broken text and no sideways scroll; no ring caption runs into its neighbour or out of its card; nothing spills out of a card and no figure is cut off; 25 accounts show the quiet Cases card and 33 "No open deals."; Kentworth Group looked at in all three arrangements, with the attention list open, and at 1100 wide; a small account looked at in D; the download is one page in all three, on Letter and A4. The change touches only the Overview's own builder, so other tabs were not compared again.
+
+Checked again on 28 Dec for v10.8, the same way as v10.7: 243 draws at 1440 and at 1100 wide with no script error, no broken text, no sideways scroll, no clash, no spill and nothing cut off; the styles now hold only the four text sizes and three weights named above; Kentworth Group looked at in all three arrangements and a small account in D and D3; the download is one page in all three, on Letter and A4.
 
 Not checked: Safari and Firefox, a wall screen, a screen reader, a real printer. Figures were not reconciled account by account against their tabs; Ayushman asked for a mockup, not a data check.
 

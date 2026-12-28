@@ -21426,7 +21426,7 @@ html[data-ove="on"][data-ove][data-ove] { --ove-ink: #1E1B3A; --ove-ink2: #4A476
   --ove-vio: #6F5BE8; --ove-vio-d: #5B47D6; --ove-vio-l: #C9C1F8; --ove-lav: #ECE8FF; --ove-blu: #3B8FE8; --ove-blu-d: #2A6FCC; --ove-blu-l: #B5D6F8; --ove-sky: #DFEEFF;
   --ove-grn: #22A36B; --ove-grn-d: #157A50; --ove-rose: #E5484D; --ove-rose-t: #B4233A; --ove-rose-bg: #FFE3EA; --ove-amb: #F0A322; --ove-amb-t: #7A4F00; --ove-amb-bg: #FFF2CC;
   --ove-neu: #3A3270; --ove-neu-m: #8E89B5; --ove-neu-l: #CFCBE6; --ove-neu-bg: #EFEDF8; --ove-f: 'Figtree', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --ove-sh: 0 20px 44px -28px rgba(62,50,140,.30); --ove-grad: linear-gradient(118deg, #E6DFFF 0%, #DFEAFF 54%, #DBF4EA 100%); }
+  --ove-edge: rgba(30,27,58,.085); --ove-grad: linear-gradient(118deg, #E6DFFF 0%, #DFEAFF 54%, #DBF4EA 100%); }
 
 /* ---------- the frame, while the Overview is open ---------- */
 @media screen {
@@ -21496,26 +21496,26 @@ html[data-ove="on"][data-ove][data-ove]:has(#searchwrap:is(:focus-within, :has(>
 
 /* ---------- the page ---------- */
 #panel .ov10.ovp1.ovs.ove-p { display: block; }
-#panel .ove { display: flex; flex-direction: column; gap: 24px; font-family: var(--ove-f); font-size: 15px; line-height: 1.4; color: var(--ove-ink); }
+#panel .ove { display: flex; flex-direction: column; gap: 24px; font-family: var(--ove-f); font-size: 14px; line-height: 1.4; color: var(--ove-ink); }
 #panel .ove h2, #panel .ove p { margin: 0; font-family: var(--ove-f); letter-spacing: 0; text-transform: none; }
 #panel .ove button { margin: 0; padding: 0; border: 0; background: none; font: inherit; letter-spacing: inherit; text-transform: none; color: inherit; text-align: left; cursor: pointer; }
 #panel .ove b { font-weight: 700; color: var(--ove-ink); }
 #panel .ove i { font-style: normal; }
 #panel .ove .ove-row { display: flex; gap: 24px; flex-wrap: wrap; }
-#panel .ove .ove-card { flex: 1 1 300px; min-width: 0; box-sizing: border-box; display: flex; flex-direction: column; padding: 28px 30px; border-radius: 28px; background: #FFFFFF; box-shadow: var(--ove-sh); }
+#panel .ove .ove-card { flex: 1 1 300px; min-width: 0; box-sizing: border-box; display: flex; flex-direction: column; padding: 28px 30px; border: 1px solid var(--ove-edge); border-radius: 28px; background: #FFFFFF; }
 /* the shares of a row: a card takes its share of the whole row, and drops to the next line once it would be narrower than its least width */
 #panel .ove .f7 { flex: 7 1 0; min-width: 480px; } #panel .ove .f6 { flex: 6 1 0; min-width: 360px; } #panel .ove .f5 { flex: 5 1 0; min-width: 360px; } #panel .ove .f4 { flex: 4 1 0; min-width: 300px; } #panel .ove .f3 { flex: 3 1 0; min-width: 240px; }
 @media (max-width: 560px) { #panel .ove .f7, #panel .ove .f6, #panel .ove .f5, #panel .ove .f4, #panel .ove .f3 { min-width: 100%; } }
 #panel .ove .ove-h { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 32px; }
 #panel .ove .ove-h h2 { font-size: 17px; line-height: 1.25; font-weight: 700; letter-spacing: -.01em; color: var(--ove-ink); }
-#panel .ove .ove-h .r { display: flex; align-items: center; gap: 10px; font-size: 13.5px; color: var(--ove-ink2); }
+#panel .ove .ove-h .r { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--ove-ink2); }
 #panel .ove .ove-lk { padding: 7px 14px; border-radius: 999px; background: var(--ove-soft); font-size: 13px; font-weight: 600; color: var(--ove-ink2); white-space: nowrap; }
 #panel .ove .ove-lk:hover { background: rgba(30,27,58,.09); color: var(--ove-ink); }
-#panel .ove .ove-note { margin-top: 18px; font-size: 14.5px; text-wrap: pretty; color: var(--ove-ink2); }
+#panel .ove .ove-note { margin-top: 18px; font-size: 14px; text-wrap: pretty; color: var(--ove-ink2); }
 /* a card's closing line sits at its foot, so the last lines of the cards in a row stand level */
 #panel .ove .ove-card > .ove-note:last-child, #panel .ove .ove-card > .ove-more:last-child { margin-top: auto; }
 #panel .ove .ove-card > .ove-note:last-child { padding-top: 16px; }
-#panel .ove .ove-none { margin-top: 18px; font-size: 14.5px; color: var(--ove-ink3); }
+#panel .ove .ove-none { margin-top: 18px; font-size: 14px; color: var(--ove-ink3); }
 /* nothing to show: one quiet line in the middle of the room it has */
 #panel .ove .ove-none.mid { margin: auto; padding: 18px 0; text-align: center; }
 #panel .ove .ove-card.nil { min-width: 220px; }
@@ -21525,31 +21525,30 @@ html[data-ove="on"][data-ove][data-ove]:has(#searchwrap:is(:focus-within, :has(>
 #panel .ove .ove-key i { width: 9px; height: 9px; flex: none; border-radius: 999px; }
 
 /* the sentence */
-#panel .ove .ove-brief { display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; gap: 22px; padding: 34px 40px 38px; border-radius: 32px; border: 1px solid rgba(255,255,255,.85);
-  background: var(--ove-grad); box-shadow: none; }
-#panel .ove .ove-pill { display: inline-flex; align-items: center; gap: 6px; padding: 6px 13px; border-radius: 999px; background: rgba(255,255,255,.66); font-size: 13px; font-weight: 500; color: var(--ove-ink2); white-space: nowrap; }
+#panel .ove .ove-brief { display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; gap: 22px; padding: 28px 30px 32px; border: 1px solid rgba(255,255,255,.85);
+  background: var(--ove-grad); }
+#panel .ove .ove-pill { display: inline-flex; align-items: center; gap: 6px; padding: 6px 13px; border-radius: 999px; background: rgba(255,255,255,.66); font-size: 13px; font-weight: 400; color: var(--ove-ink2); white-space: nowrap; }
 #panel .ove .ove-pill svg { width: 14px; height: 14px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 #panel .ove .ove-say { max-width: 19em; font-size: 38px; line-height: 1.17; font-weight: 600; letter-spacing: -.025em; text-wrap: pretty; color: var(--ove-ink); }
 
 /* needs attention */
-#panel .ove .ove-att { padding: 26px 30px 24px; }
 #panel .ove .ove-needs { margin-top: 6px; }
 #panel .ove .ove-att .ove-h .r .ove-tag { margin-right: 0; }
 #panel .ove .ove-need { width: 100%; display: flex; align-items: center; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--ove-line); border-radius: 0; }
 #panel .ove .ove-need:last-child { border-bottom: 0; }
 #panel .ove .ove-grp { display: flex; justify-content: flex-end; padding: 14px 0 0; }
 #panel .ove .ove-need .v { flex: none; width: 104px; font-size: 28px; line-height: 1; font-weight: 700; letter-spacing: -.035em; color: var(--ove-ink); }
-#panel .ove .ove-need .t { flex: 1; min-width: 0; font-size: 13.5px; line-height: 1.35; color: var(--ove-ink3); }
+#panel .ove .ove-need .t { flex: 1; min-width: 0; font-size: 14px; line-height: 1.35; color: var(--ove-ink3); }
 #panel .ove .ove-need .t b { display: block; font-size: 15.5px; font-weight: 600; }
 #panel .ove .ove-need:hover .t b { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
-#panel .ove .ove-more { align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; margin-top: 6px; min-height: 32px; padding: 0 12px 0 14px; margin-left: -14px; border-radius: 999px; font-size: 13.5px; font-weight: 600; color: var(--ove-ink2); }
+#panel .ove .ove-more { align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; margin-top: 6px; min-height: 32px; padding: 0 12px 0 14px; margin-left: -14px; border-radius: 999px; font-size: 13px; font-weight: 600; color: var(--ove-ink2); }
 #panel .ove .ove-more svg { width: 14px; height: 14px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 #panel .ove .ove-more[aria-expanded="true"] svg { transform: rotate(180deg); }
 #panel .ove .ove-card > .ove-more:last-child { margin-bottom: -4px; }
 #panel .ove .ove-more:hover { background: var(--ove-soft); color: var(--ove-ink); }
 
 /* the three numbers */
-#panel .ove .ove-tile { flex: 1 1 280px; min-width: 0; box-sizing: border-box; display: flex; flex-direction: column; padding: 26px 28px; border-radius: 28px; background: #FFFFFF; box-shadow: var(--ove-sh); }
+#panel .ove .ove-tile { flex: 1 1 280px; min-width: 0; box-sizing: border-box; display: flex; flex-direction: column; padding: 28px 30px; border: 1px solid var(--ove-edge); border-radius: 28px; background: #FFFFFF; }
 #panel .ove .ove-tile .l { font-size: 14px; font-weight: 600; color: var(--ove-ink2); }
 #panel .ove .ove-tile .n { display: flex; align-items: baseline; gap: 4px 10px; flex-wrap: wrap; margin-top: 8px; font-size: 14px; color: var(--ove-ink2); }
 #panel .ove .ove-tile .n b { font-size: 46px; line-height: 1; font-weight: 700; letter-spacing: -.035em; }
@@ -21558,6 +21557,7 @@ html[data-ove="on"][data-ove][data-ove]:has(#searchwrap:is(:focus-within, :has(>
 /* plain (OVE.plain): a number and one line; the charts are in the cards below */
 #panel .ove .ove-tile.pl .ft { display: block; margin-top: 14px; font-size: 14px; line-height: 1.4; }
 #panel .ove .ove-tile.pl .ft b { white-space: nowrap; }
+#panel .ove .ove-right .ove-tile.pl .ft { text-wrap: balance; }
 #panel .ove .ove-mini { display: flex; align-items: flex-end; gap: 3px; height: 38px; }
 #panel .ove .ove-mini i { flex: 1; min-height: 3px; border-radius: 3px 3px 0 0; background: var(--ove-vio-l); }
 #panel .ove .ove-mini i.hi { background: var(--ove-vio); }
@@ -21587,27 +21587,27 @@ html[data-ove="on"][data-ove][data-ove]:has(#searchwrap:is(:focus-within, :has(>
 #panel .ove .ove-key.ln i { width: 22px; height: 2.5px; border-radius: 2px; background: #1E1B3A; }
 #panel .ove .ove-x { display: flex; margin-top: 6px; font-size: 13px; color: var(--ove-ink2); }
 #panel .ove .ove-x span { flex: 1; min-width: 0; text-align: center; white-space: nowrap; }
-#panel .ove .ove-xv { display: flex; margin-top: 1px; font-size: 14px; font-weight: 600; letter-spacing: -.01em; color: var(--ove-ink); }
+#panel .ove .ove-xv { display: flex; margin-top: 1px; font-size: 14px; font-weight: 400; letter-spacing: -.01em; color: var(--ove-ink); }
 #panel .ove .ove-xv span { flex: 1; min-width: 0; text-align: center; white-space: nowrap; }
-#panel .ove .ove-xv span.top { font-weight: 800; }
+#panel .ove .ove-xv span.top { font-weight: 700; }
 
 /* in play */
 #panel .ove .ove-inplay .ove-seg { margin-top: 14px; }
-#panel .ove .ove-keys { display: flex; gap: 4px 16px; flex-wrap: wrap; margin-top: 10px; font-size: 13.5px; color: var(--ove-ink2); }
+#panel .ove .ove-keys { display: flex; gap: 4px 16px; flex-wrap: wrap; margin-top: 10px; font-size: 14px; color: var(--ove-ink2); }
 #panel .ove .ove-deals { margin-top: 14px; padding-top: 4px; border-top: 1px solid var(--ove-line); }
-#panel .ove .ove-deal { display: flex; align-items: center; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--ove-line); }
+#panel .ove .ove-deal { display: flex; align-items: center; gap: 10px; padding: 11px 0; border-bottom: 1px solid var(--ove-line); }
 #panel .ove .ove-deal:last-child { border-bottom: 0; }
-#panel .ove .ove-deal .nm { flex: 1; min-width: 0; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-size: 15px; line-height: 1.3; font-weight: 600; }
-#panel .ove .ove-deal .w { flex: none; font-size: 13.5px; color: var(--ove-ink3); white-space: nowrap; }
+#panel .ove .ove-deal .nm { flex: 1; min-width: 0; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-size: 15.5px; line-height: 1.3; font-weight: 600; }
+#panel .ove .ove-deal .w { flex: none; font-size: 14px; color: var(--ove-ink3); white-space: nowrap; }
 #panel .ove .ove-deal .ove-tag { padding: 4px 10px; }
-#panel .ove .ove-deal .v { flex: none; min-width: 62px; text-align: right; font-size: 16px; font-weight: 700; font-variant-numeric: tabular-nums; }
+#panel .ove .ove-deal .v { flex: none; min-width: 54px; text-align: right; font-size: 15.5px; font-weight: 700; font-variant-numeric: tabular-nums; }
 #panel .ove .ove-inplay .ove-note { margin-top: 10px; }
 #panel .ove .ove-card.ove-inplay > .ove-note:last-child { padding-top: 6px; }
 
 /* how it is running */
 #panel .ove .ove-mts { display: flex; align-items: flex-start; gap: 12px; margin: auto 0; padding-top: 20px; }
-#panel .ove .ove-mt { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; font-size: 13.5px; line-height: 1.35; color: var(--ove-ink2); }
-#panel .ove .ove-mt b.t { display: block; font-size: 14.5px; font-weight: 600; white-space: nowrap; }
+#panel .ove .ove-mt { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; font-size: 14px; line-height: 1.35; color: var(--ove-ink2); }
+#panel .ove .ove-mt b.t { display: block; font-size: 14px; font-weight: 600; white-space: nowrap; }
 #panel .ove .ove-mt .s { display: flex; align-items: center; justify-content: center; gap: 6px; white-space: nowrap; }
 #panel .ove .ove-mt .s i.ln { width: 14px; height: 2.5px; flex: none; border-radius: 2px; background: var(--ove-neu-m); }
 #panel .ove .ove-ring { position: relative; flex: none; width: min(var(--ove-ring, 118px), 100%); aspect-ratio: 1; container-type: inline-size; }
@@ -21620,15 +21620,15 @@ html[data-ove="on"][data-ove][data-ove]:has(#searchwrap:is(:focus-within, :has(>
 
 /* who holds it */
 #panel .ove .ove-sp { display: flex; align-items: center; gap: 14px; margin-top: 18px; }
-#panel .ove .ove-av { width: 52px; height: 52px; flex: none; display: flex; align-items: center; justify-content: center; border-radius: 999px; background: var(--ove-lav); color: var(--ove-vio-d); font-size: 16px; font-weight: 700; }
-#panel .ove .ove-sp .t { flex: 1; min-width: 0; font-size: 13.5px; line-height: 1.35; color: var(--ove-ink3); }
-#panel .ove .ove-sp .t b { display: block; font-size: 16px; }
+#panel .ove .ove-av { width: 52px; height: 52px; flex: none; display: flex; align-items: center; justify-content: center; border-radius: 999px; background: var(--ove-lav); color: var(--ove-vio-d); font-size: 15.5px; font-weight: 700; }
+#panel .ove .ove-sp .t { flex: 1; min-width: 0; font-size: 14px; line-height: 1.35; color: var(--ove-ink3); }
+#panel .ove .ove-sp .t b { display: block; font-size: 15.5px; }
 #panel .ove .ove-sp .t span { display: block; }
 #panel .ove .ove-st { display: inline-flex; align-items: center; gap: 6px; flex: none; padding: 5px 12px 5px 9px; border-radius: 999px; background: var(--ove-neu-bg); font-size: 13px; font-weight: 600; color: var(--ove-ink2); white-space: nowrap; }
 #panel .ove .ove-st.pos { color: var(--ove-ink); } #panel .ove .ove-st.neg { background: var(--ove-rose-bg); color: var(--ove-rose-t); }
 #panel .ove .ove-st svg { width: 11px; height: 11px; flex: none; fill: currentColor; }
 #panel .ove .ove-con { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--ove-line); }
-#panel .ove .ove-con .k { margin-bottom: 8px; font-size: 15px; font-weight: 600; color: var(--ove-ink); }
+#panel .ove .ove-con .k { margin-bottom: 8px; font-size: 15.5px; font-weight: 600; color: var(--ove-ink); }
 #panel .ove .ove-con .ps { display: flex; gap: 6px; flex-wrap: wrap; }
 #panel .ove .ove-who .ove-note { margin-top: 16px; }
 
@@ -21644,11 +21644,11 @@ html[data-ove="on"][data-ove][data-ove]:has(#searchwrap:is(:focus-within, :has(>
 #panel .ove .ove-panel .ove-cn b { font-size: 38px; }
 
 /* room to grow */
-#panel .ove .ove-grow { display: flex; flex-direction: column; border: 1px solid rgba(255,255,255,.85); background: linear-gradient(150deg, #DFF5EA 0%, #DFEAFF 100%); box-shadow: none; }
+#panel .ove .ove-grow { display: flex; flex-direction: column; border: 1px solid rgba(255,255,255,.85); background: linear-gradient(150deg, #DFF5EA 0%, #DFEAFF 100%); }
 #panel .ove .ove-gn { display: flex; align-items: baseline; gap: 4px 10px; flex-wrap: wrap; margin-top: 18px; font-size: 14px; color: var(--ove-ink2); }
 #panel .ove .ove-grow .big { font-size: 46px; line-height: 1; font-weight: 700; letter-spacing: -.035em; }
-#panel .ove .ove-grow p { margin-top: 12px; font-size: 14.5px; line-height: 1.4; text-wrap: pretty; color: var(--ove-ink2); }
-#panel .ove .ove-grow p.sg { margin-top: auto; padding-top: 16px; font-size: 13.5px; }
+#panel .ove .ove-grow p { margin-top: 12px; font-size: 14px; line-height: 1.4; text-wrap: pretty; color: var(--ove-ink2); }
+#panel .ove .ove-grow p.sg { margin-top: auto; padding-top: 16px; }
 #panel .ove .ove-grow.strip { flex: none; flex-direction: row; align-items: center; gap: 10px 28px; flex-wrap: wrap; padding: 20px 30px; }
 #panel .ove .ove-grow.strip .ove-h { min-height: 0; }
 #panel .ove .ove-grow.strip .ove-gn { margin-top: 0; }
@@ -21657,24 +21657,23 @@ html[data-ove="on"][data-ove][data-ove]:has(#searchwrap:is(:focus-within, :has(>
 #panel .ove .ove-grow.strip p, #panel .ove .ove-grow.strip p.sg { margin-top: 0; padding-top: 0; }
 
 /* D2: the sentence as a strip, the three numbers in one band */
-#panel .ove .ove-strip { display: flex; align-items: center; justify-content: space-between; gap: 12px 28px; flex-wrap: wrap; padding: 18px 28px; border-radius: 24px; border: 1px solid rgba(255,255,255,.92);
-  background: rgba(255,255,255,.78); box-shadow: 0 16px 36px -22px rgba(62,50,140,.28); }
+#panel .ove .ove-strip { display: flex; align-items: center; justify-content: space-between; gap: 12px 28px; flex-wrap: wrap; padding: 18px 30px; border-radius: 28px; border: 1px solid var(--ove-edge);
+  background: rgba(255,255,255,.78); }
 #panel .ove .ove-strip .ove-say { flex: 1 1 600px; max-width: none; font-size: 20px; line-height: 1.3; letter-spacing: -.012em; }
 #panel .ove .ove-strip .ove-pill { background: var(--ove-soft); }
-#panel .ove .ove-hero { display: flex; gap: 28px 36px; flex-wrap: wrap; padding: 34px 44px 36px; border-radius: 32px; border: 1px solid rgba(255,255,255,.85); background: var(--ove-grad); }
-#panel .ove .ove-hero .ove-tile { padding: 0; border-radius: 0; background: none; box-shadow: none; }
+#panel .ove .ove-hero { display: flex; gap: 28px 36px; flex-wrap: wrap; padding: 30px 30px 32px; border-radius: 28px; border: 1px solid rgba(255,255,255,.85); background: var(--ove-grad); }
+#panel .ove .ove-hero .ove-tile { padding: 0; border: 0; border-radius: 0; background: none; }
 #panel .ove .ove-hero .ove-tile + .ove-tile { padding-left: 36px; border-left: 1.5px solid rgba(255,255,255,.9); }
-#panel .ove .ove-hero .ove-tile .l { font-size: 15px; }
-#panel .ove .ove-hero .ove-tile .n { flex-direction: column; align-items: flex-start; flex-wrap: nowrap; gap: 10px; margin-top: 10px; font-size: 14.5px; }
+#panel .ove .ove-hero .ove-tile .n { flex-direction: column; align-items: flex-start; flex-wrap: nowrap; gap: 10px; margin-top: 10px; }
 #panel .ove .ove-hero .ove-tile .n b { font-size: 62px; }
-#panel .ove .ove-hero .ove-tile.pl .ft { margin-top: 16px; font-size: 14.5px; }
+#panel .ove .ove-hero .ove-tile.pl .ft { margin-top: 16px; }
 #panel .ove .ove-hero .ove-mini { height: 40px; }
 #panel .ove .ove-hero .ove-mini i, #panel .ove .ove-tile.lav .ove-mini i { background: #FFFFFF; }
 #panel .ove .ove-hero .ove-mini i.hi, #panel .ove .ove-tile.lav .ove-mini i.hi { background: var(--ove-vio-d); }
 
 /* D3: a panel down the left, the numbers and charts to its right */
 #panel .ove .ove-two { display: flex; gap: 24px; flex-wrap: wrap; align-items: stretch; }
-#panel .ove .ove-panel { flex: 4 1 360px; min-width: 0; box-sizing: border-box; display: flex; flex-direction: column; gap: 22px; padding: 30px; border-radius: 32px;
+#panel .ove .ove-panel { flex: 4 1 360px; min-width: 0; box-sizing: border-box; display: flex; flex-direction: column; gap: 22px; padding: 30px; border-radius: 28px;
   border: 1px solid rgba(255,255,255,.85); background: linear-gradient(180deg, #E6DFFF 0%, #DFEAFF 55%, #DBF4EA 100%); }
 #panel .ove .ove-panel .ove-say { margin-top: 18px; max-width: none; font-size: 33px; line-height: 1.19; letter-spacing: -.024em; }
 #panel .ove .ove-panel .ove-in { padding: 20px 22px 18px; border-radius: 22px; background: rgba(255,255,255,.8); }
@@ -21689,9 +21688,8 @@ html[data-ove="on"][data-ove][data-ove]:has(#searchwrap:is(:focus-within, :has(>
 #panel .ove.ove-d3 .ove-run { --ove-ring: 112px; }
 #panel .ove.ove-d3 .ove-mt .s.w { display: block; white-space: normal; text-wrap: balance; }
 
-#panel .ove .ove-panel .ove-need .t b { font-size: 15px; }
 #panel .ove .ove-right { flex: 8 1 640px; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 24px; }
-#panel .ove .ove-tile.lav { background: var(--ove-lav); box-shadow: none; } #panel .ove .ove-tile.sky { background: var(--ove-sky); box-shadow: none; } #panel .ove .ove-tile.neu { background: var(--ove-neu-bg); box-shadow: none; }
+#panel .ove .ove-tile.lav { border-color: transparent; background: var(--ove-lav); } #panel .ove .ove-tile.sky { border-color: transparent; background: var(--ove-sky); } #panel .ove .ove-tile.neu { border-color: transparent; background: var(--ove-neu-bg); }
 #panel .ove .ove-right > .ove-book { flex: none; }
 #panel .ove .ove-right .ove-tile { flex: 1 1 200px; }
 #panel .ove .ove-right .ove-tile .n { flex-direction: column; align-items: flex-start; flex-wrap: nowrap; gap: 8px; }
@@ -21714,20 +21712,19 @@ html[data-ove="on"][data-ove][data-ove] .ov9-tip p, html[data-ove="on"][data-ove
   #panel .ove-p > .ovs-mast { margin-bottom: 14px; }
   #panel .ove-p > .ovs-mast, #panel .ove-p > .ovs-mast * { font-family: 'Figtree', system-ui, sans-serif; letter-spacing: 0; text-transform: none; }
   #panel .ove, #panel .ove .ove-row, #panel .ove .ove-two, #panel .ove .ove-right { gap: 12px; }
-  #panel .ove .ove-card, #panel .ove .ove-tile { padding: 18px 22px; box-shadow: none; border: 1px solid #DAD7EA; break-inside: avoid; }
+  #panel .ove .ove-card, #panel .ove .ove-tile { padding: 18px 22px; border: 1px solid #DAD7EA; break-inside: avoid; }
   #panel .ove .ove-brief { padding: 22px 28px 24px; gap: 14px; }
   #panel .ove .ove-say { max-width: 26em; font-size: 30px; }
-  #panel .ove .ove-att { padding: 16px 22px; }
   #panel .ove .ove-need { padding: 10px 0; }
   #panel .ove .ove-tile .vis { margin-top: 14px; }
   #panel .ove .ove-mts { margin-top: 14px; }
   #panel .ove .ove-ring, #panel .ove.ove-d2 .ove-ring, #panel .ove.ove-d3 .ove-ring { width: 88px; }
   #panel .ove .ove-hero { padding: 22px 30px; }
   #panel .ove .ove-hero .ove-tile, #panel .ove .ove-panel .ove-in { border: 0; }
-  #panel .ove .ove-hero .ove-tile { padding: 0; }
+  #panel .ove .ove-hero .ove-tile { padding: 0; border: 0; }
   #panel .ove .ove-hero .ove-tile + .ove-tile { padding-left: 36px; border-left: 1.5px solid rgba(255,255,255,.9); }
   #panel .ove .ove-hero .ove-tile .n b { font-size: 50px; }
-  #panel .ove .ove-strip { padding: 12px 22px; box-shadow: none; border: 1px solid #DAD7EA; }
+  #panel .ove .ove-strip { padding: 12px 22px; border: 1px solid #DAD7EA; }
   #panel .ove .ove-panel { padding: 20px; gap: 12px; }
   #panel .ove .ove-panel .ove-say { font-size: 27px; margin-top: 12px; }
   #panel .ove .ove-panel .ove-in { padding: 14px 18px; }
