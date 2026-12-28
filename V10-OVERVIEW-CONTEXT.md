@@ -16,7 +16,9 @@ File: `sentinel-mockup-dev-v10.html` (opens the same way as v9, workbook beside 
 - 28 Dec, v10.1 (`acdcc0f`): the browser tab's title says v10. It still read v8, carried over from the copies. The v9 file's title still says v8.
 - 28 Dec, his review of v10: "we'll keep all three as options. But the 'Who holds it' card needs to go from all the options. Can you think of something related to cases?"
 - v10.2 (see `git log --oneline`): **a Cases card stands where "Who holds it" stood, in all three arrangements** (`OVE.cases`). "Who holds it" is switched off, not deleted.
-- Next: his review of the Cases card. One question is open: "Cases open" is still the third fact of "How it is running", next to the Cases card in D and D2; it could move into the Cases card.
+- 28 Dec, on the Bought number and the Bookings by fiscal year card: "aren't bought and bookings by year duplicates?" They were. Each of the three numbers drew a small chart that told again what the card under it draws.
+- v10.3 (see `git log --oneline`): **the three numbers are plain** (`OVE.plain`): a number, its unit and one line of text. Charts are only in the cards.
+- Next: his review. One question is open: "Cases open" is still the third fact of "How it is running", next to the Cases card in D and D2; it could move into the Cases card.
 
 ## What the page holds
 
@@ -24,9 +26,9 @@ The same nine things in each arrangement, and nothing else:
 
 1. **One sentence**, built by rule from the figures, with the date of the figures beside it. For the made-up account Kentworth Group (`A-0005`): "Kentworth has bought $41.6M from us since 2019. The last twelve months ran 25% ahead of the year before, and $13.0M is now in play."
 2. **Needs attention.** The app's own alert rules, the three most pressing shown, the rest behind "N more".
-3. **Bought.** Lifetime net bookings, twelve small columns, the last twelve months against the year before.
-4. **In play.** Open pipeline plus renewals due in 12 months.
-5. **Running.** Arrays, capacity and sites, split into in contract, ending soon and out of support.
+3. **Bought.** Lifetime net bookings; one line: the last twelve months against the year before.
+4. **In play.** Open pipeline plus renewals due in 12 months; one line: how many open deals and renewals that is.
+5. **Running.** The number of arrays; one line: their capacity and how many sites.
 6. **Bookings by fiscal year.** One colour, the year in progress darker, the record year and this year labelled, one line under it.
 7. **In play, in detail.** Committed, not yet, renewals; the three largest deals; the share due by the end of the fiscal quarter.
 8. **How it is running.** Arrays in contract, features in use against the industry, cases open. Facts only, no judgement.
@@ -64,6 +66,8 @@ All in one object, `OVE`, in the app script (search for `const OVE =`):
 | `OVE.more` | `false` | Whether the attention list is open past its first three. |
 | `OVE.cases` | `true` | The Cases card where "Who holds it" stood, in all three arrangements. `false` brings "Who holds it" back; checked pixel for pixel against the page as it was before. |
 
+| `OVE.plain` | `true` | The three numbers as plain figures with one line each. `false` brings back the small chart in each (columns, bar and keys); checked pixel for pixel against the page as it was before. |
+
 He is keeping all three arrangements as options, so `OVE.pick` stays `true`. To show only one: set `OVE.lay` to it and `OVE.pick` to `false`.
 
 ## Where the code is
@@ -81,9 +85,9 @@ He is keeping all three arrangements as options, so `OVE.pick` stays `true`. To 
 - **Money**: one decimal from $1M up to $100M ($41.6M, $13.0M), so the parts of a figure can be seen to add up to it. Elsewhere the app's `finMoney`. Financials itself shows whole millions from $10M up; the values are the same.
 - **Sentence**: lifetime net bookings and the year of the first purchase; the last 365 days against the 365 before (`M.bk`); in play. It has wordings for level, more than three times, no prior year, nothing booked, nothing in play and no bookings at all. The account's short name drops one trailing word such as Group, Inc or Ltd.
 - **Needs attention**: act now: open deals past their close date, renewals due in 12 months with no quote started, open escalations. Watch: lapsed renewals, deals closing within 30 days, contracts ending within 120 days. Sorted act first, then by the money in them. The windows come from `OVP1_RAIL`.
-- **Bought**: the twelve small columns are windows of three months ending today, so the last four are the last twelve months.
-- **In play**: all open deals plus renewals due in 12 months. Committed is the forecast category Commit.
-- **Running**: active arrays. Out of support by the register's flag; ending soon is six months of support or less.
+- **Bought**: lifetime net bookings; the line compares the last 365 days with the 365 before (`M.bk`). With `OVE.plain = false` the tile also draws twelve small columns, windows of three months ending today.
+- **In play**: all open deals plus renewals due in 12 months; the line counts them. Committed, in the In play card, is the forecast category Commit.
+- **Running**: active arrays; the line gives raw capacity and the number of sites. Out of support is the register's flag and ending soon is six months of support or less; that split is the "Arrays in contract" ring, and the tile's bar when `OVE.plain = false`.
 - **Bookings by fiscal year**: up to nine fiscal years ending with the current one, by the register's own quarter label. Empty leading years are dropped.
 - **Share due to land**: deals with a close date and renewals falling before the end of the current fiscal quarter (the next one if this one has under 30 days to run), over everything in play.
 - **Features in use**: the measure the old score was built on (`featadopt`), shown as a fact; the mark on the ring is the industry figure.
@@ -112,6 +116,7 @@ Download one-pager prints the page, as before. The whole page lands on one lands
 - In D3, when the three rows shown are not all "Act now", a small "Watch" label sits over the rows it covers.
 - The breadcrumb row stays above the account's name. The pictures did not show it; it is how a reader gets back to the portfolio, the group or a site.
 - The pictures show "Who holds it". The page shows Cases in its place, at his request on 28 Dec.
+- The pictures show a small chart in each of the three numbers. The page shows them plain, since 28 Dec.
 
 ## Checked, and not checked
 
@@ -133,6 +138,8 @@ Checked again on 28 Dec for v10.2, the same way:
 - "Open Service" lands on Service, Cases.
 - `OVE.cases = false` is pixel-identical to the page as it was before, in all three arrangements. Bookings and Service's Cases view are unchanged.
 - The download is still one page in all three, on Letter and A4.
+
+Checked again on 28 Dec for v10.3, the same way: the script parses; all 81 accounts open with three plain tiles, no script error, no broken or cut-off text; Kentworth Group looked at in all three arrangements; a tile still opens its tab; `OVE.plain = false` is pixel-identical to the page as it was before, in all three; Bookings and Service's Cases view are unchanged; the download is one page in all three, on Letter and A4.
 
 Not checked: Safari and Firefox, a wall screen, a screen reader, a real printer. Figures were not reconciled account by account against their tabs; Ayushman asked for a mockup, not a data check.
 

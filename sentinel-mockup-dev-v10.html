@@ -21544,6 +21544,9 @@ html[data-ove="on"][data-ove][data-ove]:has(#searchwrap:is(:focus-within, :has(>
 #panel .ove .ove-tile .n b { font-size: 46px; line-height: 1; font-weight: 700; letter-spacing: -.035em; }
 #panel .ove .ove-tile .vis { display: block; margin-top: 22px; }
 #panel .ove .ove-tile .ft { display: flex; gap: 4px 12px; flex-wrap: wrap; margin-top: 12px; font-size: 13px; color: var(--ove-ink2); }
+/* plain (OVE.plain): a number and one line; the charts are in the cards below */
+#panel .ove .ove-tile.pl .ft { display: block; margin-top: 14px; font-size: 14px; line-height: 1.4; }
+#panel .ove .ove-tile.pl .ft b { white-space: nowrap; }
 #panel .ove .ove-mini { display: flex; align-items: flex-end; gap: 3px; height: 38px; }
 #panel .ove .ove-mini i { flex: 1; min-height: 3px; border-radius: 3px 3px 0 0; background: var(--ove-vio-l); }
 #panel .ove .ove-mini i.hi { background: var(--ove-vio); }
@@ -21629,6 +21632,7 @@ html[data-ove="on"][data-ove][data-ove]:has(#searchwrap:is(:focus-within, :has(>
 #panel .ove .ove-hero .ove-tile .l { font-size: 15px; }
 #panel .ove .ove-hero .ove-tile .n { flex-direction: column; align-items: flex-start; flex-wrap: nowrap; gap: 10px; margin-top: 10px; font-size: 14.5px; }
 #panel .ove .ove-hero .ove-tile .n b { font-size: 62px; }
+#panel .ove .ove-hero .ove-tile.pl .ft { margin-top: 16px; font-size: 14.5px; }
 #panel .ove .ove-hero .ove-mini { height: 40px; }
 #panel .ove .ove-hero .ove-mini i, #panel .ove .ove-tile.lav .ove-mini i { background: #FFFFFF; }
 #panel .ove .ove-hero .ove-mini i.hi, #panel .ove .ove-tile.lav .ove-mini i.hi { background: var(--ove-vio-d); }
@@ -62257,12 +62261,16 @@ function ov9Deep(c) {
      more  whether the attention list is open past its first three.
      cases true puts the Cases card where "Who holds it" stood, in all three arrangements (Ayushman, 28 Dec: "the 'Who holds it' card needs
            to go from all the options. Can you think of something related to cases?"); false brings "Who holds it" back.
+     plain true draws the three numbers plain: a number, its unit and one line of text, no small chart. Ayushman, 28 Dec: "aren't bought and
+           bookings by year duplicates?" They were: each small chart told again what the card under its number draws (the columns in Bought
+           against Bookings by fiscal year, the split in In play against the In play card, the bar in Running against the "Arrays in contract"
+           ring). false brings the small charts back.
    What the page holds, and nothing else: one sentence built by rule from the figures (no AI-written text; it carries the figures' date), what
    needs attention, three numbers (bought, in play, running), bookings by fiscal year, what is in play, how it is running, the year's cases
    and room to grow. No score and no bands (George, 24 Dec). Net bookings throughout. Every card opens the tab that holds its working.
    The frame (ground, top bar, account name, tab row) wears the page's look only while this tab is open: render() calls oveApply, which sets
    data-ove on <html>; the styles are in #sentinel-v10-overview. ── */
-const OVE = { on: true, lay: 'd', pick: true, more: false, cases: true };
+const OVE = { on: true, lay: 'd', pick: true, more: false, cases: true, plain: true };
 const OVE_LAYS = [['d', 'D', 'Layout D, the executive cut'], ['d2', 'D2', 'Layout D2, numbers first'], ['d3', 'D3', 'Layout D3, side panel']];
 const OVE_ICON = { clock: '<circle cx="8" cy="8" r="5.75"/><path d="M8 4.75V8l2.25 1.5"/>', download: '<path d="M8 2.5v8M4.75 7.5 8 10.75 11.25 7.5M3 13.5h10"/>',
   up: '<path d="M8 3.5 12.5 11h-9z"/>', down: '<path d="M8 12.5 3.5 5h9z"/>', dot: '<circle cx="8" cy="8" r="3.5"/>' };
@@ -62364,17 +62372,23 @@ function oveBuild(c) {
   const chTxt = ch == null ? [', none the year before'] : Math.abs(ch) < 0.5 ? [', level with the year before'] : ch > 300 ? [', ', B(`${Math.round(cur / pri)} times`), ' the year before'] : [', ', B(`${Math.round(Math.abs(ch))}% ${ch > 0 ? 'up' : 'down'}`), ' on the year before'];
   const tiles = kind => { const K = kind === 'white' ? { pipe: 'var(--ove-blu)', ren: 'var(--ove-grn)', ok: 'var(--ove-neu-l)' } : { pipe: 'var(--ove-blu-d)', ren: 'var(--ove-grn-d)', ok: kind === 'hero' ? '#FFFFFF' : 'var(--ove-neu-m)' };
     const bg = kind === 'pastel' ? [' lav', ' sky', ' neu'] : ['', '', ''], mx = Math.max(0, ...W);
-    const t = (cls, label, fig, unit, vis, foot, to) => E('button', 'ove-tile' + cls, [E('span', 'l', label), E('span', 'n', [E('b', null, fig), E('span', null, unit)]), E('span', 'vis', vis), E('span', 'ft', foot)],
-      { type: 'button', onclick: go(to[0], to[1]), 'aria-label': `${label}: ${fig} ${unit}. Opens ${to[2]}.` });
+    /* pl is the tile's plain form (OVE.plain): its unit and its one line. Each line says something the card under the number does not */
+    const t = (cls, label, fig, unit, vis, foot, to, pl) => { const P = OVE.plain ? pl : null, u = P ? P.unit : unit;
+      return E('button', 'ove-tile' + cls + (P ? ' pl' : ''), [E('span', 'l', label), E('span', 'n', [E('b', null, fig), E('span', null, u)])].concat(P ? (P.line ? [E('span', 'ft', P.line)] : []) : [E('span', 'vis', vis), E('span', 'ft', foot)]),
+        { type: 'button', onclick: go(to[0], to[1]), 'aria-label': `${label}: ${fig} ${u}. Opens ${to[2]}.` }); };
+    const bLine = cur > 0 ? [B(fm(cur)), ' in the last 12 months'].concat(chTxt) : 'Nothing booked in the last 12 months', bUnit = life > 0 ? (yr ? `since ${yr}` : 'to date') : 'no bookings on record';
+    const nOp = op.length, nDue = due.length, pUnit = play > 0 ? 'over the next 12 months' : 'no open deals or renewals due';
+    const pLine = [nOp ? [B(fmtNum(nOp)), ` open deal${nOp === 1 ? '' : 's'}`] : null, nDue ? [B(fmtNum(nDue)), ` renewal${nDue === 1 ? '' : 's'} due`] : null].filter(Boolean).reduce((a, x) => a.length ? a.concat([' and '], x) : x, []);
     return [
-      t(bg[0], 'Bought', life > 0 ? fm(life) : 'None', life > 0 ? (yr ? `since ${yr}` : 'to date') : 'no bookings on record',
+      t(bg[0], 'Bought', life > 0 ? fm(life) : 'None', bUnit,
         E('span', 'ove-mini', W.map((v, i) => E('i', i >= 8 ? 'hi' : null, null, { style: `height:${v > 0 && mx > 0 ? Math.max(8, Math.round(v / mx * 100)) : 8}%` })), { 'aria-hidden': 'true' }),
-        [E('span', null, cur > 0 ? [B(fm(cur)), ' in the last 12 months'].concat(chTxt) : 'Nothing booked in the last 12 months')], ['revenue', 'Bookings', 'Financials']),
-      t(bg[1], 'In play', play > 0 ? fm(play) : 'None', play > 0 ? 'over the next 12 months' : 'no open deals or renewals due', seg([[pipe, K.pipe], [ren, K.ren]]),
-        [pipe > 0 ? key(K.pipe, [B(fm(pipe)), ' open pipeline']) : null, ren > 0 ? key(K.ren, [B(fm(ren)), ' renewals']) : null], ['deals', 'Pipeline', 'Deals']),
+        [E('span', null, bLine)], ['revenue', 'Bookings', 'Financials'], { unit: bUnit, line: life > 0 ? bLine : null }),
+      t(bg[1], 'In play', play > 0 ? fm(play) : 'None', pUnit, seg([[pipe, K.pipe], [ren, K.ren]]),
+        [pipe > 0 ? key(K.pipe, [B(fm(pipe)), ' open pipeline']) : null, ren > 0 ? key(K.ren, [B(fm(ren)), ' renewals']) : null], ['deals', 'Pipeline', 'Deals'], { unit: pUnit, line: play > 0 && pLine.length ? pLine : null }),
       t(bg[2], 'Running', sy.length ? fmtNum(sy.length) : 'None', sy.length ? `${sy.length === 1 ? 'array' : 'arrays'}, ${capF(tb)}${sites ? ' at ' + _pl(sites, 'site') : ''}` : 'no arrays on record',
         seg([[nOk, K.ok], [nEnd, 'var(--ove-amb)'], [nOos, 'var(--ove-rose)']]),
-        [nOk > 0 ? key(K.ok, [B(fmtNum(nOk)), ' in contract']) : null, nEnd > 0 ? key('var(--ove-amb)', [B(fmtNum(nEnd)), ' ending soon']) : null, nOos > 0 ? key('var(--ove-rose)', [B(fmtNum(nOos)), ' out of support']) : null], ['install-base', 'Fleet', 'Install base'])]; };
+        [nOk > 0 ? key(K.ok, [B(fmtNum(nOk)), ' in contract']) : null, nEnd > 0 ? key('var(--ove-amb)', [B(fmtNum(nEnd)), ' ending soon']) : null, nOos > 0 ? key('var(--ove-rose)', [B(fmtNum(nOos)), ' out of support']) : null], ['install-base', 'Fleet', 'Install base'],
+        { unit: sy.length ? (sy.length === 1 ? 'array' : 'arrays') : 'no arrays on record', line: sy.length ? [B(capF(tb))].concat(sites ? [' at ', B(_pl(sites, 'site'))] : []) : null })]; };
 
   /* ── bookings by fiscal year: one colour, the year in progress darker; the record year and this year carry their figure ── */
   const bookings = cls => { const mx = Math.max(0, ...FYS.map(f => f.v)), any = mx > 0, rec = FYS.reduce((m, f) => f.v > m.v ? f : m, FYS[0]), H = lay === 'd3' ? 140 : 150;
