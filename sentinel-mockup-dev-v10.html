@@ -62290,7 +62290,7 @@ function oveHead(h) { oveHeadOff(); if (!h || !oveOn()) return; const row = docu
   row.append(pl2E('div', null, h.pills.map(p => pl2E('span', 'pl', p)), { id: 'ove-hx' }), pl2E('div', null, [lt, dl], { id: 'ove-ax' })); }
 
 function oveBuild(c) {
-  const { A, acc, T0, M, E, go, dS, dSy, since, sv, due, nq, lap, op, dealName } = c, HF = c.HF || {}, DAY = 864e5, RL = c.rail || { expiryDays: 120, closeDays: 30 };
+  const { A, acc, T0, M, E, go, dS, dSy, since, due, nq, lap, op, dealName } = c, HF = c.HF || {}, DAY = 864e5, RL = c.rail || { expiryDays: 120, closeDays: 30 };
   /* money on this page: one decimal from $1M up to $100M, so the parts of a figure can be seen to add up to it; otherwise the app's own format */
   const fm = v => v >= 999500 && v < 99.95e6 ? '$' + (v / 1e6).toFixed(1) + 'M' : c.fm(v);
   const { num, sum, fyOf, back, capF, yes, tip } = ov9Kit(c), lay = OVE_LAYS.some(x => x[0] === OVE.lay) ? OVE.lay : 'd';
@@ -62322,14 +62322,17 @@ function oveBuild(c) {
   const nOos = sy.filter(s => yes(s.out_of_support)).length, nEnd = sy.filter(s => !yes(s.out_of_support) && mo(s) != null && mo(s) <= 6).length, nOk = sy.length - nOos - nEnd;
   const tb = sum(sy, s => num(s.raw_tb)), sites = new Set(sy.map(s => s.site_id).filter(Boolean)).size;
   const fa = HF.featadopt && /^\d/.test(String(HF.featadopt.fig || '')) ? HF.featadopt : null, faP = fa ? parseFloat(fa.fig) : null, faI = fa ? (m => m ? parseFloat(m[1]) : null)(/industry\s+([\d.]+)/i.exec(String(fa.ac || ''))) : null;
-  const nCase = (m => m ? Number(m[1].replace(/,/g, '')) : null)(/^([\d,]+)/.exec(String((sv || {}).v || '')));
+  /* capacity in use as Install base's Capacity view states it: weighted by raw capacity, over the live arrays that report how full they are.
+     "Past 85% full" counts the reporting arrays, as that view's verdict does */
+  const live = liveSystems(forAccount('systems', A)), capR = live.filter(x => x.used_pct != null && Number(x.raw_tb) > 0), capT = sum(capR, x => Number(x.raw_tb));
+  const capU = capT ? sum(capR, x => Number(x.raw_tb) * Number(x.used_pct)) / capT : null, hot = live.filter(x => !!x.phoning_home && x.used_pct != null && Number(x.used_pct) >= 85).length;
   const ct = ov5Rows('contacts', A), senK = x => { const s = String(x.sentiment || ''); return /^pos/i.test(s) ? 'pos' : /^neg/i.test(s) ? 'neg' : /^neu/i.test(s) ? 'neu' : null; };
   const sp = ct.find(x => /sponsor/i.test(String(x.role || ''))) || ct.find(x => /economic buyer/i.test(String(x.role || ''))) || ct[0] || null;
   const cm = ov5Rows('commitments', A).filter(x => !/customer/i.test(String(x.owner_side || ''))), met = cm.filter(x => /^met$/i.test(String(x.status || ''))).length, missed = cm.filter(x => /^missed$/i.test(String(x.status || ''))).length;
-  /* cases as the Service tab counts them: its own rows (sv7Rows), its twelve months, its three origins, its median */
+  /* cases as the Service tab counts them: its own rows (sv7Rows), its twelve months, its three origins, and what is open now */
   const CS = (() => { const rows = sv7Rows({ cases: forAccount('cases', A) }), T = TODAY.getTime(), y1 = rows.filter(r => r.t > T - 365 * DAY), y0 = rows.filter(r => r.t <= T - 365 * DAY && r.t > T - 730 * DAY);
-    const n = (xs, k) => xs.filter(r => r.org === k).length, cl = y1.filter(r => !r.open).map(r => r.days).sort((a, b) => a - b);
-    return { all: rows.length, y1: y1.length, bts: n(y1, 'Proactive, behind the scenes'), seen: n(y1, 'Proactive, seen by the customer'), cr1: n(y1, 'Customer-raised'), cr0: n(y0, 'Customer-raised'), mtc: cl.length ? cl[cl.length >> 1] : null }; })();
+    const n = (xs, k) => xs.filter(r => r.org === k).length, opn = rows.filter(r => r.open), sevN = k => opn.filter(r => String(r.sev) === k).length;
+    return { all: rows.length, y1: y1.length, bts: n(y1, 'Proactive, behind the scenes'), seen: n(y1, 'Proactive, seen by the customer'), cr1: n(y1, 'Customer-raised'), cr0: n(y0, 'Customer-raised'), open: opn.length, s1: sevN('Sev 1'), s2: sevN('Sev 2') }; })();
   const ws = ov5Rows('whitespace', A).filter(x => num(x.offer_value) > 0 && x.next_best_offer).sort((a, b) => num(b.offer_value) - num(a.offer_value))[0] || null;
   const gs = ov5Rows('expansion_signals', A).map(x => x.capacity_growth_6m).filter(v => v != null && v !== '' && !isNaN(Number(v))).map(Number), growth = gs.length ? sum(gs, v => v) / gs.length : null;
 
@@ -62390,12 +62393,13 @@ function oveBuild(c) {
         [nOk > 0 ? key(K.ok, [B(fmtNum(nOk)), ' in contract']) : null, nEnd > 0 ? key('var(--ove-amb)', [B(fmtNum(nEnd)), ' ending soon']) : null, nOos > 0 ? key('var(--ove-rose)', [B(fmtNum(nOos)), ' out of support']) : null], ['install-base', 'Fleet', 'Install base'],
         { unit: sy.length ? (sy.length === 1 ? 'array' : 'arrays') : 'no arrays on record', line: sy.length ? [B(capF(tb))].concat(sites ? [' at ', B(_pl(sites, 'site'))] : []) : null })]; };
 
-  /* ── bookings by fiscal year: one colour, the year in progress darker; the record year and this year carry their figure ── */
+  /* ── bookings by fiscal year: one colour, the year in progress darker. Only the record year carries its figure: a figure on the part-year
+     would stand beside the last twelve months in Bought as a second "recent" number (Ayushman, 28 Dec). It is still in the column's tooltip ── */
   const bookings = cls => { const mx = Math.max(0, ...FYS.map(f => f.v)), any = mx > 0, rec = FYS.reduce((m, f) => f.v > m.v ? f : m, FYS[0]), H = lay === 'd3' ? 140 : 150;
     const after = FYS.filter(f => f.fy > rec.fy && f.fy < fyNow), lo = Math.min(...after.map(f => f.v)), hi = Math.max(...after.map(f => f.v));
     const note = !any || FYS.filter(f => f.v > 0).length < 2 ? null : rec.fy === fyNow ? `${fyL(rec.fy)} is already the record year.`
       : `${fyL(rec.fy)} was the record year.` + (after.length >= 2 ? ` Every year since has landed between ${fm(lo)} and ${fm(hi)}.` : after.length === 1 ? ` ${fyL(after[0].fy)} came in at ${fm(after[0].v)}.` : '');
-    const colsEl = E('div', 'ove-cols', FYS.map(f => { const now = f.fy === fyNow, cap = (f === rec || now) && f.v > 0 ? fm(f.v) : null;
+    const colsEl = E('div', 'ove-cols', FYS.map(f => { const now = f.fy === fyNow, cap = f === rec && f.v > 0 ? fm(f.v) : null;
       return tip(E('div', 'ove-col' + (now ? ' now' : ''), [cap ? E('b', null, cap) : null, f.v > 0 ? E('i', null, null, { style: `height:${Math.max(3, Math.round(f.v / mx * H))}px` }) : null]), fyL(f.fy) + (now ? ' so far' : ''), [[null, 'net bookings', fm(f.v)]]); }),
       { role: 'img', 'aria-label': `Net bookings by fiscal year, ${fyL(FYS[0].fy)} to ${fyL(fyNow)}. ${FYS.map(f => `${fyL(f.fy)}${f.fy === fyNow ? ' so far' : ''} ${fm(f.v)}`).join(', ')}.` });
     return E('section', 'ove-card ove-book ' + cls, [head('Bookings by fiscal year', lk('Open Financials', ['revenue', 'Bookings'])), any ? colsEl : none('No bookings on record.'),
@@ -62412,7 +62416,7 @@ function oveBuild(c) {
       top.length ? E('div', 'ove-deals', top.map(o => E('div', 'ove-deal', [E('span', 'nm', dealName(o), { title: dealName(o) }), when(o), E('span', 'v', fm(num(o.value)))]))) : null,
       sh > 0 ? E('p', 'ove-note', [B(sh + '%'), ` is due to land by the end of ${mL(qe - DAY)}.`]) : null], { 'aria-label': 'In play' }); };
 
-  /* ── how it is running: three facts, none of them judged ── */
+  /* ── how it is running: three facts about the fleet, none of them judged ── */
   const ring = (pct, mark, center, label) => { const S = 104, sw = 12, r = (S - sw) / 2, C = 2 * Math.PI * r, L = Math.max(0, Math.min(100, pct)) / 100 * C, m = S / 2;
     const svg = pl2S('svg', { viewBox: `0 0 ${S} ${S}`, 'aria-hidden': 'true', focusable: 'false' }); svg.append(pl2S('circle', { cx: m, cy: m, r, fill: 'none', stroke: '#EFEDF8', 'stroke-width': sw }));
     if (L > 0) svg.append(pl2S('circle', { cx: m, cy: m, r, fill: 'none', stroke: '#3A3270', 'stroke-width': sw, 'stroke-linecap': 'round', 'stroke-dasharray': `${L.toFixed(2)} ${(C - L).toFixed(2)}` }));
@@ -62420,13 +62424,14 @@ function oveBuild(c) {
       svg.append(pl2S('line', { x1: (m + r1 * Math.cos(a)).toFixed(2), y1: (m + r1 * Math.sin(a)).toFixed(2), x2: (m + r2 * Math.cos(a)).toFixed(2), y2: (m + r2 * Math.sin(a)).toFixed(2), stroke: '#1E1B3A', 'stroke-width': 2.5, 'stroke-linecap': 'round' })); }
     return E('span', 'ove-ring', [svg, E('span', 'c', center)], { role: 'img', 'aria-label': label }); };
   const disc = txt => E('span', 'ove-ring disc', [E('span', 'c', txt)], { 'aria-hidden': 'true' }), mt = (vis, t, sub) => E('div', 'ove-mt', [vis, E('span', null, [E('b', 't', t), sub || null])]);
-  const running = cls => { const pOk = sy.length ? Math.round(nOk / sy.length * 100) : 0, sev = [M.sev1 ? `${fmtNum(M.sev1)} at Sev 1` : null, M.sev2 ? `${fmtNum(M.sev2)} at Sev 2` : null, M.esc ? _pl(M.esc, 'escalation') : null].filter(Boolean).slice(0, 2).join(', ');
+  const running = cls => { const pOk = sy.length ? Math.round(nOk / sy.length * 100) : 0;
     return E('section', 'ove-card ove-run ' + cls, [head('How it is running', lk('Open Install base', ['install-base', 'Fleet'])), E('div', 'ove-mts', [
       sy.length ? mt(ring(pOk, null, pOk + '%', `${fmtNum(nOk)} of ${fmtNum(sy.length)} arrays are in contract`), 'Arrays in contract', nOos ? `${fmtNum(nOos)} ${nOos === 1 ? 'is' : 'are'} out of support` : nEnd ? `${fmtNum(nEnd)} ending within 6 months` : 'None out of support')
         : mt(disc('—'), 'Arrays in contract', 'No arrays on record'),
       fa ? mt(ring(faP, faI, Math.round(faP) + '%', `${Math.round(faP)}% of features in use` + (faI != null ? `; the industry is at ${Math.round(faI)}%` : '')), 'Features in use', faI != null ? `The mark is the industry, ${Math.round(faI)}%` : null)
         : mt(disc('—'), 'Features in use', 'No feature telemetry'),
-      mt(disc(nCase == null ? '—' : fmtNum(nCase)), 'Cases open', nCase == null ? 'No cases on record' : sev || 'None at Sev 1 or 2')])], { 'aria-label': 'How it is running' }); };
+      capU != null ? mt(ring(capU, null, finPct(capU), `${finPct(capU)} of capacity in use`), 'Capacity in use', hot ? `${fmtNum(hot)} ${hot === 1 ? 'is' : 'are'} past 85% full` : 'None past 85% full')
+        : mt(disc('—'), 'Capacity in use', 'No array reports it')])], { 'aria-label': 'How it is running' }); };
 
   /* ── who holds it: their sponsor, how the contacts feel, and what we promised ── */
   const SEN = { pos: ['up', 'Positive'], neu: ['dot', 'Neutral'], neg: ['down', 'Negative'] }, st = (k, txt) => E('span', 'ove-st ' + k, [oveIcon(SEN[k][0]), txt]);
@@ -62440,16 +62445,18 @@ function oveBuild(c) {
       cm.length ? E('p', 'ove-note', ['We have met ', B(`${fmtNum(met)} of ${fmtNum(cm.length)}`), ` commitment${cm.length === 1 ? '' : 's'}`].concat(missed ? [' and missed ', B(fmtNum(missed)), '.'] : ['.'])) : null]; };
   const who = cls => E('section', 'ove-card ove-who ' + cls, whoBody(), { 'aria-label': 'Who holds it' });
 
-  /* ── cases: how many the year raised, who found them, and how fast they closed. One hue from light to dark, by how far a case reached
-     the customer: handled behind the scenes, seen by the customer, raised by the customer ── */
-  const casesBody = () => { const chg = CS.cr0 ? (CS.cr1 - CS.cr0) / CS.cr0 * 100 : null, d = CS.mtc == null ? null : Math.round(CS.mtc);
+  /* ── cases: how many the year raised, who found them, what is open now, and the customer-raised trend. One hue from light to dark, by
+     how far a case reached the customer: handled behind the scenes, seen by the customer, raised by the customer. The open count lives
+     here and not in "How it is running" (Ayushman, 28 Dec: one place for cases) ── */
+  const casesBody = () => { const chg = CS.cr0 ? (CS.cr1 - CS.cr0) / CS.cr0 * 100 : null, sn = CS.s1 ? 1 : 2, sx = CS.s1 || CS.s2;
+    const o = !CS.open ? ['None are open now.'] : [B(fmtNum(CS.open)), ` ${CS.open === 1 ? 'is' : 'are'} open now`].concat(CS.open === 1 ? [sx ? `, at Sev ${sn}.` : '.']
+      : CS.s1 && CS.s2 ? [', ', B(fmtNum(CS.s1)), ' at Sev 1 and ', B(fmtNum(CS.s2)), ' at Sev 2.'] : sx ? [', ', B(fmtNum(sx)), ` of them at Sev ${sn}.`] : ['.']);
     const K = [[CS.bts, 'var(--ove-neu-l)', ' behind the scenes'], [CS.seen, 'var(--ove-neu-m)', ' seen by the customer'], [CS.cr1, 'var(--ove-neu)', ' customer-raised']];
-    const a = !CS.cr1 ? ['The customer raised none of them' + (CS.cr0 ? `, against ${fmtNum(CS.cr0)} the year before.` : '.')] : chg == null ? ['The customer raised ', B(fmtNum(CS.cr1)), ' of them, after none the year before.']
-      : Math.abs(chg) < 0.5 ? ['Customer-raised cases are level with the year before.'] : ['Customer-raised cases are ', B(`${Math.round(Math.abs(chg))}% ${chg > 0 ? 'up' : 'down'}`), ' on the year before.'];
-    const z = d == null ? [] : CS.mtc < 1 ? [' Half of all cases closed the same day.'] : [' Half of all cases closed within ', B(`${fmtNum(d)} day${d === 1 ? '' : 's'}`), '.'];
-    return [head('Cases', lk('Open Service', ['service', 'Cases']))].concat(!CS.y1 ? [none(CS.all ? 'None in the last 12 months.' : 'No cases on record.')]
+    const a = !CS.cr1 ? [' The customer raised none in the last 12 months' + (CS.cr0 ? `, against ${fmtNum(CS.cr0)} the year before.` : '.')] : chg == null ? [' The customer raised ', B(fmtNum(CS.cr1)), ' in the last 12 months, after none the year before.']
+      : Math.abs(chg) < 0.5 ? [' Customer-raised cases are level with the year before.'] : [' Customer-raised cases are ', B(`${Math.round(Math.abs(chg))}% ${chg > 0 ? 'up' : 'down'}`), ' on the year before.'];
+    return [head('Cases', lk('Open Service', ['service', 'Cases']))].concat(!CS.y1 ? [none(CS.all ? 'None in the last 12 months.' : 'No cases on record.'), CS.open ? E('p', 'ove-note', o) : null]
       : [E('div', 'ove-cn', [E('b', null, fmtNum(CS.y1)), E('span', null, 'in the last 12 months')]), seg(K.map(x => [x[0], x[1]]), 'big'),
-         E('div', 'ove-keys', K.filter(x => x[0] > 0).map(x => key(x[1], [B(fmtNum(x[0])), x[2]]))), E('p', 'ove-note', a.concat(z))]); };
+         E('div', 'ove-keys', K.filter(x => x[0] > 0).map(x => key(x[1], [B(fmtNum(x[0])), x[2]]))), E('p', 'ove-note', o.concat(a))]); };
   const cases = cls => E('section', 'ove-card ove-cases ' + cls, casesBody(), { 'aria-label': 'Cases' });
 
   /* ── room to grow: the largest next best offer on record, and whether they are filling what they have ── */

@@ -18,7 +18,11 @@ File: `sentinel-mockup-dev-v10.html` (opens the same way as v9, workbook beside 
 - v10.2 (see `git log --oneline`): **a Cases card stands where "Who holds it" stood, in all three arrangements** (`OVE.cases`). "Who holds it" is switched off, not deleted.
 - 28 Dec, on the Bought number and the Bookings by fiscal year card: "aren't bought and bookings by year duplicates?" They were. Each of the three numbers drew a small chart that told again what the card under it draws.
 - v10.3 (see `git log --oneline`): **the three numbers are plain** (`OVE.plain`): a number, its unit and one line of text. Charts are only in the cards.
-- Next: his review. One question is open: "Cases open" is still the third fact of "How it is running", next to the Cases card in D and D2; it could move into the Cases card.
+- 28 Dec, on the two overlaps left ("What would you recommend for the overlaps?", then "make the changes but switches are not required"). v10.4 (see `git log --oneline`), with no switch for either:
+  - **The part-year column in Bookings by fiscal year carries no figure.** Only the record year is labelled, so the last twelve months in Bought is the page's one recent figure. The part-year's amount is still in its tooltip.
+  - **"Cases open" moved into the Cases card, and "How it is running" has a third ring, Capacity in use.** The Cases card's line now gives what is open and the customer-raised trend; the median days to close left the page and stays in the Service tab.
+- Left as it is, on purpose: the sentence repeats the Bought and In play figures. It is the summary; the tiles are the figures.
+- Next: his review.
 
 ## What the page holds
 
@@ -29,10 +33,10 @@ The same nine things in each arrangement, and nothing else:
 3. **Bought.** Lifetime net bookings; one line: the last twelve months against the year before.
 4. **In play.** Open pipeline plus renewals due in 12 months; one line: how many open deals and renewals that is.
 5. **Running.** The number of arrays; one line: their capacity and how many sites.
-6. **Bookings by fiscal year.** One colour, the year in progress darker, the record year and this year labelled, one line under it.
+6. **Bookings by fiscal year.** One colour, the year in progress darker, the record year labelled, one line under it.
 7. **In play, in detail.** Committed, not yet, renewals; the three largest deals; the share due by the end of the fiscal quarter.
-8. **How it is running.** Arrays in contract, features in use against the industry, cases open. Facts only, no judgement.
-9. **Cases** (how many the last twelve months raised, who found them, customer-raised cases against the year before, the median days to close) and **Room to grow** (the largest next best offer on record, and the change in capacity in use).
+8. **How it is running.** Three rings about the fleet: arrays in contract, features in use against the industry, capacity in use. Facts only, no judgement.
+9. **Cases** (how many the last twelve months raised, who found them, what is open now, customer-raised cases against the year before) and **Room to grow** (the largest next best offer on record, and the change in capacity in use).
 
 The three arrangements:
 
@@ -68,6 +72,8 @@ All in one object, `OVE`, in the app script (search for `const OVE =`):
 
 | `OVE.plain` | `true` | The three numbers as plain figures with one line each. `false` brings back the small chart in each (columns, bar and keys); checked pixel for pixel against the page as it was before. |
 
+The v10.4 changes have no switch, at his word. To undo them, revert that commit.
+
 He is keeping all three arrangements as options, so `OVE.pick` stays `true`. To show only one: set `OVE.lay` to it and `OVE.pick` to `false`.
 
 ## Where the code is
@@ -88,10 +94,11 @@ He is keeping all three arrangements as options, so `OVE.pick` stays `true`. To 
 - **Bought**: lifetime net bookings; the line compares the last 365 days with the 365 before (`M.bk`). With `OVE.plain = false` the tile also draws twelve small columns, windows of three months ending today.
 - **In play**: all open deals plus renewals due in 12 months; the line counts them. Committed, in the In play card, is the forecast category Commit.
 - **Running**: active arrays; the line gives raw capacity and the number of sites. Out of support is the register's flag and ending soon is six months of support or less; that split is the "Arrays in contract" ring, and the tile's bar when `OVE.plain = false`.
-- **Bookings by fiscal year**: up to nine fiscal years ending with the current one, by the register's own quarter label. Empty leading years are dropped.
+- **Bookings by fiscal year**: up to nine fiscal years ending with the current one, by the register's own quarter label. Empty leading years are dropped. A figure is drawn on the record year only.
+- **Capacity in use**: as Install base's Capacity view states it. Weighted by raw capacity, over the live arrays that report how full they are; "past 85% full" counts the reporting arrays. For Kentworth Group: 42%, 3 past 85% full. Two of the 81 accounts have no array that reports it.
 - **Share due to land**: deals with a close date and renewals falling before the end of the current fiscal quarter (the next one if this one has under 30 days to run), over everything in play.
 - **Features in use**: the measure the old score was built on (`featadopt`), shown as a fact; the mark on the ring is the industry figure.
-- **Cases**: counted exactly as the Service tab counts them. The rows come from the tab's own `sv7Rows`; the last twelve months are 365 days; the three origins are the tab's (proactive behind the scenes, proactive seen by the customer, customer-raised); customer-raised is compared with the 365 days before; the median days to close is over the year's closed cases, rounded as the tab rounds it. For Kentworth Group: 169 cases, 107 + 42 + 20, customer-raised 31% down, half closed within 6 days. Accounts with no cases say "No cases on record." (25 of the 81).
+- **Cases**: counted exactly as the Service tab counts them. The rows come from the tab's own `sv7Rows`; the last twelve months are 365 days; the three origins are the tab's (proactive behind the scenes, proactive seen by the customer, customer-raised); customer-raised is compared with the 365 days before; open now and its Sev 1 and Sev 2 counts come from the same rows. For Kentworth Group: 169 cases, 107 + 42 + 20, 38 open with 5 at Sev 2, customer-raised 31% down. Accounts with no cases say "No cases on record." (25 of the 81).
 - **Who holds it** (off, `OVE.cases = false`): the contact whose role is Executive sponsor, else the Economic buyer, else the first contact. Commitments are the ones on our side.
 - **Room to grow**: the whitespace row with the largest offer value; capacity growth over six months from the expansion signals (the mean, for a group).
 - A group is its accounts added together. Its title row says "Group of N accounts".
@@ -140,6 +147,8 @@ Checked again on 28 Dec for v10.2, the same way:
 - The download is still one page in all three, on Letter and A4.
 
 Checked again on 28 Dec for v10.3, the same way: the script parses; all 81 accounts open with three plain tiles, no script error, no broken or cut-off text; Kentworth Group looked at in all three arrangements; a tile still opens its tab; `OVE.plain = false` is pixel-identical to the page as it was before, in all three; Bookings and Service's Cases view are unchanged; the download is one page in all three, on Letter and A4.
+
+Checked again on 28 Dec for v10.4, the same way: the script parses; all 81 accounts open with no script error and no broken text; in each, the capacity ring shows the figure the Capacity view's own measure gives; no account shows "Cases open" in "How it is running"; the part-year's amount is in its tooltip; Kentworth Group looked at in D and D3; the download is one page in all three, on Letter and A4. The change touches only the Overview's own builder, so other tabs were not compared again.
 
 Not checked: Safari and Firefox, a wall screen, a screen reader, a real printer. Figures were not reconciled account by account against their tabs; Ayushman asked for a mockup, not a data check.
 
