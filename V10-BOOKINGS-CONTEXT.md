@@ -1,6 +1,6 @@
-# Sentinel v10.12 · Bookings tab, Drill-down layout: context for whoever works on it next
+# Sentinel v10.13 · Bookings tab, Drill-down layout: context for whoever works on it next
 
-Written 28 Dec 2026 for Ankur and the Claude he works with (v10.10 built it; v10.12 changed question 2's chart). It covers one thing: the new **Drill-down** layout on
+Written 28 Dec 2026 for Ankur and the Claude he works with (v10.10 built it; v10.12 and v10.13 changed question 2's chart). It covers one thing: the new **Drill-down** layout on
 Financials › Bookings in `sentinel-mockup-dev-v10.html`. The Overview has its own note (`V10-OVERVIEW-CONTEXT.md`).
 
 This is mockup work. It is meant to be lifted into Ankur's page design: every block is a function, one call drives
@@ -60,14 +60,16 @@ Under that, inside one element (`div.pl2.bk4.bkq.bkd`):
 | # | Question | Chart | Table beside it |
 |---|---|---|---|
 | 1 | What drove the change? | Bridge: prior total, how many deals, how big at list, discount, this total | The three drivers, before and after, with each one's effect |
-| 2 | How big are their bookings? | Ring: the deals split by size band, lighter is smaller, the median deal in the middle (`bkdRing`) | The same bands: deals, share of deals, value. Each row carries its shade, so the table is the ring's key |
+| 2 | How big are their bookings? | Deals against money (`bkdSlope`): a line a size band, from its share of the deals on the left to its share of the money on the right. Lighter is smaller. A line that climbs brings more than its count | The same bands: deals, share of deals, value, share of money. Each row carries its line's shade; hovering a row thickens its line |
 | 3 | What price do they get? | One dot a purchase: list price across, discount up, a line at the discount on the money | By size at list: deals, list, net, off list |
 | 4 | When do they buy? | Grid: a column a fiscal year, a square a quarter, darker is more booked | By quarter of the year (a pressed quarter: that quarter in each year) |
 | 5 | How much rests on a few deals? | The tab's concentration chart (`bkqConc`): a strip of the deals and their columns, kept from v7.9 | The ten largest deals |
 
 The rule the five follow, as Ayushman reads it: no two questions share a chart type. In v10.10 questions 2 and 3
-were both charts of dots (one dot a deal, and a scatter). v10.12 made question 2 a ring and left the scatter as the
-only chart of dots. The five are now a bridge, a ring, a scatter, a grid and the concentration chart.
+were both charts of dots (one dot a deal, and a scatter). v10.12 made question 2 a ring. On 28 Dec Ayushman asked for
+something better than the ring, saw three options drawn on Kentworth (deals against money, deal size year by year, a
+smoothed shape of deal sizes) and chose deals against money, built in v10.13. The five are now a bridge, a chart of
+lines, a scatter, a grid and the concentration chart.
 
 Question 5 was changed to a treemap in v10.11 on a misreading of which chart repeated. v10.12 put it back as it was.
 The treemap is still in the file behind a switch (section 5).
@@ -77,8 +79,7 @@ How each reads the pressed period:
 - **1** compares the period with the same span a year earlier. A fiscal year against the one before, a quarter against
   the same quarter a year back, a year in progress against the same months of the year before. With nothing pressed it
   compares the last full fiscal year that has deals with the one before it.
-- **2** draws the period's deals as the ring, in the period's colour, with a thin line outside it for the same split
-  over all time.
+- **2** draws the period's lines in the period's colour, with the same lines over all time dashed behind them.
 - **3** always draws every purchase, so the period is seen against the rest: its dots in the period colour, the others
   pale. A dashed line marks the all-time discount.
 - **4** always draws every year and outlines the pressed year or quarter.
@@ -116,7 +117,7 @@ Settings, on the `BKD` object:
 | `BKD.dims` | `['product', 'type', 'source']` | The three supporting charts. Others in `BKD_DIMS`: `motion`, `family`, `segment`, `account` |
 | `BKD.top` | `5` | Rows a supporting chart shows before the rest fold into one |
 | `BKD.grain` | `'y'` | The stand-in's bars: `'y'` fiscal years, `'q'` quarters |
-| `BKD.size` | `'ring'` | Question 2's chart. `'dots'` brings back one dot a deal (v10.10) |
+| `BKD.size` | `'slope'` | Question 2's chart. `'ring'` shows the ring of v10.12, `'dots'` one dot a deal (v10.10) |
 | `BKD.few` | `'cols'` | Question 5's chart. `'map'` shows the treemap of v10.11 instead: a tile a deal, sized by value |
 | `BKD.q` | `0` | Which question is open |
 
@@ -124,8 +125,8 @@ Variables, on `.bkd` in the style block:
 
 | Variable | Default | Used for |
 |---|---|---|
-| `--bkd-all` | `#5F7184` | Bars, the ring, dots and the grid when nothing is pressed |
-| `--bkd-sel` | `#FF7023` | The pressed period wherever it shows: its bar, its rows, its ring, its dots, its outline, the bridge's right total |
+| `--bkd-all` | `#5F7184` | Bars, question 2's lines, dots and the grid when nothing is pressed |
+| `--bkd-sel` | `#FF7023` | The pressed period wherever it shows: its bar, its rows, its lines, its dots, its outline, the bridge's right total |
 | `--bkd-rest` | `#D9CFBF` | The other periods while one is pressed |
 | `--bkd-mark` | `var(--ink)` | The all-time mark, the median line, the discount line |
 | `--bkd-card-line`, `--bkd-card-r`, `--bkd-gap` | hairline, 14px, 12px | Card edge, corner, gap between the three charts |
@@ -140,7 +141,7 @@ emphasis colours, orange for the three largest whatever is pressed.
 - **Money** is the register's net bookings, summed by booking line, after reversed-and-rebooked pairs are taken out
   (`bk4Model`, the same model the rest of the tab reads). The primary chart, the label and the supporting charts use it.
 - **A deal** is an opportunity, valued at the net of its lines (`M.deals`). On a made-up account the register has no
-  opportunity ids, so each line is one deal. Counts, sizes, the bridge, the ring, the scatter and the table use deals. On a real
+  opportunity ids, so each line is one deal. Counts, sizes, the bridge, question 2's lines, the scatter and the table use deals. On a real
   account the deals' total can differ a little from the lines' total, as the tab already says in its footnote.
 - **Product** is the model line (`bk4Md`), **business type** comes from the account's history (`bkTypedBookings`),
   **source** is the deal source (`bk4SrcOf`). A deal takes these from its largest line.
@@ -152,6 +153,10 @@ emphasis colours, orange for the three largest whatever is pressed.
   `p` = net over list on priced purchases, and how big = `lam·ln(S1/S0)` minus the discount step, with `S` = net per
   deal. Where no list price exists there are two steps, how many and how big.
 - **Fiscal calendar:** the year starts 1 Feb. FY21 Q1 is Feb to Apr 2020. "Today" is the workbook's date, 14 Nov 2026.
+- **Question 2's headline** names the bigger deals as a minority. Size bands are fixed (under $100K, to $250K, to
+  $500K, to $1M, to $5M, over). Among the cuts that leave the bigger deals at most a third of the deals, it takes the
+  one where their share of the money most exceeds their share of the deals; with no such cut, the widest gap of any.
+  With every deal in one band it says so instead.
 - **The quarter in progress** counts in "deals in N of M quarters" only once it has a deal.
 
 ## 7. The sentences
@@ -161,7 +166,8 @@ period it is about. Examples from Kentworth:
 
 - "FY21 came in $2.6M over FY20, at $8.4M. More deals added $3.2M, smaller deals at list took away $1.3M and a smaller
   discount added $709K."
-- "FY21: 25 deals from $90K to $1M. Half are under $272K, against $247K over all time."
+- "FY21: 28% of the deals are over $500K, and they bring 54% of the money. The 25 deals run from $90K to $1M; half are
+  under $272K, against $247K over all time."
 - "FY21 Q4 booked $2.6M, the largest of the 8 fourth quarters on record."
 
 Thin cases have their own wording: nothing to compare with, no list prices, one to three deals, an empty period.
@@ -171,7 +177,9 @@ Thin cases have their own wording: nothing to compare with, no list prices, one 
 `fin3Showing` and `fin3Lens` (label and docked strip), `bkqShell` (question card), `bkqTable` and `bkqCsv` (table and
 export), the `bkq-bridge v2` classes (bridge), `bkqConc` (question 5), `bk4Ledger` (table at the foot), `bkq-rail`
 (sticky rail), `bkq-tg` (the stand-in's toggle), `iaTip` (tooltips). New chart classes: `bkd-pc`, `bkd-cols`,
-`bkd-col`, `bkd-trio`, `bkd-tc`, `bkd-r`, `bkd-rt`, `bkd-ring`, `bkd-sc`, `bkd-grid`, `bkd-gy`, `bkd-gc` (and `bkd-dots`, `bkd-tm` behind their switches).
+`bkd-col`, `bkd-trio`, `bkd-tc`, `bkd-r`, `bkd-rt`, `bkd-sl`, `bkd-sc`, `bkd-grid`, `bkd-gy`, `bkd-gc` (and `bkd-ring`, `bkd-dots`,
+`bkd-tm` behind their switches). In `bkd-sl` the lines are an SVG stretched to the card and the labels are HTML placed in
+pixels, so the words keep their size at any width.
 
 The theme sets `box-shadow: none !important` on every element, so rings are drawn with `outline`.
 
@@ -190,8 +198,10 @@ Checked on the final build:
 - The three-way switch on two accounts. A period stays with its account when leaving and returning to the tab, and is
   dropped on another account. `BKD.on = false`, `BKD.primary = false` and `bkdMount`.
 - The five CSV exports download with the right rows (v10.10). The ring's export was downloaded again in v10.12.
-- v10.12, the ring: every account again at both widths, same presses, no errors, no broken text, nothing spills. Looked
-  at on Kentworth in both states, on the largest group and on a three-deal account. Both switches flip their charts.
+- v10.13, deals against money: every account again at both widths, same presses, no errors, no broken text, no label
+  outside its card or on top of another. Looked at on Kentworth in both states, on the largest group and on a
+  three-deal account (one flat line, and the headline says all three deals are in one band). Hovering a table row
+  thickens its line. The CSV downloads with the five columns. The switch shows the ring and the dots again.
 - Question-led, Current and five other tabs compared with v10.9 on four accounts: same markup, apart from figures
   caught mid count-up.
 
@@ -204,4 +214,4 @@ themes other than the Everpure frame. Figures were not reconciled with the workb
   made-up accounts for pictures: Kentworth Group `A-0005`, group Kentworth Biosciences `P-002`.
 - No AI-written text on the page, no score, no bands. One price measure: net bookings.
 - New behaviour goes behind a switch and nothing is deleted. Here the switch is `BKD.on`.
-- Each change is a local git commit, so it can be reverted. The layout is v10.10, the treemap v10.11, the ring v10.12.
+- Each change is a local git commit, so it can be reverted. The layout is v10.10, the treemap v10.11, the ring v10.12, deals against money v10.13.
