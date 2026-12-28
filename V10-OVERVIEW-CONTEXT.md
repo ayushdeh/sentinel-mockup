@@ -27,21 +27,31 @@ File: `sentinel-mockup-dev-v10.html` (opens the same way as v9, workbook beside 
   - **The rolling four-year average is one thin dark line over the columns** (`OVE.roll`), with a point on each year and a ring on the last. No outline, no colour fade. A key above the chart reads "Four-year average, now $X". The column tooltip gives the year's average.
   - The line needs five full years of bookings to draw two points. 34 of the 81 accounts have that; the other 47 show the chart with its figures and no line and no key.
   - Not built, and shown to him: the line run across the whole chart with the early years dotted (the average of the years there are); a mark on each column in place of the line; a three-year and a two-year window (42 and 57 accounts).
-- Next: his review.
+- 28 Dec, after the chart: "okay I think this info is good. Can you do a full analysis of the design and visualizations of the Overview now and look for things that can be polished?" He was given fifteen findings in three groups, with a numbered picture of where each sits. His answer: "do 1 to 8 as one pass, then 9 and 10 as a consistency pass". Findings 11 to 15 are not done: the header (the site picker cut to "11 sites …", the weight of "Download one-pager", hiding the D | D2 | D3 control before a showing), no hover on the three numbers, the weight of the chart's baseline, the date pill above the sentence in D, and an entrance animation.
+- v10.7 (see `git log --oneline`), the first pass, with no switches (each pass is one commit, to be reverted whole):
+  1. **Room to grow carries its unit**: "$548K next best offer", as the three numbers do. The line under it is the offer's name alone.
+  2. **The industry's level is a thin arc outside the Features in use ring**, from the same start, so the two lengths read against each other. Its caption is "Industry 62%" behind the same thin line. It was a short stroke across a track too pale to be seen, with a caption that had to explain it.
+  3. **The year in progress is drawn as unfinished**: a pale column with a dashed outline. It was the strongest colour on the page.
+  4. **Needs attention**: one label over each group (the first group's in the card's head) where every row carried a tag; "3 of 6 shown" is gone and the button under the list is the one counter, with a chevron; every row says its count once ("21 renewals have no quote started / Of the 24 due in the next 12 months").
+  5. **No dead space in the shorter card of a row**: a card is a column, its closing line stands at its foot (so the last lines of the cards in a row are level), and the rings stand in the middle of the room they have and are larger. In D3 the panel's two cards take up the panel's spare height; the gaps between its blocks are the page's own.
+  6. **The three origins of cases are rows**, the count first and right-aligned, where the third key fell alone to a second line.
+  7. **Ring captions are one line each.** A long one may take two in D3, and any may in a window under 1280 wide. The rings shrink with their card.
+  8. **Accounts with little data**: an account with no cases gets a narrower Cases card with one quiet line in its middle; In play with no deals says "No open deals."; a ring with no figure is an empty track; the chart's columns are wider when there are five years or fewer; the record-year line is left out under three years of bookings.
+- Next: the second pass (9 and 10: card edges and shapes, type sizes and weights), then his review.
 
 ## What the page holds
 
 The same nine things in each arrangement, and nothing else:
 
 1. **One sentence**, built by rule from the figures, with the date of the figures beside it. For the made-up account Kentworth Group (`A-0005`): "Kentworth has bought $41.6M from us since 2019. The last twelve months ran 25% ahead of the year before, and $13.0M is now in play."
-2. **Needs attention.** The app's own alert rules, the three most pressing shown, the rest behind "N more".
+2. **Needs attention.** The app's own alert rules, the three most pressing shown, the rest behind "N more"; one "Act now" or "Watch" label over each group.
 3. **Bought.** Lifetime net bookings; one line: the last twelve months against the year before.
 4. **In play.** Open pipeline plus renewals due in 12 months; one line: how many open deals and renewals that is.
 5. **Running.** The number of arrays; one line: their capacity and how many sites.
-6. **Bookings by fiscal year.** One colour, the year in progress darker, each full year's figure in a row under the year labels, the rolling four-year average as a thin line with a point on each year, one line of text under it.
+6. **Bookings by fiscal year.** One colour, the year in progress a pale column with a dashed outline, each full year's figure in a row under the year labels, the rolling four-year average as a thin line with a point on each year, one line of text under it.
 7. **In play, in detail.** Committed, not yet, renewals; the three largest deals; the share due by the end of the fiscal quarter.
-8. **How it is running.** Three rings about the fleet: arrays in contract, features in use against the industry, capacity in use. Facts only, no judgement.
-9. **Cases** (how many the last twelve months raised, who found them, what is open now, customer-raised cases against the year before) and **Room to grow** (the largest next best offer on record, and the change in capacity in use).
+8. **How it is running.** Three rings about the fleet: arrays in contract, features in use (the industry's level a thin arc outside the ring), capacity in use. Facts only, no judgement.
+9. **Cases** (how many the last twelve months raised, who found them (three rows), what is open now, customer-raised cases against the year before) and **Room to grow** (the value of the largest next best offer on record, its name, and the change in capacity in use).
 
 The three arrangements:
 
@@ -131,6 +141,7 @@ Download one-pager prints the page, as before. The whole page lands on one lands
 - The breadcrumb row stays above the account's name. The pictures did not show it; it is how a reader gets back to the portfolio, the group or a site.
 - The pictures show "Who holds it". The page shows Cases in its place, at his request on 28 Dec.
 - The pictures show a small chart in each of the three numbers. The page shows them plain, since 28 Dec.
+- The pictures show a tag on every row of Needs attention, a mark across the Features ring, the cases' origins as keys in a line, and Room to grow's figure with no unit. The page differs in each since the polish pass of 28 Dec (v10.7).
 - The pictures show the bookings columns with one figure and no line. The page shows a figure for every full year under the year labels, and the four-year average line, since 28 Dec.
 
 ## Checked, and not checked
@@ -161,6 +172,8 @@ Checked again on 28 Dec for v10.4, the same way: the script parses; all 81 accou
 Checked again on 28 Dec for v10.5, the same way: the script parses; all 81 accounts open with no script error and no broken text; 34 carry the line and its key, 47 carry neither; no figure spills out of its column or runs into its neighbour; the line's two ends stay inside the chart; the tooltip on a column gives the year's average; `OVE.roll = false` removes the line and the key; Kentworth Group looked at in all three arrangements, and the chart alone on four other accounts (one with a steep rise, a group, two with two years of bookings); the download is one page in all three, on Letter and A4, and the line prints. The change touches only the Overview's own builder, so other tabs were not compared again.
 
 Checked again on 28 Dec for v10.6, the same way: the script parses; all 81 accounts open with no script error and no broken text, at 1440 and at 1100 wide; 34 carry the line and its key, 47 carry neither; the line has one point for each year it covers and every point stays inside the chart; no figure spills out of its slot under the axis and each full year with bookings has one; the tooltip on a column gives the year's average; `OVE.roll = false` removes the line and the key; Kentworth Group looked at in all three arrangements, and the chart alone on four other accounts, the one in his screenshot among them; the download is one page in all three, on Letter and A4. The change touches only the Overview's own builder, so other tabs were not compared again.
+
+Checked again on 28 Dec for v10.7, the same way: the script parses; all 81 accounts open in all three arrangements (243 draws) at 1440 and at 1100 wide with no script error, no broken text and no sideways scroll; no ring caption runs into its neighbour or out of its card; nothing spills out of a card and no figure is cut off; 25 accounts show the quiet Cases card and 33 "No open deals."; Kentworth Group looked at in all three arrangements, with the attention list open, and at 1100 wide; a small account looked at in D; the download is one page in all three, on Letter and A4. The change touches only the Overview's own builder, so other tabs were not compared again.
 
 Not checked: Safari and Firefox, a wall screen, a screen reader, a real printer. Figures were not reconciled account by account against their tabs; Ayushman asked for a mockup, not a data check.
 
