@@ -1,6 +1,6 @@
-# Sentinel v10.10 · Bookings tab, Drill-down layout: context for whoever works on it next
+# Sentinel v10.11 · Bookings tab, Drill-down layout: context for whoever works on it next
 
-Written 28 Dec 2026 for Ankur and the Claude he works with. It covers one thing: the new **Drill-down** layout on
+Written 28 Dec 2026 for Ankur and the Claude he works with (v10.10 built it, v10.11 changed question 5). It covers one thing: the new **Drill-down** layout on
 Financials › Bookings in `sentinel-mockup-dev-v10.html`. The Overview has its own note (`V10-OVERVIEW-CONTEXT.md`).
 
 This is mockup work. It is meant to be lifted into Ankur's page design: every block is a function, one call drives
@@ -63,7 +63,13 @@ Under that, inside one element (`div.pl2.bk4.bkq.bkd`):
 | 2 | How big are their bookings? | One dot a deal on a dollar scale, the median marked | Deals and value by size band |
 | 3 | What price do they get? | One dot a purchase: list price across, discount up, a line at the discount on the money | By size at list: deals, list, net, off list |
 | 4 | When do they buy? | Grid: a column a fiscal year, a square a quarter, darker is more booked | By quarter of the year (a pressed quarter: that quarter in each year) |
-| 5 | How much rests on a few deals? | The tab's concentration chart (`bkqConc`), kept from v7.9 | The ten largest deals |
+| 5 | How much rests on a few deals? | Treemap: a tile a deal, its area its value, largest first from the top left (`bkdTreemap`) | The ten largest deals |
+
+The rule the five follow: no question uses a chart type that another question or the primary chart uses. The primary
+chart is columns and the supporting row is horizontal bars, so no question is a bar chart. In v10.10 question 5 was the
+tab's strip and columns (`bkqConc`), which broke that rule; v10.11 made it a treemap. Question 1 is a waterfall. It is
+built from bars but answers a different question (what added, what took away), so it is kept; it is the one to swap if
+the rule is read strictly.
 
 How each reads the pressed period:
 
@@ -73,7 +79,8 @@ How each reads the pressed period:
 - **2 and 3** always draw every deal, so the period is seen against the rest: its dots in the period colour, the others
   pale. A dashed line marks the all-time median (2) or the all-time discount (3).
 - **4** always draws every year and outlines the pressed year or quarter.
-- **5** ranks only the period's deals.
+- **5** draws only the period's deals. The three largest, the next seven and the rest are three shades. Past 400 deals
+  the smallest share one tile, named for what it holds. Hovering a table row outlines its tile.
 
 ## 5. The one call, and the settings
 
@@ -107,6 +114,7 @@ Settings, on the `BKD` object:
 | `BKD.dims` | `['product', 'type', 'source']` | The three supporting charts. Others in `BKD_DIMS`: `motion`, `family`, `segment`, `account` |
 | `BKD.top` | `5` | Rows a supporting chart shows before the rest fold into one |
 | `BKD.grain` | `'y'` | The stand-in's bars: `'y'` fiscal years, `'q'` quarters |
+| `BKD.few` | `'map'` | Question 5's chart. `'cols'` brings back the strip and columns of v10.10 |
 | `BKD.q` | `0` | Which question is open |
 
 Variables, on `.bkd` in the style block:
@@ -121,7 +129,8 @@ Variables, on `.bkd` in the style block:
 | `--bkd-bar-r`, `--bkd-dot` | 4px, 10px | Bar corner, dot size |
 
 Colour carries one meaning here: orange is the pressed period. Green and red appear only on the bridge's steps and the
-table's effect column, each with its sign.
+table's effect column, each with its sign. Question 5 follows this too since v10.11: its three shades are of
+`--bkd-all` with nothing pressed and of `--bkd-sel` once a bar is pressed.
 
 ## 6. How the figures are made
 
@@ -157,9 +166,9 @@ Thin cases have their own wording: nothing to compare with, no list prices, one 
 ## 8. What is reused from the tab, so it restyles with the tab
 
 `fin3Showing` and `fin3Lens` (label and docked strip), `bkqShell` (question card), `bkqTable` and `bkqCsv` (table and
-export), the `bkq-bridge v2` classes (bridge), `bkqConc` (question 5), `bk4Ledger` (table at the foot), `bkq-rail`
+export), the `bkq-bridge v2` classes (bridge), `bk4Ledger` (table at the foot), `bkq-rail`
 (sticky rail), `bkq-tg` (the stand-in's toggle), `iaTip` (tooltips). New chart classes: `bkd-pc`, `bkd-cols`,
-`bkd-col`, `bkd-trio`, `bkd-tc`, `bkd-r`, `bkd-rt`, `bkd-dots`, `bkd-sc`, `bkd-grid`, `bkd-gy`, `bkd-gc`.
+`bkd-col`, `bkd-trio`, `bkd-tc`, `bkd-r`, `bkd-rt`, `bkd-dots`, `bkd-sc`, `bkd-grid`, `bkd-gy`, `bkd-gc`, `bkd-tm`.
 
 The theme sets `box-shadow: none !important` on every element, so rings are drawn with `outline`.
 
@@ -177,7 +186,10 @@ Checked on the final build:
   keyboard, with focus staying on it.
 - The three-way switch on two accounts. A period stays with its account when leaving and returning to the tab, and is
   dropped on another account. `BKD.on = false`, `BKD.primary = false` and `bkdMount`.
-- The five CSV exports download with the right rows.
+- The five CSV exports download with the right rows (v10.10; the export code did not change in v10.11).
+- v10.11, the treemap: every account again at both widths, with a check that the tiles fill the map, none sits outside
+  it and no label is cut. Looked at on Kentworth in both states, on the largest group and on a three-deal account.
+  Hovering a table row outlines its tile. `BKD.few = 'cols'` brings the old chart back.
 - Question-led, Current and five other tabs compared with v10.9 on four accounts: same markup, apart from figures
   caught mid count-up.
 
@@ -190,4 +202,4 @@ themes other than the Everpure frame. Figures were not reconciled with the workb
   made-up accounts for pictures: Kentworth Group `A-0005`, group Kentworth Biosciences `P-002`.
 - No AI-written text on the page, no score, no bands. One price measure: net bookings.
 - New behaviour goes behind a switch and nothing is deleted. Here the switch is `BKD.on`.
-- Each change is a local git commit, so it can be reverted. This one is v10.10.
+- Each change is a local git commit, so it can be reverted. The layout is v10.10; the treemap is v10.11.

@@ -21869,6 +21869,29 @@ html[data-ove="on"][data-ove][data-ove] .ov9-tip p, html[data-ove="on"][data-ove
 #panel .bkd .bkd-ramp i.r1 { background: color-mix(in srgb, var(--bkd-all) 12%, #FFFFFF); margin-left: 4px; } #panel .bkd .bkd-ramp i.r2 { background: color-mix(in srgb, var(--bkd-all) 40%, #FFFFFF); }
 #panel .bkd .bkd-ramp i.r3 { background: color-mix(in srgb, var(--bkd-all) 70%, #FFFFFF); } #panel .bkd .bkd-ramp i.r4 { background: var(--bkd-all); margin-right: 4px; }
 
+/* a tile a deal (question 5): the three largest, the next seven, the rest — in the period's colour once a bar is pressed */
+#panel .bkd-tm { position: relative; aspect-ratio: 690 / 310; margin-top: 12px; container-type: inline-size; overflow: hidden; border-radius: 4px; }
+#panel .bkd-tm > i { position: absolute; box-sizing: border-box; display: flex; flex-direction: column; justify-content: flex-end; gap: 3px; padding: 0; overflow: hidden; border: 1px solid var(--panel, #fff); border-radius: 4px; font-style: normal; color: var(--ink); background: color-mix(in srgb, var(--bkd-all) 26%, #FFFFFF); }
+#panel .bkd-tm > i.big { padding: 6px 8px; }
+#panel .bkd-tm > i.mid { padding: 4px 6px; }
+#panel .bkd-tm > i.t2 { background: color-mix(in srgb, var(--bkd-all) 55%, #FFFFFF); }
+#panel .bkd-tm > i.t1 { background: var(--bkd-all); color: #FFFFFF; }
+#panel .bkd.has-sel .bkd-tm > i { background: var(--bkd-rest); }
+#panel .bkd.has-sel .bkd-tm > i.t2 { background: color-mix(in srgb, var(--bkd-sel) 50%, var(--bkd-rest)); }
+#panel .bkd.has-sel .bkd-tm > i.t1 { background: var(--bkd-sel); color: var(--ink); }
+#panel .bkd-tm > i.fold { justify-content: center; align-items: center; text-align: center; background: color-mix(in srgb, var(--bkd-all) 10%, #FFFFFF); }
+#panel .bkd.has-sel .bkd-tm > i.fold { background: color-mix(in srgb, var(--bkd-rest) 45%, #FFFFFF); }
+#panel .bkd-tm > i > b { font: 700 12.5px/1.2 var(--font-sans); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+#panel .bkd-tm > i > span { font: 400 12px/1.1 var(--font-sans); white-space: nowrap; font-variant-numeric: tabular-nums; }
+@container (max-width: 600px) { #panel .bkd-tm > i.mid > span, #panel .bkd-tm > i.big > b { display: none; } }
+#panel .bkd-tm > i.hl { outline: 2px solid var(--ink); outline-offset: -2px; z-index: 1; }
+#panel .bkd .bkd-tmk { margin-top: 10px; }
+#panel .bkd .bkd-tmk i.t1 { background: var(--bkd-all); } #panel .bkd .bkd-tmk i.t2 { background: color-mix(in srgb, var(--bkd-all) 55%, #FFFFFF); } #panel .bkd .bkd-tmk i.t3 { background: color-mix(in srgb, var(--bkd-all) 26%, #FFFFFF); }
+#panel .bkd.has-sel .bkd-tmk i.t1 { background: var(--bkd-sel); } #panel .bkd.has-sel .bkd-tmk i.t2 { background: color-mix(in srgb, var(--bkd-sel) 50%, var(--bkd-rest)); } #panel .bkd.has-sel .bkd-tmk i.t3 { background: var(--bkd-rest); }
+#panel .bkd-cap { margin: 8px 0 0; font: 400 12.5px/1.4 var(--font-sans); color: var(--ink-2); }
+/* with nothing pressed the table's three largest are named in ink, as the tiles are in the all-time colour */
+#panel .bkd:not(.has-sel) .bkd-card .bkq-t tr.top th { color: var(--ink); }
+
 @media (max-width: 900px) { #panel .bkd-trio { grid-template-columns: 1fr; } #panel .bkd-rows { min-height: 0; } #panel .bkd-ph { flex-wrap: wrap; } }
 @media (prefers-reduced-motion: reduce) { #panel .bkd-rt > i, #panel .bkd-col > i { transition: none; } }
 </style>
@@ -65524,7 +65547,7 @@ function bkqPage(panel, A, bookings) {
      2  the label that names the period and clears it — the tab's own "Showing" bar
      3  a row of three supporting charts, all time until a bar is pressed: product, business type, source (BKD.dims)
      4  five questions on what drove bookings, each a different kind of chart, none of them a split the primary chart already has:
-        the bridge (how many, how big, discount) · one dot a deal · list price against discount · fiscal year by quarter · largest to smallest
+        the bridge (how many, how big, discount) · one dot a deal · list price against discount · fiscal year by quarter · a treemap of the deals
      5  every booking, the tab's own table, cut to the period
    One call drives 3, 4 and 5 together: bkdSelect({ fy: 2021 }) · bkdSelect({ fy: 2021, q: 3 }) · bkdSelect({ from: '2020-02-01',
    to: '2020-04-30', label: 'Feb to Apr 2020' }) · bkdSelect(null). It is on window, and every change is announced on document as the
@@ -65534,11 +65557,13 @@ function bkqPage(panel, A, bookings) {
             · BKD.top: rows a supporting chart shows before the rest fold into one
             · BKD.grain 'y' | 'q': the stand-in chart's bars
             · BKD.primary false: the stand-in chart is not drawn (another chart takes its place and calls bkdSelect)
+            · BKD.few 'map' | 'cols': question 5 as a treemap (v10.11), or as the tab's strip and columns (v10.10). The columns were
+              a second bar chart on a page whose primary chart is one, which George's rule for the questions does not allow
    bkdMount(host, accountId, { primary: false }) draws blocks 2 to 5 (and 1, unless told not to) into any element inside #panel,
    without the tab's own top: the way into another page design.
    Colours and shapes are variables on .bkd (bkd.css). Units, as on the rest of the tab: money is the register's net bookings by line;
    a deal is an opportunity valued at the net of its lines (a made-up account's line is one deal). ══ */
-const BKD = { on: true, primary: true, sel: null, selA: null, q: 0, grain: 'y', dims: ['product', 'type', 'source'], top: 5, ui: null, down: false };
+const BKD = { on: true, primary: true, few: 'map', sel: null, selA: null, q: 0, grain: 'y', dims: ['product', 'type', 'source'], top: 5, ui: null, down: false };
 const BKD_DIMS = {
   product: { title: 'By product' }, type: { title: 'By business type' }, source: { title: 'By source' },
   motion: { title: 'By way of buying' }, family: { title: 'By product family' }, segment: { title: 'By segment' }, account: { title: 'By account' } };
@@ -65725,6 +65750,42 @@ function bkdGrid(X, S) {
     E('div', 'bkq-key bkd-ramp', [E('span', null, ['Less', E('i', 'r1'), E('i', 'r2'), E('i', 'r3'), E('i', 'r4'), 'More booked'])])]);
 }
 
+/* a tile a deal, sized by its value, largest first from the top left: how much of the whole a few deals are, read as area.
+   Squarified, so the tiles stay near square. Past BKD_TM_MAX deals the smallest share one tile at the right, named for what it holds. */
+const BKD_TM_MAX = 400;
+function bkdSquarify(items, x, y, w, h) {
+  const total = bkdSum(items, o => o.v); if (!(total > 0) || w <= 0 || h <= 0) return;
+  const k = w * h / total; let i = 0;
+  while (i < items.length) { const side = Math.min(w, h), row = []; let sum = 0, best = Infinity, mx = 0, mn = Infinity, j = i;
+    if (!(side > 1e-6)) { for (; i < items.length; i++) { const o = items[i]; o.x = x; o.y = y; o.w = 0; o.h = 0; } break; }   /* nothing left to share out: the last slivers take no room */
+    for (; j < items.length; j++) { const a = items[j].v * k, s2 = sum + a, hi = Math.max(mx, a), lo = Math.min(mn, a), worst = Math.max(side * side * hi / (s2 * s2), s2 * s2 / (side * side * lo));
+      if (row.length && worst > best) break;
+      row.push(items[j]); sum = s2; mx = hi; mn = lo; best = worst; }
+    const thick = sum / side; let off = 0;
+    row.forEach(o => { const len = o.v * k / thick; if (w >= h) { o.x = x; o.y = y + off; o.w = thick; o.h = len; } else { o.x = x + off; o.y = y; o.w = len; o.h = thick; } off += len; });
+    if (w >= h) { x += thick; w -= thick; } else { y += thick; h -= thick; }
+    i = j; }
+}
+function bkdTreemap(R, t) {
+  const E = pl2E, fm = finMoney, W = 690, H = 310, n = R.length, pct = v => (t > 0 ? bk4Pct(v / t * 100) : '—'), cum = k => bkdSum(R.slice(0, k), x => x.v);
+  const drawn = R.slice(0, BKD_TM_MAX).map((d, j) => ({ d, j, v: d.v, x: 0, y: 0, w: 0, h: 0 })), restN = n - drawn.length, restV = restN > 0 ? t - bkdSum(drawn, o => o.v) : 0, wD = restV > 0 ? W * (1 - restV / t) : W;
+  bkdSquarify(drawn, 0, 0, wD, H);
+  const box = o => `left:${(o.x / W * 100).toFixed(3)}%;top:${(o.y / H * 100).toFixed(3)}%;width:${(o.w / W * 100).toFixed(3)}%;height:${(o.h / H * 100).toFixed(3)}%`;
+  const tiles = drawn.map(o => { const tier = o.j < 3 ? 't1' : o.j < 10 ? 't2' : 't3', nm = o.d.name || 'Deal ' + o.d.id, big = o.w >= 96 && o.h >= 44, mid = !big && o.w >= 58 && o.h >= 22;
+    const tile = E('i', tier + (big ? ' big' : mid ? ' mid' : ''), big ? [E('b', null, bk4Short(nm, 40)), E('span', null, `${fm(o.v)} · ${pct(o.v)}`)] : mid ? [E('span', null, fm(o.v))] : null, Object.assign({ style: box(o) }, o.j < 10 ? { 'data-c': String(o.j) } : {}));
+    iaTip(tile, `${bk4Short(nm, 60)} · ${fm(o.v)} · ${pct(o.v)} · booked ${fmtDate(bk4Iso(o.d.t))}`); return tile; });
+  if (restV > 0) { const o = { x: wD, y: 0, w: W - wD, h: H }, tile = E('i', 't3 fold' + (o.w >= 96 ? ' big' : ''), o.w >= 96 ? [E('b', null, `${fmtNum(restN)} smaller deals`), E('span', null, `${fm(restV)} · ${pct(restV)}`)] : null, { style: box(o) });
+    iaTip(tile, `${fmtNum(restN)} smaller deals · ${fm(restV)} · ${pct(restV)}`); tiles.push(tile); }
+  let half = 0, run = 0; while (half < n && run < t / 2) { run += R[half].v; half++; }
+  const k3 = Math.min(3, n), k10 = Math.min(10, n), key = [['t1', k3 === 1 ? 'The largest' : n <= 3 ? `All ${n}` : 'Three largest', cum(k3)]]
+    .concat(n > 3 ? [['t2', k10 - 3 === 1 ? 'The next one' : `Next ${['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven'][k10 - 3]}`, cum(k10) - cum(3)]] : [])
+    .concat(n > 10 ? [['t3', `${fmtNum(n - 10)} smaller deals`, t - cum(10)]] : []);
+  return E('div', 'bkq-chart v2', [
+    E('div', 'bkd-tm', tiles, { role: 'img', 'aria-label': `${_pl(n, 'deal')} as tiles sized by value: ${key.map(x => `${x[1].toLowerCase()} ${pct(x[2])}`).join(', ')}` }),
+    E('div', 'bkq-key vals bkd-tmk', key.map(x => E('span', null, [E('i', x[0]), x[1] + ' ', E('b', null, pct(x[2])), ' ', E('small', null, fm(x[2]))]))),
+    n > 3 ? E('p', 'bkd-cap', `Half of the ${fm(t)} sits in the ${half === 1 ? 'largest deal' : fmtNum(half) + ' largest deals'}.`) : null].filter(Boolean));
+}
+
 function bkdCard(ui) {
   const E = pl2E, fm = finMoney, M = ui.M, X = ui.X, sc = ui.sc, S = BKD.sel, i = BKD.q, d0 = BKD_QS[i], P = S ? bkdName(S) : null, lead = P ? P + ': ' : '';
   const cap = s => s.replace(/^./, c => c.toUpperCase()), pct = (a, b) => (b > 0 ? bk4Pct(a / b * 100) : '—');
@@ -65816,11 +65877,12 @@ function bkdCard(ui) {
     const R = sc.D.map(x => x.d).sort((p, q) => q.v - p.v), t = bkdSum(R, x => x.v), n = R.length, cum = k => bkdSum(R.slice(0, k), x => x.v);
     answer = cap(n <= 3 ? `${lead}${_pl(n, 'deal')}; the largest is ${fm(R[0].v)}, ${pct(R[0].v, t)} of ${S ? 'the period' : 'everything booked'}.`
       : `${lead}the three largest of the ${_pl(n, 'deal')} carry ${pct(cum(3), t)} of their ${fm(t)}${n > 10 ? `, and the ten largest ${pct(cum(10), t)}` : ''}.` + (R[0].v / t >= 0.2 ? ` One deal is ${pct(R[0].v, t)} of it.` : ''));
-    chart = bkqConc(R, t); cKick = 'Where the value sits';
+    const map = BKD.few !== 'cols';
+    chart = map ? bkdTreemap(R, t) : bkqConc(R, t); cKick = map ? 'Each deal, sized by its value' : 'Where the value sits';
     head = [['Deal', 0, 50], ['Booked', 0, 20], ['Value', 1, 16], ['Share', 1, 14]];
     body = R.slice(0, 10).map((x, j) => ({ cls: j < 3 ? 'top' : null, c: String(j), cells: [E('span', 'bkq-deal', bk4Short(x.name || 'Deal ' + x.id, 90), { title: x.name || ('Deal ' + x.id) }), fmtDate(bk4Iso(x.t)), fm(x.v), pct(x.v, t)] }));
     foot = n > 10 ? [`${_pl(n - 10, 'smaller deal')}`, '', fm(t - cum(10)), pct(t - cum(10), t)] : null;
-    tKick = n > 10 ? 'The ten largest deals' : 'Every deal'; how = 'The bar is the period, one block a deal, largest first; the mark is half of the value. The columns put the deals on one scale.';
+    tKick = n > 10 ? 'The ten largest deals' : 'Every deal'; how = map ? 'A tile is a deal and its area is its value, largest first from the top left.' : 'The bar is the period, one block a deal, largest first; the mark is half of the value. The columns put the deals on one scale.';
     csv = () => bkqCsv(`bookings-largest-deals-${tag}.csv`, head, R.map(x => ({ cells: [x.name || x.id, bk4Iso(x.t), Math.round(x.v), (x.v / t * 100).toFixed(1) + '%'] })));
   }
   if (head && body) { table = bkqTable(head, body, foot); if (d0.id === 'few') table.classList.add('fixed');
