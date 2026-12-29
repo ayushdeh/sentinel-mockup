@@ -21818,6 +21818,19 @@ html[data-ove="on"][data-ove][data-ove] .ov9-tip p, html[data-ove="on"][data-ove
 #panel .bkd-rt > i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: var(--bkd-bar-r); background: var(--bkd-all); transition: width .25s var(--ease, ease); }
 #panel .bkd.has-sel .bkd-rt > i { background: var(--bkd-sel); }
 #panel .bkd-rt > u { position: absolute; top: -4px; bottom: -4px; width: 2px; margin-left: -1px; border-radius: 1px; background: var(--bkd-mark); outline: 1.5px solid var(--panel, #fff); text-decoration: none; }
+/* the supporting charts, 'lead': the largest opens the card as a figure; the rest follow as lighter rows (BKD.trio) */
+#panel .bkd-ld { margin-top: 16px; }
+#panel .bkd-ld-h { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+#panel .bkd-ld-h > b { flex: none; font: 700 32px/1 var(--font-sans); letter-spacing: -.02em; color: var(--ink); font-variant-numeric: tabular-nums; }
+#panel .bkd-ld-h > span { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+#panel .bkd-ld-h strong { font: 600 15px/1.2 var(--font-sans); color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#panel .bkd-ld-h small { font: 400 13px/1 var(--font-sans); color: var(--ink-2); font-variant-numeric: tabular-nums; }
+#panel .bkd-rt.big { height: 10px; border-radius: 5px; } #panel .bkd-rt.big > i { border-radius: 5px; }
+#panel .bkd-rows.lite { gap: 10px; min-height: 176px; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--hair); }
+#panel .bkd-rows.lite.solo { border-top: 0; }
+#panel .bkd-rows.lite .bkd-rn { font-size: 13px; } #panel .bkd-rows.lite .bkd-rt { height: 5px; }
+#panel .bkd-rows.lite .bkd-rt > i { background: color-mix(in srgb, var(--bkd-all) 60%, #FFFFFF); }
+#panel .bkd.has-sel .bkd-rows.lite .bkd-rt > i { background: color-mix(in srgb, var(--bkd-sel) 62%, #FFFFFF); }
 #panel .bkd-nil { margin: 0; font: 400 13.5px/1.4 var(--font-sans); color: var(--ink-3); }
 #panel .bkd-mk { display: none; justify-content: flex-end; margin-top: 8px; }
 #panel .bkd.has-sel .bkd-mk { display: flex; }
@@ -22015,7 +22028,7 @@ html[data-ove="on"][data-ove][data-ove] .ov9-tip p, html[data-ove="on"][data-ove
 }
 #panel .bkd.still .bkd-bb, #panel .bkd.still .bkd-bv, #panel .bkd.still .bkd-gc { animation: none; }
 
-@media (max-width: 900px) { #panel .bkd-trio { grid-template-columns: 1fr; } #panel .bkd-rows { min-height: 0; } #panel .bkd-ph { flex-wrap: wrap; } }
+@media (max-width: 900px) { #panel .bkd-trio { grid-template-columns: 1fr; } #panel .bkd-rows, #panel .bkd-rows.lite { min-height: 0; } #panel .bkd-ph { flex-wrap: wrap; } }
 @media (prefers-reduced-motion: reduce) { #panel .bkd-rt > i, #panel .bkd-col > i { transition: none; } }
 </style>
 </head>
@@ -65679,6 +65692,8 @@ function bkqPage(panel, A, bookings) {
    Switches · BKD.on false: the tab opens on Question-led as in v10.9 (the Drill-down button stays on the switch)
             · BKD.dims: the three supporting charts, any three of BKD_DIMS (segment and account only split a group page)
             · BKD.top: rows a supporting chart shows before the rest fold into one
+            · BKD.trio 'lead' | 'bars': a supporting chart opens with its largest item as a figure and the rest follow as lighter
+              rows (v10.18, chosen 29 Dec), or every item is a row of the same weight (v10.10)
             · BKD.grain 'y' | 'q': the stand-in chart's bars
             · BKD.primary false: the stand-in chart is not drawn (another chart takes its place and calls bkdSelect)
             · BKD.size 'flow' | 'slope' | 'ring' | 'dots': question 2 as deals against money drawn Sankey style, two stacks joined by
@@ -65694,7 +65709,7 @@ function bkqPage(panel, A, bookings) {
    without the tab's own top: the way into another page design.
    Colours and shapes are variables on .bkd (bkd.css). Units, as on the rest of the tab: money is the register's net bookings by line;
    a deal is an opportunity valued at the net of its lines (a made-up account's line is one deal). ══ */
-const BKD = { on: true, primary: true, size: 'flow', few: 'cols', tail: 'avg', fine: ['drv', 'price', 'when'], motion: true, sel: null, selA: null, q: 0, grain: 'y', dims: ['product', 'type', 'source'], top: 5, ui: null, down: false };
+const BKD = { on: true, primary: true, size: 'flow', few: 'cols', tail: 'avg', fine: ['drv', 'price', 'when'], motion: true, trio: 'lead', sel: null, selA: null, q: 0, grain: 'y', dims: ['product', 'type', 'source'], top: 5, ui: null, down: false };
 const BKD_DIMS = {
   product: { title: 'By product' }, type: { title: 'By business type' }, source: { title: 'By source' },
   motion: { title: 'By way of buying' }, family: { title: 'By product family' }, segment: { title: 'By segment' }, account: { title: 'By account' } };
@@ -65789,7 +65804,7 @@ function bkdBar(ui, sc) {
 
 /* ── 3 · the three supporting charts: ranked bars, the period's share of net bookings; with a period on, a mark at each one's share over all time ── */
 function bkdTrio(ui, sc) {
-  const E = pl2E, fm = finMoney, S = BKD.sel, X = ui.X;
+  const E = pl2E, fm = finMoney, S = BKD.sel, X = ui.X, lead = BKD.trio !== 'bars';
   const cards = BKD.dims.map(key => { const dm = BKD_DIMS[key]; if (!dm) return null;
     const agg = xs => { const m = new Map(); xs.forEach(x => { const c = x[key] == null || x[key] === '' ? 'Not recorded' : x[key]; m.set(c, (m.get(c) || 0) + x.v); }); m.forEach((v, c) => m.set(c, Math.max(0, v))); return m; };
     const mS = agg(sc.L), mA = S ? agg(X.L) : mS, tS = bkdSum([...mS.values()], v => v), tA = bkdSum([...mA.values()], v => v);
@@ -65802,12 +65817,16 @@ function bkdTrio(ui, sc) {
     if (rest.length === 1) rows.push(rest[0]);
     else if (rest.length > 1) rows.push({ c: `${rest.length} others`, v: bkdSum(rest, o => o.v), s: bkdSum(rest, o => o.s), a: S ? bkdSum(rest, o => o.a || 0) : null, fold: true });
     const top = Math.max(1e-9, ...rows.map(o => Math.max(o.s, o.a || 0)));
-    return E('section', 'bkd-tc', [E('span', 'bkq-phk', dm.title),
-      E('div', 'bkd-rows', rows.map(o => { const track = E('div', 'bkd-rt', [o.v > 0 ? E('i', null, null, { style: `width:${Math.max(0.8, o.s / top * 100).toFixed(2)}%` }) : null, o.a != null ? E('u', null, null, { style: `left:${(o.a / top * 100).toFixed(2)}%` }) : null].filter(Boolean));
-        const row = E('div', 'bkd-r' + (o.fold ? ' fold' : '') + (o.v > 0 ? '' : ' none'), [E('span', 'bkd-rn', o.c), E('span', 'bkd-rv', o.v > 0 ? [E('b', null, fm(o.v)), ' · ' + bk4Pct(o.s * 100)] : 'none'), track]);
-        iaTip(row, `${o.c} · ${fm(o.v)} · ${bk4Pct(o.s * 100)} of ${S ? bkdName(S) : 'everything booked'}${o.a != null ? ' · ' + bk4Pct(o.a * 100) + ' over all time' : ''}`);
-        return row; }), { role: 'img', 'aria-label': `${dm.title}: ${rows.filter(o => o.v > 0).map(o => `${o.c} ${bk4Pct(o.s * 100)}`).join(', ')}` })]); }).filter(Boolean);
-  return E('div', 'bkd-trio', cards, { style: `--n:${cards.length}` });
+    const say = o => `${o.c} · ${fm(o.v)} · ${bk4Pct(o.s * 100)} of ${S ? bkdName(S) : 'everything booked'}${o.a != null ? ' · ' + bk4Pct(o.a * 100) + ' over all time' : ''}`;
+    const label = `${dm.title}: ${rows.filter(o => o.v > 0).map(o => `${o.c} ${bk4Pct(o.s * 100)}`).join(', ')}`;
+    const track = (o, big) => E('div', 'bkd-rt' + (big ? ' big' : ''), [o.v > 0 ? E('i', null, null, { style: `width:${Math.max(0.8, o.s / top * 100).toFixed(2)}%` }) : null, o.a != null ? E('u', null, null, { style: `left:${(o.a / top * 100).toFixed(2)}%` }) : null].filter(Boolean));
+    const line = o => { const row = E('div', 'bkd-r' + (o.fold ? ' fold' : '') + (o.v > 0 ? '' : ' none'), [E('span', 'bkd-rn', o.c), E('span', 'bkd-rv', o.v > 0 ? [E('b', null, fm(o.v)), ' · ' + bk4Pct(o.s * 100)] : 'none'), track(o)]); iaTip(row, say(o)); return row; };
+    if (lead) {   /* the largest opens the card as a figure, with its bar; the rest follow as lighter rows on the same scale */
+      const first = rows[0], others = rows.slice(1);
+      const head = E('div', 'bkd-ld', [E('div', 'bkd-ld-h', [E('b', null, bk4Pct(first.s * 100)), E('span', null, [E('strong', null, first.c), E('small', null, fm(first.v))])]), track(first, true)]); iaTip(head, say(first));
+      return E('section', 'bkd-tc', [E('span', 'bkq-phk', dm.title), E('div', 'bkd-ldw', [head, E('div', 'bkd-rows lite' + (others.length ? '' : ' solo'), others.map(line))], { role: 'img', 'aria-label': label })]); }
+    return E('section', 'bkd-tc', [E('span', 'bkq-phk', dm.title), E('div', 'bkd-rows', rows.map(line), { role: 'img', 'aria-label': label })]); }).filter(Boolean);
+  return E('div', 'bkd-trio' + (lead ? ' lead' : ''), cards, { style: `--n:${cards.length}` });
 }
 
 /* ── 4 · the five questions ── */

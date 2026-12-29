@@ -1,4 +1,4 @@
-# Sentinel v10.17 · Bookings tab, Drill-down layout: context for whoever works on it next
+# Sentinel v10.18 · Bookings tab, Drill-down layout: context for whoever works on it next
 
 Written 28 Dec 2026 for Ankur and the Claude he works with (v10.10 built it; v10.12, v10.13 and v10.15 changed question 2's chart, v10.14 question 5's lower chart, v10.16 polished questions 1, 3 and 4). It covers one thing: the new **Drill-down** layout on
 Financials › Bookings in `sentinel-mockup-dev-v10.html`. The Overview has its own note (`V10-OVERVIEW-CONTEXT.md`).
@@ -12,7 +12,7 @@ From the 24 Dec notes, "Bookings Page Structure and Chart Design":
 
 | George's point | What is built |
 |---|---|
-| A row of 3 supporting charts under the primary chart, driven by clicking a bar | Three ranked-bar charts: by product, by business type, by source |
+| A row of 3 supporting charts under the primary chart, driven by clicking a bar | Three ranked-bar charts: by product, by business type, by source. Each opens with its largest item as a figure (v10.18) |
 | Always visible; clicking a bar acts as a filter | They are always drawn. A pressed bar cuts them to that period |
 | Default state shows the lifetime view | With nothing pressed they show all time |
 | Sub-questions, each answered by a different chart type, none repeating the primary chart | Five questions, five chart types (section 4) |
@@ -51,6 +51,11 @@ Under that, inside one element (`div.pl2.bk4.bkq.bkd`):
 3. **Three supporting charts** (`bkdTrio`, `div.bkd-trio` of `section.bkd-tc`). Ranked bars, each the share of net
    bookings. With a period pressed, a thin dark mark on each row shows that row's share over all time, and a category
    the account usually buys but did not in the period is listed as "none". Up to `BKD.top` rows, the rest folded.
+   Since v10.18 each card opens with its largest item as a figure (`div.bkd-ld`: the share at 32px, the name, the
+   money, a 10px bar) and the rest follow under a rule as lighter rows with 5px bars (`div.bkd-rows.lite`). All the
+   bars in a card are on one scale, the largest's. `BKD.trio = 'bars'` draws every item as a row of the same weight, as
+   before. Two other styles were drawn and not chosen (the bar as the row; one panel with a split bar); they are not
+   in the file.
 4. **Five questions** (`bkdRail`, `bkdCard`). The tab's own rail and card: an answer sentence, a chart, an aggregated
    table, a how-to-read line, Export CSV. One card is open at a time.
 5. **Every booking** (`bkdLedger`). The tab's own table and its four tiles (`bk4Ledger`), on the period's deals.
@@ -128,6 +133,7 @@ Settings, on the `BKD` object:
 | `BKD.primary` | `true` | `false`: the stand-in chart is not drawn |
 | `BKD.dims` | `['product', 'type', 'source']` | The three supporting charts. Others in `BKD_DIMS`: `motion`, `family`, `segment`, `account` |
 | `BKD.top` | `5` | Rows a supporting chart shows before the rest fold into one |
+| `BKD.trio` | `'lead'` | The supporting charts' style. `'bars'`: every item a row of the same weight, as in v10.10 to v10.17 |
 | `BKD.grain` | `'y'` | The stand-in's bars: `'y'` fiscal years, `'q'` quarters |
 | `BKD.size` | `'flow'` | Question 2's chart. `'slope'` shows the same figures as lines (v10.13), `'ring'` the ring of v10.12, `'dots'` one dot a deal (v10.10) |
 | `BKD.few` | `'cols'` | Question 5's chart. `'map'` shows the treemap of v10.11 instead: a tile a deal, sized by value |
@@ -197,7 +203,7 @@ Thin cases have their own wording: nothing to compare with, no list prices, one 
 export), the `bkq-bridge v2` classes (the bridge before v10.16, still there behind `BKD.fine`), `bkqConc` (question 5; `bkdConcTail` calls it and swaps its lower chart),
 `bk4Ledger` (table at the foot), `bkq-rail`
 (sticky rail), `bkq-tg` (the stand-in's toggle), `iaTip` (tooltips). New chart classes: `bkd-pc`, `bkd-cols`,
-`bkd-col`, `bkd-trio`, `bkd-tc`, `bkd-r`, `bkd-rt`, `bkd-br` (bridge), `bkd-sl bkd-fl`, `bkd-sc fine`, `bkd-grid fine`, `bkd-gy`, `bkd-gc` (and `bkd-ring`,
+`bkd-col`, `bkd-trio`, `bkd-tc`, `bkd-ld` (a supporting chart's leading figure), `bkd-r`, `bkd-rt`, `bkd-br` (bridge), `bkd-sl bkd-fl`, `bkd-sc fine`, `bkd-grid fine`, `bkd-gy`, `bkd-gc` (and `bkd-ring`,
 `bkd-dots`, `bkd-tm` behind their switches). In `bkd-sl` the stacks and bands (or the lines) are an SVG stretched to the
 card and the labels are HTML placed in pixels, so the words keep their size at any width.
 
@@ -227,6 +233,10 @@ Checked on the final build:
   The scatter's two pills stay inside the plot and apart. Looked at on Kentworth in both states, with a quarter
   pressed, and on the largest group. The entrance plays by default, not with `BKD.motion = false`, and not under reduced
   motion. `BKD.fine = []` draws all three as in v10.15. The three CSV exports still download.
+- v10.18, the supporting charts' leading figure: every account again at both widths; each card has its figure, the
+  name and money beside it stay inside the card, and the three cards are the same height. Looked at on Kentworth with
+  nothing pressed, a year pressed, a quarter pressed and an empty period, and on a three-deal account. The tooltip on
+  the leading figure reads as a row's does. `BKD.trio = 'bars'` draws the rows as before.
 - v10.17, the ten largest's share on question 5: every account again at both widths; where there are more than ten
   deals the bracket, its label and the two sum rows are there, the label inside the card and clear of the heading. The
   bracket ends on the tenth block's edge on Kentworth in both states and on the largest group.
@@ -250,4 +260,4 @@ themes other than the Everpure frame. Figures were not reconciled with the workb
   made-up accounts for pictures: Kentworth Group `A-0005`, group Kentworth Biosciences `P-002`.
 - No AI-written text on the page, no score, no bands. One price measure: net bookings.
 - New behaviour goes behind a switch and nothing is deleted. Here the switch is `BKD.on`.
-- Each change is a local git commit, so it can be reverted. The layout is v10.10, the treemap v10.11, the ring v10.12, deals against money v10.13, question 5's lower chart v10.14, question 2 Sankey style v10.15, the polish of questions 1, 3 and 4 v10.16, the ten largest's share on question 5 v10.17.
+- Each change is a local git commit, so it can be reverted. The layout is v10.10, the treemap v10.11, the ring v10.12, deals against money v10.13, question 5's lower chart v10.14, question 2 Sankey style v10.15, the polish of questions 1, 3 and 4 v10.16, the ten largest's share on question 5 v10.17, the supporting charts' leading figure v10.18.
