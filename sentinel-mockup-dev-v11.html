@@ -121987,6 +121987,67 @@ html[data-theme="everpure"] #shell #panel #r3-qs.r7qs { margin-top:36px !importa
 #panel .ove .ove-grow.strip .tx { min-width: 0; }
 #panel .ove .ove-grow.strip p, #panel .ove .ove-grow.strip p.sg { margin-top: 0; padding-top: 0; }
 
+/* ---------- pricing (OVE.price 'card' | 'line') ---------- */
+#panel .ove .ove-px .ove-cn { margin-top: 16px; }
+#panel .ove .ove-rng { margin-top: 22px; }
+#panel .ove .ove-rng .tr { position: relative; height: 20px; }
+#panel .ove .ove-rng .tr::before { content: ''; position: absolute; left: 0; right: 0; top: 7px; height: 6px; border-radius: 3px; background: var(--ove-neu-bg); }
+#panel .ove .ove-rng .tr i { position: absolute; box-sizing: border-box; }
+#panel .ove .ove-rng .sp { top: 7px; height: 6px; background: var(--ove-vio-l); }
+#panel .ove .ove-rng .pt { top: 2px; width: 16px; height: 16px; margin-left: -8px; border: 3px solid var(--ove-vio); border-radius: 50%; background: #FFFFFF; outline: 2px solid #FFFFFF; }
+#panel .ove .ove-rng .pt.sm { background: var(--ove-vio); }
+#panel .ove .ove-rng .pr { top: 4px; width: 12px; height: 12px; margin-left: -6px; border-radius: 2px; background: var(--ove-neu-m); outline: 2px solid #FFFFFF; transform: rotate(45deg); }
+#panel .ove .ove-rng .all { top: -3px; width: 3px; height: 26px; margin-left: -1.5px; border-radius: 2px; background: var(--ove-ink); outline: 2px solid #FFFFFF; }
+#panel .ove .ove-rng .ax { display: flex; justify-content: space-between; margin-top: 6px; font-size: 12px; line-height: 1.2; color: var(--ove-ink3); }
+#panel .ove .ove-px .ove-keys.col { margin-top: 12px; }
+#panel .ove .ove-px .ove-key i { box-sizing: border-box; width: 11px; height: 11px; border: 2.5px solid var(--ove-vio); background: #FFFFFF; }
+#panel .ove .ove-px .ove-key i.k-sm { background: var(--ove-vio); }
+#panel .ove .ove-px .ove-key i.k-pr { width: 9px; height: 9px; margin: 0 1px; border: 0; border-radius: 1.5px; background: var(--ove-neu-m); transform: rotate(45deg); }
+#panel .ove .ove-px .ove-key b.n { min-width: 5ch; }
+/* alone in the closing row (an account with no offer on record, in D2 and D3): a strip on the page's three columns */
+#panel .ove .ove-px.strip { flex: none; display: grid; grid-template-columns: calc(33.3333% + 28.67px) calc(33.3333% + 28.67px) 1fr; align-items: start; padding: 24px 30px 26px; }
+#panel .ove .ove-px.strip .c1, #panel .ove .ove-px.strip .c2 { min-width: 0; padding-right: 86px; }
+#panel .ove .ove-px.strip .c2 .ove-rng { margin-top: 8px; }
+#panel .ove .ove-px.strip .c3 { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+#panel .ove .ove-px.strip .c3 .ove-lk { align-self: flex-end; }
+#panel .ove .ove-px.strip .c3 .ove-note { margin-top: 0; }
+/* as one line under the bookings chart */
+#panel .ove .ove-book > .ove-note:has(+ .ove-pxl) { padding-bottom: 16px; }
+#panel .ove .ove-pxl { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 26px; margin-top: auto; padding-top: 14px; border-top: 1px solid var(--ove-line); font-size: 14px; color: var(--ove-ink2); }
+#panel .ove .ove-pxl .k { font-size: 15px; font-weight: 700; color: var(--ove-ink); }
+#panel .ove .ove-pxl b { font-size: 17px; font-weight: 700; letter-spacing: -.01em; color: var(--ove-ink); }
+#panel .ove .ove-pxl .ove-lk { align-self: center; margin-left: auto; }
+
+/* ---------- room to grow in full (OVE.grow 'offers' | 'full') ---------- */
+#panel .ove .ove-offs { display: flex; flex-direction: column; gap: 13px; margin-top: 20px; }
+#panel .ove .ove-off { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 7px 12px; align-items: baseline; }
+#panel .ove .ove-off .nm { font-size: 14.5px; line-height: 1.3; font-weight: 600; text-wrap: pretty; color: var(--ove-ink); }
+#panel .ove .ove-off .v { font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--ove-ink); }
+#panel .ove .ove-off .bar { grid-column: 1 / -1; display: block; height: 12px; border-radius: 6px; background: rgba(255,255,255,.7); }
+#panel .ove .ove-off .bar i { display: block; box-sizing: border-box; height: 100%; border: 1px dashed var(--ove-vio); border-radius: 6px; background: rgba(111,91,232,.18); }
+#panel .ove .ove-offs.one { margin-top: 12px; }
+#panel .ove .ove-offs.one .nm { font-size: 14px; font-weight: 400; color: var(--ove-ink2); }
+#panel .ove .ove-grow .ove-offm { margin-top: 0; font-size: 13px; color: var(--ove-ink3); }
+#panel .ove .ove-gaps .k { display: block; font-size: 13px; line-height: 1.3; color: var(--ove-ink2); }
+#panel .ove .ove-gaps .cs { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+#panel .ove .ove-chip { padding: 4px 11px; border: 1px solid var(--ove-edge); border-radius: 999px; background: rgba(255,255,255,.8); font-size: 13px; line-height: 1.35; font-weight: 500; white-space: nowrap; color: var(--ove-ink); }
+#panel .ove .ove-chip.more { border-style: dashed; background: none; color: var(--ove-ink2); }
+#panel .ove .ove-grow.rich.f4 > .ove-gaps { margin-top: auto; padding-top: 22px; }
+/* across the page it stands on the page's three columns; beside the Pricing card, on two of them */
+#panel .ove .ove-grow.rich.wide { display: grid; grid-template-columns: calc(33.3333% + 28.67px) calc(33.3333% + 28.67px) 1fr; align-items: start; padding: 28px 30px; }
+#panel .ove .ove-grow.rich.wide { flex: none; }
+#panel .ove .ove-grow.rich.wide.nochips { grid-template-columns: calc(33.3333% + 28.67px) 1fr; }
+#panel .ove .ove-grow.rich.wide .c1, #panel .ove .ove-grow.rich.wide .c2 { min-width: 0; padding-right: 86px; }
+#panel .ove .ove-grow.rich.wide .c3, #panel .ove .ove-grow.rich.wide.nochips .c2 { min-width: 0; padding-right: 0; }
+#panel .ove .ove-grow.rich.wide .ove-gn { margin-top: 14px; }
+#panel .ove .ove-grow.rich.wide .ove-offs, #panel .ove .ove-grow.rich.wide .ove-gaps { margin-top: 5px; }
+#panel .ove .ove-grow.rich.wide.single { align-items: center; }
+#panel .ove .ove-grow.rich.wide.single .ove-offs { margin-top: 0; }
+#panel .ove .ove-grow.rich.wide.single .ove-offs.one .nm { font-size: 15.5px; font-weight: 600; color: var(--ove-ink); }
+#panel .ove .ove-grow.rich.wide.single .ove-gaps { margin-top: 0; }
+@media screen and (max-width: 1000px) { #panel .ove .ove-grow.rich.wide, #panel .ove .ove-grow.rich.wide.nochips, #panel .ove .ove-px.strip { grid-template-columns: 1fr; gap: 18px; }
+  #panel .ove .ove-grow.rich.wide .c1, #panel .ove .ove-grow.rich.wide .c2, #panel .ove .ove-px.strip .c1, #panel .ove .ove-px.strip .c2 { padding-right: 0; } }
+
 /* D2: the sentence as a strip, the three numbers in one band */
 #panel .ove .ove-strip { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 20px 30px; border-radius: 28px; border: 1px solid var(--ove-edge);
   background: rgba(255,255,255,.78); }
@@ -122125,7 +122186,7 @@ html[data-ove~="noband"][data-ove][data-ove] #r7b-sb { display: none !important;
 @media print { .ove-tip, #ove-ax { display: none !important; } }
 </style>
 <script id="ove-script">
-/* ── Sentinel v11 · the executive Overview (OVE) in round 7 (29 Dec 2026)
+/* ── Sentinel v11.1 · the executive Overview (OVE) in round 7 (29 Dec 2026)
    This file is Ankur's sentinel-round7.html with Ayushman's Overview tab from sentinel-mockup-dev-v10.html (v10.19) plugged in as one add-on, the
    way the file's other add-ons are: its styles are in the style block with the id ove-style, and this script waits for the app and then wraps renderOverview and render.
    No other line of the file is changed, and nothing is taken out: with OVE.on false, or with this script and #ove-style deleted, the
@@ -122140,19 +122201,29 @@ html[data-ove~="noband"][data-ove][data-ove] #r7b-sb { display: none !important;
      line    the band's line of words while this Overview is drawn (round 7's own line names the health score, which this page does not
              have); '' leaves round 7's own words.
      more    whether the attention list is open past its first three.
+     price   'card' (v11.1, Ayushman's pick of 29 Dec, "go with A"): a Pricing card. The discount off list, a scale with a mark for this account,
+             a diamond for similar accounts and, where the tab has both, a point each for large and small deals; then the net price of a TiB
+             and the average deal. It opens Deals > Pricing and shows that tab's own figures (pr2Model, pr4KpiModel, over the window the tab is
+             set to). In D it is the third card of the last row; in D2 and D3, whose row of three is full, it is a strip across the page.
+             'line': the same three figures as one line under the bookings chart, no card. 'off': no pricing on the page, as in v11.0.
+     grow    'full' (v11.1, the same pick): Room to grow closes the page as a strip across its width in all three layouts, with what the next
+             best offers come to, each offer as a bar against the largest, and the workloads the register lists as not yet covered.
+             'offers': the same without the workloads. 'one': the largest offer and its name alone, as in v11.0 (a card in D, a thin strip
+             in D2 and D3).
      cases, plain, roll, d3cases   as in the v10 file; V10-OVERVIEW-CONTEXT.md describes them.
    What the page holds, and nothing else: one sentence built by rule from the figures (no AI-written text; it carries the figures' date),
    what needs attention, three numbers (bought, in play, running), bookings by fiscal year, what is in play, how it is running, the
-   year's cases and room to grow. No score, no scorecard, no bands (George, 24 Dec). Net bookings throughout. Every card opens the tab
+   year's cases, pricing and room to grow. No score, no scorecard, no bands (George, 24 Dec). Net bookings throughout. Every card opens the tab
    that holds its working.
    Where its figures come from here: oveCtx makes, straight from the registers, what the v10 file's Overview model made (ov5Model, ov5Since,
    ov4Open): lifetime and twelve-month net bookings; the Renewals tab's own model for what is due, unquoted and lapsed (rtEvents, rtEnrich);
-   open opportunities; feature adoption against the industry. oveBuild is v10.19's as it stands, with three names changed (oveKit, oveRows,
-   oveCaseRows); the page itself is maintained in the v10 file and this block is made from it.
+   open opportunities; feature adoption against the industry. oveBuild is v10.19's, with three names changed (oveKit, oveRows, oveCaseRows) and,
+   from v11.1, the Pricing card and Room to grow in full, which were built for this file and are not in the v10 file (its Overview is as v10.19).
+   The block is made in the Sentinel thread from that one source; V11-OVERVIEW-CONTEXT.md says how to keep an edit made here.
    window.__ove is the settings object:  __ove.lay = 'd3'; render()  ── */
 (() => {
   'use strict';
-  const OVE = { on: true, lay: 'd', pick: true, look: 'theme', band: true, line: 'Value, what is in play and what to watch', more: false, cases: true, plain: true, roll: true, d3cases: 'row' };
+  const OVE = { on: true, lay: 'd', pick: true, look: 'theme', band: true, line: 'Value, what is in play and what to watch', price: 'card', grow: 'full', more: false, cases: true, plain: true, roll: true, d3cases: 'row' };
 const OVE_LAYS = [['d', 'D', 'Layout D, the executive cut'], ['d2', 'D2', 'Layout D2, numbers first'], ['d3', 'D3', 'Layout D3, side panel']];
 const OVE_ICON = { chev: '<path d="M4 6.25 8 10.25l4-4"/>', clock: '<circle cx="8" cy="8" r="5.75"/><path d="M8 4.75V8l2.25 1.5"/>', download: '<path d="M8 2.5v8M4.75 7.5 8 10.75 11.25 7.5M3 13.5h10"/>',
   up: '<path d="M8 3.5 12.5 11h-9z"/>', down: '<path d="M8 12.5 3.5 5h9z"/>', dot: '<circle cx="8" cy="8" r="3.5"/>' };
@@ -122264,6 +122335,21 @@ const oveIcon = k => { const w = document.createElement('span'); w.innerHTML = `
       const n = (xs, k) => xs.filter(r => r.org === k).length, opn = rows.filter(r => r.open), sevN = k => opn.filter(r => String(r.sev) === k).length;
       return { all: rows.length, y1: y1.length, bts: n(y1, 'Proactive, behind the scenes'), seen: n(y1, 'Proactive, seen by the customer'), cr1: n(y1, 'Customer-raised'), cr0: n(y0, 'Customer-raised'), open: opn.length, s1: sevN('Sev 1'), s2: sevN('Sev 2') }; })();
     const ws = oveRows('whitespace', A).filter(x => num(x.offer_value) > 0 && x.next_best_offer).sort((a, b) => num(b.offer_value) - num(a.offer_value))[0] || null;
+    /* room to grow in full (OVE.grow 'offers' or 'full'): every next best offer on record under this account, the same offer at several accounts
+       as one row, the largest first; and the workloads the register lists as not yet covered, the commonest first */
+    const WSR = oveRows('whitespace', A), WSO = WSR.filter(x => num(x.offer_value) > 0 && x.next_best_offer);
+    const offers = [...WSO.reduce((m, x) => { const k = String(x.next_best_offer).trim().replace(/[.\s]+$/, ''), o = m.get(k) || { name: k, v: 0, n: 0 }; o.v += num(x.offer_value); o.n++; return m.set(k, o); }, new Map()).values()].sort((a, b) => b.v - a.v);
+    const gaps = [...WSR.reduce((m, x) => { (Array.isArray(x.uncovered_workloads) ? x.uncovered_workloads : []).forEach(w => { const k = String(w).trim(); if (k) m.set(k, (m.get(k) || 0) + 1); }); return m; }, new Map()).entries()]
+      .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(x => x[0]);
+    /* pricing (OVE.price 'card' or 'line'): the Pricing tab's own five numbers (pr2Model, then pr4KpiModel) over the window that tab is set to, so
+       this page and the tab it opens say the same. Kept per account and window, because the tab's model is not a light one */
+    const PX = (() => { if (OVE.price !== 'card' && OVE.price !== 'line') return null; if (typeof pr2Model !== 'function' || typeof pr4KpiModel !== 'function') return null;
+      try { const kw = (typeof PR4 !== 'undefined' && PR4 && PR4.kw) || 'life', k = A + '|' + kw + '|' + c.asOf, S = window.__ovePx;
+        const K = S && S.k === k ? S.v : pr4KpiModel(pr2Model(forAccount('opportunities', A), forAccount('win_loss', A)), kw); window.__ovePx = { k, v: K };
+        const cell = x => ((K && K.cells) || []).find(y => y.key === x) || null, d = cell('disc'); if (!d || d.share == null || !isFinite(d.share)) return null;
+        const sh = x => x && x.share != null && isFinite(x.share) ? Number(x.share) : null, has = x => x && x.fig && /\d/.test(String(x.fig)) ? x : null;
+        return { life: kw === 'life', d, dv: Number(d.share), peer: d.peer != null && isFinite(d.peer) ? Number(d.peer) : null, lg: sh(cell('lg')), sm: sh(cell('sm')), lgF: (cell('lg') || {}).fig, smF: (cell('sm') || {}).fig, tib: has(cell('tib')), avg: has(cell('avg')) }; }
+      catch (e) { return null; } })();
     const gs = oveRows('expansion_signals', A).map(x => x.capacity_growth_6m).filter(v => v != null && v !== '' && !isNaN(Number(v))).map(Number), growth = gs.length ? sum(gs, v => v) / gs.length : null;
 
     /* ── the sentence: three clauses, each a rule over the figures above ── */
@@ -122358,7 +122444,7 @@ const oveIcon = k => { const w = document.createElement('span'); w.innerHTML = `
       return E('section', 'ove-card ove-book ' + cls, [head('Bookings by fiscal year', lk('Open Financials', ['revenue', 'Bookings'])),
         roll.length ? E('div', 'ove-keys', E('span', 'ove-key ln', [E('i'), 'Four-year average, now ', B(fm(roll[roll.length - 1].v))])) : null, any ? colsEl : none('No bookings on record.'),
         any ? E('div', 'ove-x', FYS.map(f => E('span', null, fyL(f.fy) + (f.fy === fyNow ? ' so far' : ''))), { 'aria-hidden': 'true' }) : null,
-        any ? E('div', 'ove-xv', FYS.map(f => E('span', f === rec ? 'top' : null, f.fy !== fyNow && f.v > 0 ? fm(f.v) : '')), { 'aria-hidden': 'true' }) : null, note ? E('p', 'ove-note', note) : null], { 'aria-label': 'Bookings by fiscal year' }); };
+        any ? E('div', 'ove-xv', FYS.map(f => E('span', f === rec ? 'top' : null, f.fy !== fyNow && f.v > 0 ? fm(f.v) : '')), { 'aria-hidden': 'true' }) : null, note ? E('p', 'ove-note', note) : null, pxLine()], { 'aria-label': 'Bookings by fiscal year' }); };
 
     /* ── what is in play: committed, not yet, renewals; the three largest deals; the share due by the end of this fiscal quarter. The number
        above is "In play" and this card, its working, is "What is in play", as "Running" stands over "How it is running". rows: the key as
@@ -122429,17 +122515,61 @@ const oveIcon = k => { const w = document.createElement('span'); w.innerHTML = `
       const gn = E('div', 'ove-gn', [E('b', 'big', fm(num(ws.offer_value))), E('span', null, 'next best offer')]), nm = E('p', null, offer);
       return E('section', 'ove-card ove-grow' + (strip ? ' strip' : ' f4'), [head('Room to grow')].concat(strip ? [gn, E('div', 'tx', [nm])] : [E('div', 'ove-gb', [gn, nm])]), { 'aria-label': 'Room to grow' }); };
 
+    /* ── pricing (OVE.price). The discount off list, and around it where large and small deals sit: one scale, a mark for all deals, a point for
+       each of the two sizes and the stretch between them. Under it the net price of a TiB and the size of a deal. A dot range and not bars or a
+       ring: the page has its rings and its split bars already. 'card' is a card of its own (a strip across the page where it stands alone);
+       'line' is one line of three figures under the bookings chart ── */
+    const pxTo = ['deals', 'Pricing'], pxUnit = !PX ? '' : 'off list' + (PX.life ? (yr ? ` since ${yr}` : '') : ', last four quarters');
+    /* the marks on the scale, each only where the Pricing tab has the figure: the tall mark is this account, all deals; the diamond is what similar
+       accounts take (the tab's "segment's typical discount"); the two points are large deals ($750K and over) and small ones (under $250K) with the
+       stretch between them, drawn only where the tab has a figure for both (with one alone, that size is nearly all the account's deals and its
+       point would sit under the tall mark). A group has no segment of its own, so it has no diamond */
+    const pxRange = () => { const two = PX.lg != null && PX.sm != null, top = Math.max(60, Math.ceil(Math.max(...[PX.dv, PX.peer].concat(two ? [PX.lg, PX.sm] : []).filter(v => v != null)) / 20) * 20), at = v => (Math.max(0, Math.min(top, v)) / top * 100).toFixed(2) + '%';
+      const lo = two ? Math.min(PX.lg, PX.sm) : 0, hi = two ? Math.max(PX.lg, PX.sm) : 0, pf = PX.peer != null ? PX.peer.toFixed(1) + '%' : '';
+      const el = E('div', 'ove-rng', [E('div', 'tr', [two ? E('i', 'sp', null, { style: `left:${at(lo)};width:${((hi - lo) / top * 100).toFixed(2)}%` }) : null,
+          two ? E('i', 'pt lg', null, { style: `left:${at(PX.lg)}` }) : null, two ? E('i', 'pt sm', null, { style: `left:${at(PX.sm)}` }) : null,
+          PX.peer != null ? E('i', 'pr', null, { style: `left:${at(PX.peer)}` }) : null, E('i', 'all', null, { style: `left:${at(PX.dv)}` })]),
+        E('div', 'ax', [E('span', null, '0%'), E('span', null, top + '%')], { 'aria-hidden': 'true' })],
+        { role: 'img', 'aria-label': `Discount off list on a scale from 0% to ${top}%: ${PX.d.fig} on all deals` + (PX.peer != null ? `, ${pf} at similar accounts` : '') + (two ? `, ${PX.lgF} on large deals, ${PX.smF} on small deals` : '') + '.' });
+      return tip(el, 'Discount off list', [['#FFFFFF', 'all deals', PX.d.fig]].concat(PX.peer != null ? [['var(--ove-neu-m)', 'similar accounts', pf]] : [], two ? [['var(--ove-vio-l)', 'large deals, $750K and over', PX.lgF], ['var(--ove-vio)', 'small deals, under $250K', PX.smF]] : [])); };
+    const pxKeys = () => { const two = PX.lg != null && PX.sm != null, K = [[PX.peer, PX.peer != null ? PX.peer.toFixed(1) + '%' : '', 'pr', 'similar accounts'], [two ? PX.lg : null, PX.lgF, 'lg', 'large deals'], [two ? PX.sm : null, PX.smF, 'sm', 'small deals']].filter(x => x[0] != null);
+      return K.length ? E('div', 'ove-keys col', K.map(x => E('span', 'ove-key', [E('i', 'k-' + x[2]), E('b', 'n', x[1]), x[3]]))) : null; };
+    const pxNote = () => PX.tib && PX.avg ? E('p', 'ove-note', ['Net price is ', B(PX.tib.fig), ' a TiB and the average deal is ', B(PX.avg.fig), '.']) : PX.tib ? E('p', 'ove-note', ['Net price is ', B(PX.tib.fig), ' a TiB.'])
+      : PX.avg ? E('p', 'ove-note', ['The average deal is ', B(PX.avg.fig), '.']) : null;
+    const pxFig = () => E('div', 'ove-cn', [E('b', null, PX.d.fig), E('span', null, pxUnit)]);
+    const price = cls => !PX ? null : cls === 'strip' ? E('section', 'ove-card ove-px strip', [E('div', 'c1', [head('Pricing'), pxFig()]), E('div', 'c2', [pxRange(), pxKeys()]), E('div', 'c3', [lk('Open Pricing', pxTo), pxNote()])], { 'aria-label': 'Pricing' })
+      : E('section', 'ove-card ove-px ' + cls, [head('Pricing', lk('Open Pricing', pxTo)), pxFig(), pxRange(), pxKeys(), pxNote()], { 'aria-label': 'Pricing' });
+    function pxLine() { return !PX || OVE.price !== 'line' ? null : E('div', 'ove-pxl', [E('span', null, [B(PX.d.fig), ' ' + pxUnit]), PX.tib ? E('span', null, [B(PX.tib.fig), ' net per TiB']) : null,
+      PX.avg ? E('span', null, [B(PX.avg.fig), ' average deal']) : null, lk('Open Pricing', pxTo)]); }
+
+    /* ── room to grow in full (OVE.grow 'offers' or 'full'): what all the offers come to, each offer as a bar against the largest (drawn as the
+       year in progress is in the bookings chart, pale with a broken edge: not booked yet), and with 'full' the workloads not yet covered.
+       form 'card' is a third of a row; 'wide' runs across the page on its three columns; 'wide t2' is two thirds, beside the Pricing card ── */
+    const growRich = form => { if (!offers.length) return null; const card = form === 'card', one = offers.length === 1, show = offers.slice(0, 3), rest = offers.length - show.length, mx = offers[0].v;
+      const gn = E('div', 'ove-gn', [E('b', 'big', fm(sum(offers, o => o.v))), E('span', null, WSO.length === 1 ? 'next best offer' : `in ${fmtNum(WSO.length)} next best offers`)]);
+      const list = E('div', 'ove-offs' + (one ? ' one' : ''), show.map(o => E('div', 'ove-off', [E('span', 'nm', o.name)].concat(one ? [] : [E('span', 'v', fm(o.v)),
+        E('span', 'bar', E('i', null, null, { style: `width:${Math.max(4, o.v / mx * 100).toFixed(1)}%` }), { 'aria-hidden': 'true' })]))).concat(rest > 0 ? [E('p', 'ove-offm', `+${rest} more`)] : []));
+      const cap0 = card ? 3 : 6, cap = gaps.length - cap0 === 1 && !card ? gaps.length : cap0;   /* never a chip that says one more: the one more is shown */
+      const chips = OVE.grow === 'full' && gaps.length ? E('div', 'ove-gaps', [E('span', 'k', 'Not yet covered'), E('div', 'cs', gaps.slice(0, cap).map(w => E('span', 'ove-chip', w)).concat(gaps.length > cap ? [E('span', 'ove-chip more', `+${gaps.length - cap}`)] : []))]) : null;
+      return card ? E('section', 'ove-card ove-grow rich f4', [head('Room to grow'), gn, list, chips], { 'aria-label': 'Room to grow' })
+        : E('section', 'ove-card ove-grow rich ' + form + (chips ? '' : ' nochips') + (one ? ' single' : ''), [E('div', 'c1', [head('Room to grow'), gn]), E('div', 'c2', list), chips ? E('div', 'c3', chips) : null], { 'aria-label': 'Room to grow' }); };
+
     /* ── the three arrangements of the same pieces ── */
     const row = kids => E('div', 'ove-row', kids.filter(Boolean)), slot = cls => OVE.cases ? cases(cls) : who(cls), att = cls => E('section', 'ove-card ove-att ' + cls, attention(), { 'aria-label': 'Needs attention' });
     /* v10.19: the date of the figures is the quiet line under the sentence in every arrangement; a row of three cards is equal thirds (the same share, f4, for each) */
     const d3row = OVE.d3cases !== 'panel', lead = () => E('div', 'ove-lead', [say(), stamp(true)]), three = () => row([inplay('f4', true), running('f4'), slot('f4')]);
     /* D's last row: three equal thirds, or, for an account with no next best offer on record, two cards on the split of the rows above (7 to 5) */
-    const last = () => { const g = grow(false); return g ? row([running('f4'), slot('f4'), g]) : row([running('f7'), slot('f5')]); };
-    const kids = lay === 'd2' ? [E('section', 'ove-strip', [say(), stamp(true)]), E('div', 'ove-hero', tiles('hero')), row([att('f5'), bookings('f7')]), three(), grow(true)]
-      : lay === 'd3' && d3row ? [E('div', 'ove-two', [E('section', 'ove-panel', [lead(), E('div', 'ove-in ove-att', attention())]), E('div', 'ove-right', [row(tiles('white')), bookings('')])]), three(), grow(true)]
+    /* with the Pricing card (OVE.price 'card'): in D it is the third card of the last row, and Room to grow closes the page across its width as it
+       does in D2 and D3; in D2 and D3, whose row of three is full, Pricing is a strip across the page above Room to grow. Without the card the
+       pieces stand as in v10.19, Room to grow in whichever form OVE.grow names */
+    const rich = OVE.grow === 'offers' || OVE.grow === 'full', pc = OVE.price === 'card' && !!PX, gWide = () => rich ? growRich('wide') : grow(true);
+    const last = () => { if (pc) return [row([running('f4'), slot('f4'), price('f4')]), gWide()]; const g = rich ? growRich('card') : grow(false); return [g ? row([running('f4'), slot('f4'), g]) : row([running('f7'), slot('f5')])]; };
+    const closing = () => [pc ? price('strip') : null, gWide()];
+    const kids = lay === 'd2' ? [E('section', 'ove-strip', [say(), stamp(true)]), E('div', 'ove-hero', tiles('hero')), row([att('f5'), bookings('f7')]), three()].concat(closing())
+      : lay === 'd3' && d3row ? [E('div', 'ove-two', [E('section', 'ove-panel', [lead(), E('div', 'ove-in ove-att', attention())]), E('div', 'ove-right', [row(tiles('white')), bookings('')])]), three()].concat(closing())
       : lay === 'd3' ? [E('div', 'ove-two', [E('section', 'ove-panel', [lead(), E('div', 'ove-in ove-att', attention()), OVE.cases ? E('div', 'ove-in ove-cases' + (CS.y1 ? '' : ' nil'), casesBody()) : E('div', 'ove-in ove-who', whoBody())]),
-          E('div', 'ove-right', [row(tiles('white')), bookings(''), row([inplay('f5', true), running('f6')]), grow(true)].filter(Boolean))])]
-      : [row([E('section', 'ove-card ove-brief f7', [say(), stamp(true)]), att('f5')]), row(tiles('white')), row([bookings('f7'), inplay('f5')]), last()];
+          E('div', 'ove-right', [row(tiles('white')), bookings(''), row([inplay('f5', true), running('f6')])].concat(closing()).filter(Boolean))])]
+      : [row([E('section', 'ove-card ove-brief f7', [say(), stamp(true)]), att('f5')]), row(tiles('white')), row([bookings('f7'), inplay('f5')])].concat(last());
     const low = s => String(s || '').replace(/\b([A-Z])([a-z]+)\b/g, (m, a, b) => a.toLowerCase() + b), has = v => v != null && /[A-Za-z0-9]/.test(String(v)) ? String(v).trim() : null;
     /* the one entrance: the chart's columns rise and its line is drawn, once, when this account's Overview opens in this arrangement. A redraw
        of the same page (the attention list opening) does not play it again; a second draw within a quarter of a second is the same opening */
