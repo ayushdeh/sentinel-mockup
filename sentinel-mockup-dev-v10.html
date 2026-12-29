@@ -21847,6 +21847,15 @@ html[data-ove="on"][data-ove][data-ove] .ov9-tip p, html[data-ove="on"][data-ove
 #panel .bkd-sl b { font-weight: 700; font-variant-numeric: tabular-nums; } #panel .bkd-sl-l b { margin-left: 8px; }
 #panel .bkd-sl-r small { margin-left: 7px; font: 400 12.5px/1 var(--font-sans); color: var(--ink-2); font-variant-numeric: tabular-nums; }
 #panel .bkd .bkd-slk { margin-top: 6px; }
+/* deals against money as bands (bkdFlow): the same frame as the lines, the stacks in place of the axes */
+#panel .bkd-fl .bkd-sl-p { border: 0; }
+#panel .bkd-fl path.r, #panel .bkd-fl rect.n, #panel .bkd-fl rect.a { fill: color-mix(in srgb, var(--bkd-all) var(--t, 100%), #FFFFFF); }
+#panel .bkd.has-sel .bkd-fl path.r, #panel .bkd.has-sel .bkd-fl rect.n { fill: color-mix(in srgb, var(--bkd-sel) var(--t, 100%), #FFFFFF); }
+#panel .bkd-fl path.r { opacity: .42; transition: opacity .12s var(--ease, ease); }
+#panel .bkd-fl path.r.hl { opacity: .78; }
+#panel .bkd-fl rect.n { transition: opacity .12s var(--ease, ease); }
+#panel .bkd-fl.ref .bkd-sl-l > span { right: 24px; } #panel .bkd-fl.ref .bkd-sl-r > span { left: 24px; }
+#panel .bkd .bkq-key i.bkd-edge { width: 4px; height: 14px; border-radius: 1px; background: color-mix(in srgb, var(--bkd-all) 70%, #FFFFFF); }
 /* a ring of the deals by size (question 2): lighter is smaller; the period's colour once a bar is pressed, with all time as a thin line outside */
 #panel .bkd-ring { position: relative; width: min(276px, 74%); aspect-ratio: 1; margin: 18px auto 4px; }
 #panel .bkd-ring svg { display: block; width: 100%; height: 100%; overflow: visible; }
@@ -65587,7 +65596,7 @@ function bkqPage(panel, A, bookings) {
      2  the label that names the period and clears it — the tab's own "Showing" bar
      3  a row of three supporting charts, all time until a bar is pressed: product, business type, source (BKD.dims)
      4  five questions on what drove bookings, each a different kind of chart, none of them a split the primary chart already has:
-        the bridge (how many, how big, discount) · deals against money, a line a size of deal · list price against discount (the one chart of dots) ·
+        the bridge (how many, how big, discount) · deals against money, Sankey style · list price against discount (the one chart of dots) ·
         fiscal year by quarter · largest to smallest
      5  every booking, the tab's own table, cut to the period
    One call drives 3, 4 and 5 together: bkdSelect({ fy: 2021 }) · bkdSelect({ fy: 2021, q: 3 }) · bkdSelect({ from: '2020-02-01',
@@ -65598,9 +65607,9 @@ function bkqPage(panel, A, bookings) {
             · BKD.top: rows a supporting chart shows before the rest fold into one
             · BKD.grain 'y' | 'q': the stand-in chart's bars
             · BKD.primary false: the stand-in chart is not drawn (another chart takes its place and calls bkdSelect)
-            · BKD.size 'slope' | 'ring' | 'dots': question 2 as deals against money, a line a size of deal (v10.13, chosen 28 Dec);
-              as a ring of the deals by size (v10.12); or as one dot a deal (v10.10). Dots were also question 3's mark, and no two
-              questions may share a chart type
+            · BKD.size 'flow' | 'slope' | 'ring' | 'dots': question 2 as deals against money drawn Sankey style, two stacks joined by
+              bands (v10.15, chosen 29 Dec); as the same figures drawn as lines (v10.13); as a ring of the deals by size (v10.12);
+              or as one dot a deal (v10.10). Dots were also question 3's mark, and no two questions may share a chart type
             · BKD.few 'cols' | 'map': question 5 as the tab's strip and columns (as it was), or as a treemap (v10.11)
             · BKD.tail 'avg' | 'all': question 5's lower chart as the ten largest deals and one column for the average of the rest
               (v10.14, chosen 29 Dec), or as the tab draws it, a column for each of the first forty deals
@@ -65608,7 +65617,7 @@ function bkqPage(panel, A, bookings) {
    without the tab's own top: the way into another page design.
    Colours and shapes are variables on .bkd (bkd.css). Units, as on the rest of the tab: money is the register's net bookings by line;
    a deal is an opportunity valued at the net of its lines (a made-up account's line is one deal). ══ */
-const BKD = { on: true, primary: true, size: 'slope', few: 'cols', tail: 'avg', sel: null, selA: null, q: 0, grain: 'y', dims: ['product', 'type', 'source'], top: 5, ui: null, down: false };
+const BKD = { on: true, primary: true, size: 'flow', few: 'cols', tail: 'avg', sel: null, selA: null, q: 0, grain: 'y', dims: ['product', 'type', 'source'], top: 5, ui: null, down: false };
 const BKD_DIMS = {
   product: { title: 'By product' }, type: { title: 'By business type' }, source: { title: 'By source' },
   motion: { title: 'By way of buying' }, family: { title: 'By product family' }, segment: { title: 'By segment' }, account: { title: 'By account' } };
@@ -65776,6 +65785,33 @@ function bkdSlope(bands, S) {
       { role: 'img', style: `--h:${H}px`, 'aria-label': `By size of deal, share of the deals and share of the money: ${live.map(o => `${o.nm} ${pc(o.f)} and ${pc(o.g)}`).join(', ')}` }),
     S ? E('div', 'bkq-key bkd-slk', [E('span', null, [E('i', 'bkd-dash'), 'All time'])]) : null].filter(Boolean));
 }
+/* deals against money as bands: two stacks, the deals on the left and the money on the right, each split by size of deal with the
+   largest at the top, and a band joining each size's two blocks. A band that widens brings more than its count. It has the look
+   of a Sankey; nothing flows from one size to another, each only changes weight. With a period pressed the stacks are the
+   period's, and a thin stack outside each one is the same split over all time. */
+function bkdFlow(bands, S) {
+  const E = pl2E, fm = finMoney, H = 236, G = 4, pc = f => bk4Pct(f * 100), m = bands.length, tint = j => (m > 1 ? 34 + 66 * j / (m - 1) : 100);
+  const live = bands.filter(o => o.n > 0).reverse(), ref = S ? bands.filter(o => o.fa > 0).reverse() : [];
+  const stack = (list, get) => { const use = H - G * (list.length - 1); let y = 0; return list.map(o => { const h = Math.max(1.5, get(o) * use), r = { y, h, mid: y + h / 2 }; y += h + G; return r; }); };
+  const L = stack(live, o => o.f), R = stack(live, o => o.g), svg = pl2S('svg', { viewBox: `0 0 100 ${H}`, preserveAspectRatio: 'none', 'aria-hidden': 'true' }), NW = 4.5, xa = NW, xb = 100 - NW, xm = 50;
+  const dodge = (ys, gap) => { const o = ys.map((v, i) => ({ v, i })).sort((a, b) => a.v - b.v);
+    for (let r = 0; r < 24; r++) { for (let i = 1; i < o.length; i++) if (o[i].v - o[i - 1].v < gap) { const mid = (o[i].v + o[i - 1].v) / 2; o[i - 1].v = mid - gap / 2; o[i].v = mid + gap / 2; }
+      if (o.length) { const over = o[o.length - 1].v - (H + 2), under = -2 - o[0].v; if (over > 0) o.forEach(e => { e.v -= over; }); else if (under > 0) o.forEach(e => { e.v += under; }); } }
+    const out = []; o.forEach(e => { out[e.i] = e.v; }); return out; };
+  if (S) { const AL = stack(ref, o => o.fa), AR = stack(ref, o => o.ga);
+    ref.forEach((o, i) => { [[AL[i], -5.2, `${o.nm} · ${pc(o.fa)} of the deals over all time`], [AR[i], 102.6, `${o.nm} · ${pc(o.ga)} of the money over all time`]].forEach(([b, x, tip]) => { const r = pl2S('rect', { class: 'a', x, y: b.y.toFixed(1), width: 2.6, height: b.h.toFixed(1), style: `--t:${tint(o.j).toFixed(0)}%` }); iaTip(r, tip); svg.append(r); }); }); }
+  live.forEach((o, i) => { const a = L[i], b = R[i], st = `--t:${tint(o.j).toFixed(0)}%`, c = String(o.j);
+    const band = pl2S('path', { class: 'r', 'data-c': c, style: st, d: `M${xa},${a.y.toFixed(1)} C${xm},${a.y.toFixed(1)} ${xm},${b.y.toFixed(1)} ${xb},${b.y.toFixed(1)} L${xb},${(b.y + b.h).toFixed(1)} C${xm},${(b.y + b.h).toFixed(1)} ${xm},${(a.y + a.h).toFixed(1)} ${xa},${(a.y + a.h).toFixed(1)} Z` });
+    iaTip(band, `${o.nm} · ${_pl(o.n, 'deal')}, ${pc(o.f)} of the deals · ${fm(o.v)}, ${pc(o.g)} of the money${S ? ` · over all time ${pc(o.fa)} and ${pc(o.ga)}` : ''}`);
+    svg.append(band, pl2S('rect', { class: 'n', 'data-c': c, style: st, x: 0, y: a.y.toFixed(1), width: NW, height: a.h.toFixed(1) }), pl2S('rect', { class: 'n', 'data-c': c, style: st, x: xb, y: b.y.toFixed(1), width: NW, height: b.h.toFixed(1) })); });
+  const yl = dodge(L.map(b => b.mid), 19), yr = dodge(R.map(b => b.mid), 19);
+  const lefts = live.map((o, i) => E('span', null, [o.nm, E('b', null, pc(o.f))], { style: `top:${yl[i].toFixed(1)}px`, 'data-c': String(o.j) }));
+  const rights = live.map((o, i) => E('span', null, [E('b', null, pc(o.g)), E('small', null, fm(o.v))], { style: `top:${yr[i].toFixed(1)}px`, 'data-c': String(o.j) }));
+  return E('div', 'bkq-chart v2', [
+    E('div', 'bkd-sl bkd-fl' + (S ? ' ref' : ''), [E('div', 'bkd-sl-l', lefts), E('div', 'bkd-sl-p', [E('em', 'l', 'Share of deals'), E('em', 'r', 'Share of money'), svg]), E('div', 'bkd-sl-r', rights)],
+      { role: 'img', style: `--h:${H}px`, 'aria-label': `By size of deal, share of the deals and share of the money: ${live.map(o => `${o.nm} ${pc(o.f)} and ${pc(o.g)}`).join(', ')}` }),
+    S ? E('div', 'bkq-key bkd-slk', [E('span', null, [E('i', 'bkd-edge'), 'Outer line: all time'])]) : null].filter(Boolean));
+}
 /* a ring of the deals, split by size of deal, smallest band first from the top; the middle holds the median.
    With a period pressed the ring is the period's and a thin line outside it is the same split over all time. */
 function bkdRing(bands, S, med, n) {
@@ -65935,7 +65971,7 @@ function bkdCard(ui) {
   }
   else if (d0.id === 'size') {
     const vs = sc.D.map(x => x.v), n = vs.length, lo = Math.min(...vs), hi = Math.max(...vs), med = bkdMed(vs), medA = bkdMed(X.D.map(x => x.v)), yr = M.first ? new Date(M.first).getUTCFullYear() : '';
-    const mode = BKD.size === 'ring' || BKD.size === 'dots' ? BKD.size : 'slope';
+    const mode = ['ring', 'dots', 'slope'].includes(BKD.size) ? BKD.size : 'flow';
     const edges = [0, 1e5, 2.5e5, 5e5, 1e6, 5e6, Infinity], nameOf = j => (j === 0 ? `Under ${fm(edges[1])}` : edges[j + 1] === Infinity ? `${fm(edges[j])} and over` : `${fm(edges[j])} to ${fm(edges[j + 1])}`), tot = bkdSum(sc.D, x => x.v), totA = bkdSum(X.D, x => x.v);
     const bands = edges.slice(0, -1).map((e, j) => { const inB = x => x.v >= e && x.v < edges[j + 1], xs = sc.D.filter(inB), xa = X.D.filter(inB), v = bkdSum(xs, x => x.v);
       return { nm: nameOf(j), e, e1: edges[j + 1], n: xs.length, v, f: xs.length / n, g: tot > 0 ? v / tot : 0, fa: X.D.length ? xa.length / X.D.length : 0, ga: totA > 0 ? bkdSum(xa, x => x.v) / totA : 0, any: xa.length > 0 }; }).filter(o => o.any);
@@ -65943,7 +65979,7 @@ function bkdCard(ui) {
     const m = bands.length, tint = j => (m > 1 ? 34 + 66 * j / (m - 1) : 100), sw = (o, j) => E('span', 'bkd-sw', [E('i', null, null, { style: `--t:${tint(j).toFixed(0)}%` }), o.nm]);
     const basics = n === 1 ? `${lead}one deal, of ${fm(lo)}.` : `${lead || ''}${_pl(n, 'deal')}${S ? '' : ' since ' + yr + ','} from ${fm(lo)} to ${fm(hi)}.` + (n >= 4 ? ` Half are under ${fm(med)}${S ? `, against ${fm(medA)} over all time` : ''}.` : '');
     tKick = 'By size of deal';
-    if (mode === 'slope') {
+    if (mode === 'slope' || mode === 'flow') { const flow = mode === 'flow';
       /* the headline: the bigger deals as a minority. Among the cuts that leave them at most a third of the deals, the one where their
          share of the money most exceeds their share of the deals; with no such cut, the widest gap of any */
       const live = bands.filter(o => o.n > 0), cuts = []; let cut = null;
@@ -65953,11 +65989,12 @@ function bkdCard(ui) {
       const headline = cut ? `${lead}${pct(cut.F, 1)} of the deals are over ${fm(cut.at)}, and they bring ${pct(cut.G, 1)} of the money.` : `${lead}${n === 1 ? 'the one deal is' : n === 2 ? 'both deals are' : `all ${fmtNum(n)} deals are`} ${where(one)}.`;
       const rest = n === 1 ? `It is ${fm(lo)}.` : `The ${_pl(n, 'deal')}${S ? '' : ' since ' + yr} run from ${fm(lo)} to ${fm(hi)}` + (n >= 4 ? `; half are under ${fm(med)}${S ? `, against ${fm(medA)} over all time` : ''}.` : '.');
       answer = cap(headline) + ' ' + rest;
-      chart = bkdSlope(bands, S); cKick = 'Deals against money, by size of deal';
+      chart = flow ? bkdFlow(bands, S) : bkdSlope(bands, S); cKick = 'Deals against money, by size of deal';
       head = [['Size of deal', 0, 32], ['Deals', 1, 12], ['Of deals', 1, 16], ['Net bookings', 1, 22], ['Of money', 1, 18]];
       body = bands.map((o, j) => ({ c: o.n ? String(j) : null, cells: [sw(o, j), fmtNum(o.n), o.n ? bk4Pct(o.f * 100) : '—', o.n ? fm(o.v) : '—', o.n ? bk4Pct(o.g * 100) : '—'] })); foot = ['Total', fmtNum(n), '100%', fm(tot), '100%'];
-      csv = () => bkqCsv(`bookings-size-${tag}.csv`, head, bands.map(o => ({ cells: [o.nm, o.n, (o.f * 100).toFixed(1) + '%', Math.round(o.v), (o.g * 100).toFixed(1) + '%'] })).concat([{ cells: ['Total', n, '100%', Math.round(tot), '100%'] }]));
-      how = 'A line is a size of deal: it starts at its share of the deals and ends at its share of the money. One that climbs brings more than its count.'; }
+      if (flow) body.reverse();   /* the largest size first, as the stacks have it */
+      csv = () => bkqCsv(`bookings-size-${tag}.csv`, head, (flow ? bands.slice().reverse() : bands).map(o => ({ cells: [o.nm, o.n, (o.f * 100).toFixed(1) + '%', Math.round(o.v), (o.g * 100).toFixed(1) + '%'] })).concat([{ cells: ['Total', n, '100%', Math.round(tot), '100%'] }]));
+      how = flow ? 'A band is a size of deal: its height on the left is its share of the deals, on the right its share of the money. One that widens brings more than its count.' : 'A line is a size of deal: it starts at its share of the deals and ends at its share of the money. One that climbs brings more than its count.'; }
     else if (mode === 'ring') { answer = cap(basics);
       chart = bkdRing(bands, S, med, n); cKick = 'The deals, by size';
       head = [['Size of deal', 0, 40], ['Deals', 1, 16], ['Of deals', 1, 18], ['Net bookings', 1, 26]];
