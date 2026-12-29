@@ -21941,6 +21941,72 @@ html[data-ove="on"][data-ove][data-ove] .ov9-tip p, html[data-ove="on"][data-ove
 #panel .bkq-par.v2.bkd-par > i.avg { background: repeating-linear-gradient(135deg, #D9CFBF 0 5px, #E9E2D6 5px 10px); }
 #panel .bkd-par > i.avg > b { position: absolute; left: 50%; bottom: calc(100% + 6px); transform: translateX(-50%); font: 600 12.5px/1 var(--font-sans); color: var(--ink); white-space: nowrap; font-variant-numeric: tabular-nums; }
 
+/* ── the finer drawings (BKD.fine) ── */
+#panel .bkd { --bkd-up: #1E7F5C; --bkd-dn: #C2452F; }
+/* the bridge */
+#panel .bkd-br { position: relative; display: flex; height: 232px; margin-top: 18px; border-bottom: 1px solid var(--ink); }
+#panel .bkd-bc { position: relative; flex: 1 1 0; min-width: 0; }
+#panel .bkd-bb { position: absolute; left: 50%; width: 56px; margin-left: -28px; box-sizing: border-box; border-radius: 6px; }
+#panel .bkd-bb.was { background: var(--bkd-rest); border-radius: 6px 6px 0 0; }
+#panel .bkd-bb.now { background: var(--bkd-all); border-radius: 6px 6px 0 0; }
+#panel .bkd.has-sel .bkd-bb.now { background: var(--bkd-sel); }
+#panel .bkd-bb.up { background: color-mix(in srgb, var(--bkd-up) 18%, #FFFFFF); border-top: 3px solid var(--bkd-up); }
+#panel .bkd-bb.dn { background: color-mix(in srgb, var(--bkd-dn) 16%, #FFFFFF); border-bottom: 3px solid var(--bkd-dn); }
+#panel .bkd-bb.flat { background: var(--ink-3); border-radius: 2px; min-height: 3px; }
+#panel .bkd-bj { position: absolute; left: calc(50% + 28px); width: calc(100% - 56px); height: 0; border-top: 1px dashed var(--ink-3); text-decoration: none; }
+#panel .bkd-bv { position: absolute; left: 50%; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; font: 600 13.5px/1 var(--font-sans); color: var(--ink); font-variant-numeric: tabular-nums; }
+#panel .bkd-bv.tot { font-weight: 700; font-size: 14.5px; }
+#panel .bkd-bv small { padding: 3px 7px; border-radius: 999px; font: 600 12px/1 var(--font-sans); }
+#panel .bkd-bv small.up { background: color-mix(in srgb, var(--bkd-up) 14%, #FFFFFF); color: var(--bkd-up); }
+#panel .bkd-bv small.dn { background: color-mix(in srgb, var(--bkd-dn) 13%, #FFFFFF); color: var(--bkd-dn); }
+#panel .bkd-bl { display: flex; margin-top: 10px; }
+#panel .bkd-bl > span { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 5px; text-align: center; }
+#panel .bkd-bl b { max-width: 100%; padding: 0 4px; box-sizing: border-box; font: 600 13px/1.2 var(--font-sans); color: var(--ink); text-wrap: balance; }
+#panel .bkd-bl span.tot b { font-weight: 700; }
+#panel .bkd-bl small { max-width: 100%; padding: 0 4px; box-sizing: border-box; font: 400 12px/1.3 var(--font-sans); color: var(--ink-2); text-wrap: balance; font-variant-numeric: tabular-nums; }
+/* list price against discount */
+#panel .bkd-sc.fine { height: 244px; margin: 16px 6px 0 40px; }
+#panel .bkd-sg { position: absolute; left: 0; right: 0; height: 0; border-top: 1px solid var(--hair); pointer-events: none; }
+#panel .bkd-sg.z { border-top: 0; }
+#panel .bkd-sg > em { position: absolute; right: calc(100% + 8px); top: -6px; font: 400 11px/1 var(--font-mono); font-style: normal; color: var(--ink-3); }
+#panel .bkd-sc.fine > i { width: 9px; height: 9px; margin: 0 0 -4.5px -4.5px; opacity: .8; outline: 1.5px solid var(--panel, #fff); }
+#panel .bkd.has-sel .bkd-sc.fine > i { width: 7px; height: 7px; margin: 0 0 -3.5px -3.5px; background: var(--bkd-rest); opacity: .9; outline: 0; }
+#panel .bkd.has-sel .bkd-sc.fine > i.on { width: 12px; height: 12px; margin: 0 0 -6px -6px; background: var(--bkd-sel); opacity: 1; outline: 2px solid var(--panel, #fff); }
+#panel .bkd-sc.fine.many > i { width: 6px; height: 6px; margin: 0 0 -3px -3px; opacity: .5; outline: 0; }
+#panel .bkd-sn { position: absolute; left: 0; right: 0; height: 0; border-top: 1.5px solid var(--ink); text-decoration: none; z-index: 3; pointer-events: none; }
+#panel .bkd-sn.all { border-top: 1.5px dashed var(--ink-3); z-index: 2; }
+#panel .bkd-sn > span { position: absolute; right: 0; bottom: 6px; padding: 4px 8px; border-radius: 999px; background: var(--ink); color: #FFFFFF; white-space: nowrap; font: 400 12px/1 var(--font-sans); }
+#panel .bkd-sn > span b { font-weight: 700; }
+#panel .bkd-sn.dn > span { bottom: auto; top: 6px; }
+#panel .bkd-sn.all > span { right: auto; left: 0; background: var(--panel, #fff); color: var(--ink-2); border: 1px solid var(--hair-strong, #CFC9BD); }
+#panel .bkd-sn.all > span b { color: var(--ink); }
+#panel .bkd-ax.sc.fine { margin: 6px 6px 0 40px; }
+/* fiscal year by quarter */
+#panel .bkd-grid.fine { gap: 2px; margin-top: 14px; }
+#panel .bkd-grid.fine .bkd-gy { gap: 5px; padding: 5px 4px 6px; border-radius: 12px; }
+#panel .bkd-grid.fine .bkd-gy.l { padding-left: 0; padding-right: 0; }
+#panel .bkd-grid.fine .bkd-gy > em { height: 44px; }
+#panel .bkd-grid.fine .bkd-gc { height: 44px; border-radius: 8px; background: color-mix(in srgb, var(--bkd-all) var(--w, 14%), #FFFFFF); font-weight: 600; }
+#panel .bkd-grid.fine .bkd-gc.nil { background: var(--track, #EFEDE8); }
+#panel .bkd-grid.fine .bkd-gc.out { background: none; border: 1px dashed var(--hair); box-sizing: border-box; }
+#panel .bkd-grid.fine .bkd-gy.on { outline: 0; background: color-mix(in srgb, var(--bkd-sel) 10%, #FFFFFF); }
+#panel .bkd-grid.fine .bkd-gy.on .bkd-gc:not(.nil):not(.out), #panel .bkd-grid.fine .bkd-gc.on { background: color-mix(in srgb, var(--bkd-sel) var(--w, 14%), #FFFFFF); color: var(--ink); outline: 0; }
+#panel .bkd-grid.fine .bkd-gc.on { outline: 2px solid var(--bkd-sel); outline-offset: 2px; }
+#panel .bkd-grid.fine .bkd-gy.on > span { color: var(--ink); font-weight: 700; }
+#panel .bkd-scale { display: flex; align-items: center; gap: 8px; margin: 12px 0 0 30px; font: 400 12px/1 var(--font-sans); color: var(--ink-2); font-variant-numeric: tabular-nums; }
+#panel .bkd-scale > i { width: 120px; height: 8px; border-radius: 4px; background: linear-gradient(90deg, color-mix(in srgb, var(--bkd-all) 14%, #FFFFFF), var(--bkd-all)); }
+#panel .bkd-scale > small { margin-left: 4px; font: 400 12px/1 var(--font-sans); color: var(--ink-3); }
+/* one short entrance when a card is drawn: the bridge's bars rise and the grid's squares fade in */
+@keyframes bkd-rise { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes bkd-fade { from { opacity: 0; } }
+@media (prefers-reduced-motion: no-preference) {
+  #panel .bkd-bb { transform-origin: 50% 100%; animation: bkd-rise .42s cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(var(--i, 0) * 70ms); }
+  #panel .bkd-bb.dn { transform-origin: 50% 0; }
+  #panel .bkd-bv { animation: bkd-fade .3s ease both; animation-delay: calc(var(--i, 0) * 70ms + 220ms); }
+  #panel .bkd-grid.fine .bkd-gc { animation: bkd-fade .35s ease both; animation-delay: calc(var(--i, 0) * 22ms); }
+}
+#panel .bkd.still .bkd-bb, #panel .bkd.still .bkd-bv, #panel .bkd.still .bkd-gc { animation: none; }
+
 @media (max-width: 900px) { #panel .bkd-trio { grid-template-columns: 1fr; } #panel .bkd-rows { min-height: 0; } #panel .bkd-ph { flex-wrap: wrap; } }
 @media (prefers-reduced-motion: reduce) { #panel .bkd-rt > i, #panel .bkd-col > i { transition: none; } }
 </style>
@@ -65613,11 +65679,14 @@ function bkqPage(panel, A, bookings) {
             · BKD.few 'cols' | 'map': question 5 as the tab's strip and columns (as it was), or as a treemap (v10.11)
             · BKD.tail 'avg' | 'all': question 5's lower chart as the ten largest deals and one column for the average of the rest
               (v10.14, chosen 29 Dec), or as the tab draws it, a column for each of the first forty deals
+            · BKD.fine ['drv', 'price', 'when']: the questions drawn in the finer style of v10.16 (the bridge, the scatter, the grid).
+              Take an id out and that question is drawn as in v10.15; [] for all three
+            · BKD.motion false: no entrance when a card is drawn (it is already off for a reader who asks for reduced motion)
    bkdMount(host, accountId, { primary: false }) draws blocks 2 to 5 (and 1, unless told not to) into any element inside #panel,
    without the tab's own top: the way into another page design.
    Colours and shapes are variables on .bkd (bkd.css). Units, as on the rest of the tab: money is the register's net bookings by line;
    a deal is an opportunity valued at the net of its lines (a made-up account's line is one deal). ══ */
-const BKD = { on: true, primary: true, size: 'flow', few: 'cols', tail: 'avg', sel: null, selA: null, q: 0, grain: 'y', dims: ['product', 'type', 'source'], top: 5, ui: null, down: false };
+const BKD = { on: true, primary: true, size: 'flow', few: 'cols', tail: 'avg', fine: ['drv', 'price', 'when'], motion: true, sel: null, selA: null, q: 0, grain: 'y', dims: ['product', 'type', 'source'], top: 5, ui: null, down: false };
 const BKD_DIMS = {
   product: { title: 'By product' }, type: { title: 'By business type' }, source: { title: 'By source' },
   motion: { title: 'By way of buying' }, family: { title: 'By product family' }, segment: { title: 'By segment' }, account: { title: 'By account' } };
@@ -65760,6 +65829,52 @@ function bkdBridge(steps, P, L) {
   return E('div', 'bkq-chart v2', [E('div', 'bkq-bridge v2', bars, { role: 'img', 'aria-label': `From ${fm(P)} to ${fm(L)}: ${steps.filter(s => !s.tot).map(s => `${s.n} ${bkdSgn(s.d)}`).join(', ')}` }),
     E('div', 'bkq-bls v2', steps.map(s => E('span', null, s.n)), { 'aria-hidden': 'true' })]);
 }
+/* ── the same three charts, drawn finer (BKD.fine lists the questions that use them: 'drv', 'price', 'when') ── */
+/* the bridge: slim totals, the steps as tinted blocks with a firm edge where each one lands, and under each step what moved */
+function bkdBridgeFine(steps, P, L) {
+  const E = pl2E, fm = finMoney;
+  const lo = Math.min(0, ...steps.map(s => Math.min(s.a, s.b))), hi = Math.max(1e-9, ...steps.map(s => Math.max(s.a, s.b))), sc = v => ((v - lo) / (hi - lo) * 82);   /* the top 18% holds the labels */
+  const chg = P > 0 ? (L - P) / P * 100 : null;
+  const cols = steps.map((s, i) => { const y0 = Math.min(s.a, s.b), y1 = Math.max(s.a, s.b), flat = !s.tot && Math.abs(s.d) < 0.5;
+    const bar = E('i', 'bkd-bb ' + (s.tot ? (s.now ? 'now' : 'was') : flat ? 'flat' : s.d > 0 ? 'up' : 'dn'), null, { style: `bottom:${sc(y0).toFixed(2)}%;height:${Math.max(0.8, sc(y1) - sc(y0)).toFixed(2)}%;--i:${i}` });
+    iaTip(bar, `${s.n} · ${s.tot ? fm(s.b) : bkdSgn(s.d)}${s.sub ? ' · ' + s.sub : ''}`);
+    const chip = s.now && chg != null && Math.abs(chg) >= 1 && Math.abs(chg) < 1000 ? E('small', chg > 0 ? 'up' : 'dn', `${chg > 0 ? '+' : '−'}${Math.round(Math.abs(chg))}%`) : null;
+    const lab = E('span', 'bkd-bv' + (s.tot ? ' tot' : ''), s.tot ? [fm(s.b), chip].filter(Boolean) : bkdSgn(s.d), { style: `bottom:calc(${sc(y1).toFixed(2)}% + 8px);--i:${i}` });
+    const join = i < steps.length - 1 ? E('u', 'bkd-bj', null, { style: `bottom:${sc(s.b).toFixed(2)}%` }) : null;
+    return E('div', 'bkd-bc', [join, bar, lab].filter(Boolean)); });
+  return E('div', 'bkq-chart v2', [E('div', 'bkd-br', cols, { role: 'img', 'aria-label': `From ${fm(P)} to ${fm(L)}: ${steps.filter(s => !s.tot).map(s => `${s.n} ${bkdSgn(s.d)}`).join(', ')}` }),
+    E('div', 'bkd-bl', steps.map(s => E('span', s.tot ? 'tot' : null, [E('b', null, s.n), s.sub ? E('small', null, s.sub) : null].filter(Boolean))), { 'aria-hidden': 'true' })]);
+}
+/* list price against discount: the period's purchases stand forward, the others sit back, and each line carries its own name */
+function bkdScatterFine(X, sc, S, offS, offA) {
+  const E = pl2E, fm = finMoney, all = X.D.filter(x => x.priced), on = new Set(S ? sc.D : []);
+  const topX = bkqNice(Math.max(1, ...all.map(x => x.d.list))), topY = Math.min(100, Math.max(20, Math.ceil(Math.max(...all.map(x => x.d.disc), 1) / 20) * 20)), yp = v => `${(Math.min(topY, v) / topY * 100).toFixed(2)}%`;
+  const dots = all.slice().sort((p, q) => on.has(p) - on.has(q)).map((x, i) => { const e = E('i', on.has(x) ? 'on' : null, null, { style: `left:${(x.d.list / topX * 100).toFixed(2)}%;bottom:${yp(x.d.disc)}` });
+    iaTip(e, `${bk4Short(x.d.name || 'Deal ' + x.d.id, 60)} · ${fm(x.d.list)} at list · ${bk4Pct(x.d.disc)} off · ${bk4Lab(x.k)}`); return e; });
+  const grid = [0, 50, 100].map(g => E('span', 'bkd-sg' + (g === 100 ? '' : ' z'), [E('em', null, `${Math.round(topY * g / 100)}%`)], { style: `bottom:${g}%` }));   /* one rule at the top; the middle is a figure only, so it does not sit on the two lines */
+  /* the two lines are named at opposite ends, each on the side away from the other, so close values do not sit on each other */
+  const up = offS != null && offA != null ? offS >= offA : true;
+  const lines = [S && offA != null ? E('u', 'bkd-sn all' + (up ? ' dn' : ''), [E('span', null, ['All time ', E('b', null, bk4Pct(offA))])], { style: `bottom:${yp(offA)}` }) : null,
+    offS != null ? E('u', 'bkd-sn' + (up ? '' : ' dn'), [E('span', null, S ? [bkdName(S) + ' ', E('b', null, bk4Pct(offS) + ' off list')] : [E('b', null, bk4Pct(offS) + ' off list')])], { style: `bottom:${yp(offS)}` }) : null].filter(Boolean);
+  return E('div', 'bkq-chart v2', [E('div', 'bkd-sc fine' + (all.length > 300 ? ' many' : ''), [...grid, ...lines, ...dots], { role: 'img', 'aria-label': `${_pl(all.length, 'purchase')} by list price and discount${offS != null ? ', ' + bk4Pct(offS) + ' off list on the money' : ''}` }),
+    E('div', 'bkd-ax sc fine', [E('span', null, '$0'), E('span', null, fm(topX / 2)), E('span', null, `${fm(topX)} at list`)], { 'aria-hidden': 'true' })]);
+}
+/* fiscal year by quarter: softer squares; the pressed year (or quarter) takes the period's colour instead of an outline;
+   the scale under it runs from the smallest quarter booked to the largest */
+function bkdGridFine(X, S) {
+  const E = pl2E, fm = finMoney, fy0 = Math.floor(X.kFirst / 4), fy1 = Math.floor(X.k0 / 4), V = new Map();
+  X.L.forEach(x => V.set(x.k, (V.get(x.k) || 0) + x.v));
+  const pos = [...V.values()].filter(v => v > 0), hi = Math.max(1e-9, ...pos), low = pos.length ? Math.min(...pos) : 0, wide = fy1 - fy0 + 1 <= 12, cols = [];
+  for (let fy = fy0; fy <= fy1; fy++) { const colOn = !!S && S.kind === 'fy' && S.fy === fy;
+    const cells = [0, 1, 2, 3].map(q => { const k = fy * 4 + q, v = Math.max(0, V.get(k) || 0), out = k < X.kFirst || k > X.k0, w = v / hi, on = !!S && S.kind === 'q' && S.kA === k;
+      const c = E('i', 'bkd-gc' + (out ? ' out' : v > 0 ? (w > 0.83 ? ' dk' : '') : ' nil') + (on ? ' on' : ''), wide && v > 0 ? fm(v) : null, v > 0 ? { style: `--w:${(14 + 86 * w).toFixed(1)}%;--i:${(fy - fy0) + q}` } : null);
+      if (!out) iaTip(c, `${bk4Lab(k)}${k === X.k0 ? ' so far' : ''} · ${v > 0 ? fm(v) : 'nothing booked'}`); return c; });
+    cols.push(E('div', 'bkd-gy' + (colOn ? ' on' : ''), [...cells, E('span', null, bkdFyLab(fy))])); }
+  const rowl = E('div', 'bkd-gy l', [1, 2, 3, 4].map(q => E('em', null, 'Q' + q)).concat([E('span', null, '')]), { 'aria-hidden': 'true' });
+  return E('div', 'bkq-chart v2', [E('div', 'bkd-grid fine' + (wide ? '' : ' tight'), [rowl, ...cols], { role: 'img', 'aria-label': `Net bookings by fiscal year and quarter, ${bkdFyLab(fy0)} to ${bkdFyLab(fy1)}` }),
+    pos.length ? E('div', 'bkd-scale', [E('span', null, fm(low)), E('i'), E('span', null, fm(hi)), E('small', null, 'booked in a quarter')], { 'aria-hidden': 'true' }) : null].filter(Boolean));
+}
+
 /* deals against money: a line a size of deal, from its share of the deals (left) to its share of the money (right).
    A line that climbs is a size that brings more than its count. With a period pressed the lines are the period's and
    the same lines over all time sit behind them, dashed. The lines stretch with the card; the words keep their size. */
@@ -65930,7 +66045,7 @@ function bkdConcTail(R, t) {
 
 function bkdCard(ui) {
   const E = pl2E, fm = finMoney, M = ui.M, X = ui.X, sc = ui.sc, S = BKD.sel, i = BKD.q, d0 = BKD_QS[i], P = S ? bkdName(S) : null, lead = P ? P + ': ' : '';
-  const cap = s => s.replace(/^./, c => c.toUpperCase()), pct = (a, b) => (b > 0 ? bk4Pct(a / b * 100) : '—');
+  const cap = s => s.replace(/^./, c => c.toUpperCase()), pct = (a, b) => (b > 0 ? bk4Pct(a / b * 100) : '—'), fine = Array.isArray(BKD.fine) && BKD.fine.includes(d0.id);
   const off = xs => { const pr = xs.filter(x => x.priced), l = bkdSum(pr, x => x.d.list), n = bkdSum(pr, x => x.d.ln); return l > 0 ? Math.max(0, (1 - n / l) * 100) : null; };
   const thin = msg => E('div', 'bkq-thin wide', [E('p', null, msg)]);
   const led = () => E('button', 'linkbtn', 'Every booking, below ›', { type: 'button', onclick: () => { const dt = ui.root.querySelector('.bkq-led'); if (dt) dt.scrollIntoView({ behavior: pl2Reduced() ? 'auto' : 'smooth', block: 'start' }); } });
@@ -65956,10 +66071,12 @@ function bkdCard(ui) {
       answer = (big ? `${C.lab} ${S && S.part ? 'is' : 'came in'} ${fm(Math.abs(R.dV))} ${R.dV > 0 ? 'over' : 'under'} ${B.say}, at ${fm(s1.V)}.` : `${C.lab} ${S && S.part ? 'is' : 'came in'} level with ${B.say}, at ${fm(s1.V)}.`)
         + (part.length ? ' ' + cap(part.length > 1 ? part.slice(0, -1).join(', ') + ' and ' + part[part.length - 1] : part[0]) + '.' : '');
       const steps = [{ n: B.lab, a: 0, b: s0.V, tot: true }]; let run = s0.V;
-      const eff = [[R.eN, 'More deals', 'Fewer deals', 'As many deals'], [R.eL, R.priced ? 'Bigger at list' : 'Bigger deals', R.priced ? 'Smaller at list' : 'Smaller deals', 'Same size']].concat(R.priced ? [[R.eP, 'Smaller discount', 'Deeper discount', 'Same discount']] : []);
-      eff.forEach(x => { steps.push({ n: Math.abs(x[0]) < 0.5 ? x[3] : x[0] > 0 ? x[1] : x[2], a: run, b: run + x[0], d: x[0] }); run += x[0]; });
+      const eff = [[R.eN, 'More deals', 'Fewer deals', 'As many deals', `${fmtNum(s0.n)} → ${fmtNum(s1.n)} deals`],
+        [R.eL, R.priced ? 'Bigger at list' : 'Bigger deals', R.priced ? 'Smaller at list' : 'Smaller deals', 'Same size', R.priced ? `${fm(s0.avgList)} → ${fm(s1.avgList)} a deal` : `${fm(s0.S)} → ${fm(s1.S)} a deal`]]
+        .concat(R.priced ? [[R.eP, 'Smaller discount', 'Deeper discount', 'Same discount', `${bk4Pct((1 - s0.p) * 100)} → ${bk4Pct((1 - s1.p) * 100)} off list`]] : []);
+      eff.forEach(x => { steps.push({ n: Math.abs(x[0]) < 0.5 ? x[3] : x[0] > 0 ? x[1] : x[2], a: run, b: run + x[0], d: x[0], sub: x[4] }); run += x[0]; });
       steps.push({ n: C.lab, a: 0, b: s1.V, tot: true, now: true });
-      chart = bkdBridge(steps, s0.V, s1.V);
+      chart = fine ? bkdBridgeFine(steps, s0.V, s1.V) : bkdBridge(steps, s0.V, s1.V);
       head = [['Driver', 0, 34], [B.lab, 1, 22], [C.lab, 1, 22], ['Effect', 1, 22]];
       body = [{ cells: ['Deals', fmtNum(s0.n), fmtNum(s1.n), bkqDelta(R.eN)] }].concat(R.priced
         ? [{ cells: ['Average deal at list', fm(s0.avgList), fm(s1.avgList), bkqDelta(R.eL)] }, { cells: ['Discount off list', bk4Pct((1 - s0.p) * 100), bk4Pct((1 - s1.p) * 100), bkqDelta(R.eP)] }]
@@ -66015,7 +66132,7 @@ function bkdCard(ui) {
       answer = !pr.length ? `${lead}no purchase with a list price.${oA != null ? ` Over all time it is ${bk4Pct(oA)} off list.` : ''}`
         : `${lead}${bk4Pct(oS)} off list across ${_pl(pr.length, 'purchase')}${S && oA != null ? `, against ${bk4Pct(oA)} over all time` : ''}.` + (pr.length >= 4 && oBig != null && oSm != null ? ` The larger half gets ${bk4Pct(oBig)} off, the smaller half ${bk4Pct(oSm)}.` : '');
       answer = cap(answer);
-      chart = bkdScatter(X, sc, S, pr.length ? oS : null, oA);
+      chart = fine ? bkdScatterFine(X, sc, S, pr.length ? oS : null, oA) : bkdScatter(X, sc, S, pr.length ? oS : null, oA);
       const edges = [0, 2.5e5, 5e5, 1e6, 5e6, Infinity], nameOf = j => (j === 0 ? `Under ${fm(edges[1])} at list` : edges[j + 1] === Infinity ? `${fm(edges[j])} and over` : `${fm(edges[j])} to ${fm(edges[j + 1])}`);
       const bands = edges.slice(0, -1).map((e, j) => { const inB = x => x.d.list >= e && x.d.list < edges[j + 1], xs = pr.filter(inB); return { nm: nameOf(j), n: xs.length, l: bkdSum(xs, x => x.d.list), v: bkdSum(xs, x => x.d.ln), o: off(xs), any: prA.some(inB) }; }).filter(o => o.any);
       head = [['Size at list', 0, 36], ['Deals', 1, 14], ['At list', 1, 18], ['Net', 1, 16], ['Off list', 1, 16]];
@@ -66027,7 +66144,7 @@ function bkdCard(ui) {
   else if (d0.id === 'when') {
     const tot = bkdSum(sc.L, x => Math.max(0, x.v)), byQ = [0, 1, 2, 3].map(q => ({ q, v: bkdSum(sc.L.filter(x => x.k % 4 === q), x => Math.max(0, x.v)), n: sc.D.filter(x => x.k % 4 === q).length }));
     const topQ = byQ.slice().sort((p, q) => q.v - p.v)[0], hit = new Set(X.D.map(x => x.k)).size, span = X.k0 - X.kFirst + (X.D.some(x => x.k === X.k0) ? 1 : 0);   /* the quarter in progress counts once it has a deal */
-    chart = bkdGrid(X, S); cKick = 'Net bookings, each fiscal quarter';
+    chart = fine ? bkdGridFine(X, S) : bkdGrid(X, S); cKick = 'Net bookings, each fiscal quarter';
     if (S && S.kind === 'q') { const q = S.kA % 4, V = new Map(); X.L.forEach(x => { if (x.k % 4 === q) V.set(x.k, (V.get(x.k) || 0) + x.v); });
       const same = []; for (let k = X.kFirst + ((q - X.kFirst % 4 + 4) % 4); k <= X.k0; k += 4) { const o = { k, v: Math.max(0, V.get(k) || 0), n: X.D.filter(x => x.k === k).length }; if (k < X.k0 || o.v > 0 || k === S.kA) same.push(o); }   /* the quarter in progress joins once it has booked */
       const rank = same.slice().sort((p, r) => r.v - p.v).findIndex(o => o.k === S.kA) + 1, me = same.find(o => o.k === S.kA);
@@ -66098,7 +66215,7 @@ function bkdDraw(ui) {
     ui.root.append(...[ui.pc, ui.hBar, ui.hTrio, E('div', 'bkq-key bkd-mk', [E('span', null, [E('i', 'bkd-tick'), 'Share over all time'])]), ui.rail, ui.hCard, ui.hLed].filter(Boolean),
       ...[made ? E('p', 'c-provenance bk4-prov ts-caption bkq-made', 'a made-up account: how it buys is modelled from the licence and the business type, the register carries no opportunity ids, so each booking line counts as one deal') : null,
         E('p', 'c-provenance bk4-prov ts-caption', 'the bookings register — net bookings, so a booking that was later reversed nets out · fiscal quarters from 1 Feb · deals are the register’s opportunities, valued at the net of their lines')].filter(Boolean)); }
-  ui.root.classList.toggle('has-sel', !!S);
+  ui.root.classList.toggle('has-sel', !!S); ui.root.classList.toggle('still', BKD.motion === false);
   if (ui.pc && ui.pc.__sync) { try { ui.pc.__sync(); } catch (e) { c360Err(e, 'bkd:sync'); } }
   piece('bar', () => bkdBar(ui, sc), ui.hBar);
   piece('trio', () => bkdTrio(ui, sc), ui.hTrio);
