@@ -1,4 +1,4 @@
-# Sentinel v10.16 · Bookings tab, Drill-down layout: context for whoever works on it next
+# Sentinel v10.17 · Bookings tab, Drill-down layout: context for whoever works on it next
 
 Written 28 Dec 2026 for Ankur and the Claude he works with (v10.10 built it; v10.12, v10.13 and v10.15 changed question 2's chart, v10.14 question 5's lower chart, v10.16 polished questions 1, 3 and 4). It covers one thing: the new **Drill-down** layout on
 Financials › Bookings in `sentinel-mockup-dev-v10.html`. The Overview has its own note (`V10-OVERVIEW-CONTEXT.md`).
@@ -77,7 +77,10 @@ five are now a bridge, a Sankey-style chart, a scatter, a grid and the concentra
 Question 5 was changed to a treemap in v10.11 on a misreading of which chart repeated. v10.12 put it back as it was.
 The treemap is still in the file behind a switch (section 5). On 29 Dec Ayushman asked for the lower chart without a
 row of bars for the smaller deals, saw three options (one average column, rank groups, one shape) and chose the
-average column. The strip above it is unchanged. With 14 deals or fewer every deal is still a column. The
+average column. Later that day he said the ten largest deals' share was not clear on the chart or the table, so
+v10.17 says it in three places: a bracket over their ten blocks in the strip ("Ten largest 21% $8.7M"), the same
+figure under their columns, and a "Ten largest deals" sum row in the table above the smaller deals' row (`bkdConcTen`).
+The strip is otherwise unchanged. With 14 deals or fewer every deal is still a column. The
 Question-led layout's copy of the chart is untouched.
 
 How each reads the pressed period:
@@ -224,6 +227,9 @@ Checked on the final build:
   The scatter's two pills stay inside the plot and apart. Looked at on Kentworth in both states, with a quarter
   pressed, and on the largest group. The entrance plays by default, not with `BKD.motion = false`, and not under reduced
   motion. `BKD.fine = []` draws all three as in v10.15. The three CSV exports still download.
+- v10.17, the ten largest's share on question 5: every account again at both widths; where there are more than ten
+  deals the bracket, its label and the two sum rows are there, the label inside the card and clear of the heading. The
+  bracket ends on the tenth block's edge on Kentworth in both states and on the largest group.
 - v10.15, question 2 Sankey style: every account again at both widths, same presses, no errors, no broken text, no
   label outside its card or on top of another, two end blocks for every band. Looked at on Kentworth in both states, on
   the largest group and on a three-deal account (one band, full height). Hovering a table row lights its band. The CSV
@@ -244,4 +250,4 @@ themes other than the Everpure frame. Figures were not reconciled with the workb
   made-up accounts for pictures: Kentworth Group `A-0005`, group Kentworth Biosciences `P-002`.
 - No AI-written text on the page, no score, no bands. One price measure: net bookings.
 - New behaviour goes behind a switch and nothing is deleted. Here the switch is `BKD.on`.
-- Each change is a local git commit, so it can be reverted. The layout is v10.10, the treemap v10.11, the ring v10.12, deals against money v10.13, question 5's lower chart v10.14, question 2 Sankey style v10.15, the polish of questions 1, 3 and 4 v10.16.
+- Each change is a local git commit, so it can be reverted. The layout is v10.10, the treemap v10.11, the ring v10.12, deals against money v10.13, question 5's lower chart v10.14, question 2 Sankey style v10.15, the polish of questions 1, 3 and 4 v10.16, the ten largest's share on question 5 v10.17.

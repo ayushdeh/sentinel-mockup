@@ -21936,6 +21936,14 @@ html[data-ove="on"][data-ove][data-ove] .ov9-tip p, html[data-ove="on"][data-ove
 /* with nothing pressed the treemap's three largest are in the all-time colour, so only there does the table name them in ink */
 #panel .bkd:not(.has-sel) .bkd-card.few-map .bkq-t tr.top th { color: var(--ink); }
 
+/* question 5: the ten largest as one figure — a bracket over their blocks, their share under their columns, a sum row in the table */
+#panel .bkd .bkq-csb.has10 { margin-top: 30px; }
+#panel .bkd-b10 { position: absolute; left: 0; bottom: calc(100% + 4px); height: 7px; min-width: 12px; box-sizing: border-box; border: 1.5px solid var(--ink); border-bottom: 0; border-radius: 4px 4px 0 0; text-decoration: none; pointer-events: none; }
+#panel .bkd-b10 > span { position: absolute; left: 0; bottom: calc(100% + 6px); display: inline-flex; align-items: baseline; gap: 6px; white-space: nowrap; font: 400 13px/1 var(--font-sans); color: var(--ink); }
+#panel .bkd-b10 b, #panel .bkd .bkd-pls b { font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
+#panel .bkd-b10 small, #panel .bkd .bkd-pls small { font: 400 12.5px/1 var(--font-sans); color: var(--ink-2); font-variant-numeric: tabular-nums; }
+#panel .bkd .bkd-pls > span:first-child { display: inline-flex; align-items: baseline; gap: 6px; }
+#panel .bkd .bkq-t tfoot tr.bkd-sum + tr th, #panel .bkd .bkq-t tfoot tr.bkd-sum + tr td { border-top: 1px solid var(--hair); }
 /* question 5's lower chart: the ten largest deals a column each, then, set apart, one hatched column for the average of the rest (bkdConcTail) */
 #panel .bkd-par > .bkd-tg { flex: 0 0 22px; }
 #panel .bkq-par.v2.bkd-par > i.avg { background: repeating-linear-gradient(135deg, #D9CFBF 0 5px, #E9E2D6 5px 10px); }
@@ -66026,6 +66034,18 @@ function bkdTreemap(R, t) {
     n > 3 ? E('p', 'bkd-cap', `Half of the ${fm(t)} sits in the ${half === 1 ? 'largest deal' : fmtNum(half) + ' largest deals'}.`) : null].filter(Boolean));
 }
 
+/* question 5: what the ten largest deals come to, said on the chart itself. The strip's key gives the three largest and the next
+   seven apart, so their sum is bracketed over their ten blocks. (The blocks grow by share inside a row with 2px gaps, hence the calc.) */
+function bkdConcTen(host, R, t) {
+  if (R.length <= 10 || !(t > 0)) return host;
+  const E = pl2E, v10 = bkdSum(R.slice(0, 10), x => x.v), f = v10 / t, csb = host.querySelector('.bkq-csb');
+  if (csb) { const gaps = Math.max(0, csb.querySelectorAll(':scope > i').length - 1);
+    csb.append(E('u', 'bkd-b10', [E('span', null, ['Ten largest', E('b', null, bk4Pct(f * 100)), E('small', null, finMoney(v10))])], { style: `width:calc((100% - ${gaps * 2}px) * ${f.toFixed(5)} + 18px)`, 'aria-hidden': 'true' }));
+    csb.classList.add('has10');
+    /* once it is laid out, the bracket takes the tenth block's own right edge: blocks under 2px wide are drawn at 2px, which the sum above cannot know */
+    requestAnimationFrame(() => { const b = csb.querySelector('.bkd-b10'), a = csb.getBoundingClientRect(), z = csb.querySelectorAll(':scope > i')[9]; if (b && z && a.width > 0) b.style.width = `${((z.getBoundingClientRect().right - a.left) / a.width * 100).toFixed(3)}%`; }); }
+  return host;
+}
 /* question 5: the tab's concentration chart as it is, with its lower chart redrawn so the smaller deals are not a row of bars.
    The ten largest keep a column each; the rest are one hatched column, their average, set a little apart and named under it.
    With 14 deals or fewer every deal is still a column, as the tab draws it. */
@@ -66038,7 +66058,8 @@ function bkdConcTail(R, t) {
   const mean = E('i', 'rest avg', [E('b', null, fm(avg))], { style: h(avg), 'data-c': 'rest' });
   iaTip(mean, `${_pl(rest.length, 'smaller deal')} · ${fm(avg)} on average · ${fm(restV)} together`);
   par.replaceWith(E('div', 'bkq-par v2 bkd-par', [...grid, ...bars, E('span', 'bkd-tg'), mean], { role: 'img', 'aria-label': `The ten largest deals, from ${fm(R[0].v)} to ${fm(R[9].v)}, beside the average of the ${_pl(rest.length, 'smaller deal')}, ${fm(avg)}` }));
-  pls.replaceWith(E('div', 'bkq-pls v2', [E('span', null, 'Ten largest deals'), E('span', null, `Average of the ${_pl(rest.length, 'smaller deal')}`)], { 'aria-hidden': 'true' }));
+  const v10 = t - restV;
+  pls.replaceWith(E('div', 'bkq-pls v2 bkd-pls', [E('span', null, ['Ten largest deals', E('b', null, bk4Pct(v10 / t * 100)), E('small', null, fm(v10))]), E('span', null, `Average of the ${_pl(rest.length, 'smaller deal')}`)], { 'aria-hidden': 'true' }));
   const kick = host.querySelector(':scope > .bkq-phk'); if (kick) kick.textContent = 'The ten largest deals, and the rest';
   return host;
 }
@@ -66164,7 +66185,7 @@ function bkdCard(ui) {
     answer = cap(n <= 3 ? `${lead}${_pl(n, 'deal')}; the largest is ${fm(R[0].v)}, ${pct(R[0].v, t)} of ${S ? 'the period' : 'everything booked'}.`
       : `${lead}the three largest of the ${_pl(n, 'deal')} carry ${pct(cum(3), t)} of their ${fm(t)}${n > 10 ? `, and the ten largest ${pct(cum(10), t)}` : ''}.` + (R[0].v / t >= 0.2 ? ` One deal is ${pct(R[0].v, t)} of it.` : ''));
     const map = BKD.few === 'map', tail = !map && BKD.tail !== 'all' && n > 14;
-    chart = map ? bkdTreemap(R, t) : tail ? bkdConcTail(R, t) : bkqConc(R, t); cKick = map ? 'Each deal, sized by its value' : 'Where the value sits';
+    chart = map ? bkdTreemap(R, t) : bkdConcTen(tail ? bkdConcTail(R, t) : bkqConc(R, t), R, t); cKick = map ? 'Each deal, sized by its value' : 'Where the value sits';
     fewMode = map ? 'map' : 'cols';
     head = [['Deal', 0, 50], ['Booked', 0, 20], ['Value', 1, 16], ['Share', 1, 14]];
     body = R.slice(0, 10).map((x, j) => ({ cls: j < 3 ? 'top' : null, c: String(j), cells: [E('span', 'bkq-deal', bk4Short(x.name || 'Deal ' + x.id, 90), { title: x.name || ('Deal ' + x.id) }), fmtDate(bk4Iso(x.t)), fm(x.v), pct(x.v, t)] }));
@@ -66173,6 +66194,9 @@ function bkdCard(ui) {
     csv = () => bkqCsv(`bookings-largest-deals-${tag}.csv`, head, R.map(x => ({ cells: [x.name || x.id, bk4Iso(x.t), Math.round(x.v), (x.v / t * 100).toFixed(1) + '%'] })));
   }
   if (head && body) { table = bkqTable(head, body, foot); if (d0.id === 'few') table.classList.add('fixed');
+    if (d0.id === 'few' && table.tFoot && sc.D.length > 10) {   /* the ten rows above, summed: their share is the question's answer */
+      const R = sc.D.map(x => x.d).sort((p, q) => q.v - p.v), t = bkdSum(R, x => x.v), v10 = bkdSum(R.slice(0, 10), x => x.v);
+      table.tFoot.insertBefore(E('tr', 'bkd-sum', [E('th', null, 'Ten largest deals', { scope: 'row' }), E('td', null, ''), E('td', 'r', fm(v10)), E('td', 'r', pct(v10, t))]), table.tFoot.firstChild); }
     if (!csv) { const rows = body.concat(foot ? [{ cells: foot }] : []); csv = () => bkqCsv(`bookings-${d0.id}-${tag}.csv`, head, rows); } }
   const card = bkqShell(i, { id: d0.id, q: d0.q, st: d0.st, ck: cKick }, answer, null, chart, table, note, how, table ? csv : null, led(), tKick, cKick);
   card.classList.add('bkd-card'); if (fewMode) card.classList.add('few-' + fewMode);
