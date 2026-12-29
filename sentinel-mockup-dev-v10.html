@@ -21924,8 +21924,13 @@ html[data-ove="on"][data-ove][data-ove] .ov9-tip p, html[data-ove="on"][data-ove
 #panel .bkd .bkd-tmk i.t1 { background: var(--bkd-all); } #panel .bkd .bkd-tmk i.t2 { background: color-mix(in srgb, var(--bkd-all) 55%, #FFFFFF); } #panel .bkd .bkd-tmk i.t3 { background: color-mix(in srgb, var(--bkd-all) 26%, #FFFFFF); }
 #panel .bkd.has-sel .bkd-tmk i.t1 { background: var(--bkd-sel); } #panel .bkd.has-sel .bkd-tmk i.t2 { background: color-mix(in srgb, var(--bkd-sel) 50%, var(--bkd-rest)); } #panel .bkd.has-sel .bkd-tmk i.t3 { background: var(--bkd-rest); }
 #panel .bkd-cap { margin: 8px 0 0; font: 400 12.5px/1.4 var(--font-sans); color: var(--ink-2); }
-/* with nothing pressed the table's three largest are named in ink, as the tiles are in the all-time colour */
-#panel .bkd:not(.has-sel) .bkd-card .bkq-t tr.top th { color: var(--ink); }
+/* with nothing pressed the treemap's three largest are in the all-time colour, so only there does the table name them in ink */
+#panel .bkd:not(.has-sel) .bkd-card.few-map .bkq-t tr.top th { color: var(--ink); }
+
+/* question 5's lower chart: the ten largest deals a column each, then, set apart, one hatched column for the average of the rest (bkdConcTail) */
+#panel .bkd-par > .bkd-tg { flex: 0 0 22px; }
+#panel .bkq-par.v2.bkd-par > i.avg { background: repeating-linear-gradient(135deg, #D9CFBF 0 5px, #E9E2D6 5px 10px); }
+#panel .bkd-par > i.avg > b { position: absolute; left: 50%; bottom: calc(100% + 6px); transform: translateX(-50%); font: 600 12.5px/1 var(--font-sans); color: var(--ink); white-space: nowrap; font-variant-numeric: tabular-nums; }
 
 @media (max-width: 900px) { #panel .bkd-trio { grid-template-columns: 1fr; } #panel .bkd-rows { min-height: 0; } #panel .bkd-ph { flex-wrap: wrap; } }
 @media (prefers-reduced-motion: reduce) { #panel .bkd-rt > i, #panel .bkd-col > i { transition: none; } }
@@ -65597,11 +65602,13 @@ function bkqPage(panel, A, bookings) {
               as a ring of the deals by size (v10.12); or as one dot a deal (v10.10). Dots were also question 3's mark, and no two
               questions may share a chart type
             · BKD.few 'cols' | 'map': question 5 as the tab's strip and columns (as it was), or as a treemap (v10.11)
+            · BKD.tail 'avg' | 'all': question 5's lower chart as the ten largest deals and one column for the average of the rest
+              (v10.14, chosen 29 Dec), or as the tab draws it, a column for each of the first forty deals
    bkdMount(host, accountId, { primary: false }) draws blocks 2 to 5 (and 1, unless told not to) into any element inside #panel,
    without the tab's own top: the way into another page design.
    Colours and shapes are variables on .bkd (bkd.css). Units, as on the rest of the tab: money is the register's net bookings by line;
    a deal is an opportunity valued at the net of its lines (a made-up account's line is one deal). ══ */
-const BKD = { on: true, primary: true, size: 'slope', few: 'cols', sel: null, selA: null, q: 0, grain: 'y', dims: ['product', 'type', 'source'], top: 5, ui: null, down: false };
+const BKD = { on: true, primary: true, size: 'slope', few: 'cols', tail: 'avg', sel: null, selA: null, q: 0, grain: 'y', dims: ['product', 'type', 'source'], top: 5, ui: null, down: false };
 const BKD_DIMS = {
   product: { title: 'By product' }, type: { title: 'By business type' }, source: { title: 'By source' },
   motion: { title: 'By way of buying' }, family: { title: 'By product family' }, segment: { title: 'By segment' }, account: { title: 'By account' } };
@@ -65868,6 +65875,23 @@ function bkdTreemap(R, t) {
     n > 3 ? E('p', 'bkd-cap', `Half of the ${fm(t)} sits in the ${half === 1 ? 'largest deal' : fmtNum(half) + ' largest deals'}.`) : null].filter(Boolean));
 }
 
+/* question 5: the tab's concentration chart as it is, with its lower chart redrawn so the smaller deals are not a row of bars.
+   The ten largest keep a column each; the rest are one hatched column, their average, set a little apart and named under it.
+   With 14 deals or fewer every deal is still a column, as the tab draws it. */
+function bkdConcTail(R, t) {
+  const host = bkqConc(R, t), n = R.length, par = host.querySelector('.bkq-par'), pls = host.querySelector('.bkq-pls');
+  if (!par || !pls || n <= 14) return host;
+  const E = pl2E, fm = finMoney, top = bkqNice(Math.max(1e-9, R[0].v)), rest = R.slice(10), restV = bkdSum(rest, x => x.v), avg = restV / rest.length, h = v => `height:${Math.max(0.8, v / top * 100).toFixed(2)}%`;
+  const grid = [0, 50, 100].map(g => E('span', 'bkq-gl' + (g === 0 ? ' z' : ''), [E('em', 'l', g === 0 ? '$0' : fm(top * g / 100))], { style: `bottom:${g}%` }));
+  const bars = R.slice(0, 10).map((x, j) => { const e = E('i', j < 3 ? 'top' : 'ten', null, { style: h(x.v), 'data-c': String(j) }); iaTip(e, `${j + 1}. ${bk4Short(x.name || 'Deal ' + x.id, 60)} · ${fm(x.v)} · ${bk4Pct(x.v / t * 100)}`); return e; });
+  const mean = E('i', 'rest avg', [E('b', null, fm(avg))], { style: h(avg), 'data-c': 'rest' });
+  iaTip(mean, `${_pl(rest.length, 'smaller deal')} · ${fm(avg)} on average · ${fm(restV)} together`);
+  par.replaceWith(E('div', 'bkq-par v2 bkd-par', [...grid, ...bars, E('span', 'bkd-tg'), mean], { role: 'img', 'aria-label': `The ten largest deals, from ${fm(R[0].v)} to ${fm(R[9].v)}, beside the average of the ${_pl(rest.length, 'smaller deal')}, ${fm(avg)}` }));
+  pls.replaceWith(E('div', 'bkq-pls v2', [E('span', null, 'Ten largest deals'), E('span', null, `Average of the ${_pl(rest.length, 'smaller deal')}`)], { 'aria-hidden': 'true' }));
+  const kick = host.querySelector(':scope > .bkq-phk'); if (kick) kick.textContent = 'The ten largest deals, and the rest';
+  return host;
+}
+
 function bkdCard(ui) {
   const E = pl2E, fm = finMoney, M = ui.M, X = ui.X, sc = ui.sc, S = BKD.sel, i = BKD.q, d0 = BKD_QS[i], P = S ? bkdName(S) : null, lead = P ? P + ': ' : '';
   const cap = s => s.replace(/^./, c => c.toUpperCase()), pct = (a, b) => (b > 0 ? bk4Pct(a / b * 100) : '—');
@@ -65875,7 +65899,7 @@ function bkdCard(ui) {
   const thin = msg => E('div', 'bkq-thin wide', [E('p', null, msg)]);
   const led = () => E('button', 'linkbtn', 'Every booking, below ›', { type: 'button', onclick: () => { const dt = ui.root.querySelector('.bkq-led'); if (dt) dt.scrollIntoView({ behavior: pl2Reduced() ? 'auto' : 'smooth', block: 'start' }); } });
   const tag = S ? S.label.toLowerCase().replace(/[^a-z0-9]+/g, '-') : 'all-time';
-  let answer = '', chart = null, table = null, note = null, how = null, csv = null, cKick = '', tKick = 'Table', head = null, body = null, foot = null;
+  let answer = '', chart = null, table = null, note = null, how = null, csv = null, cKick = '', tKick = 'Table', head = null, body = null, foot = null, fewMode = null;
   if (!sc.D.length) { answer = S ? `Nothing booked in ${P}.` : 'Nothing booked.'; chart = thin(S ? 'No deals in this period. Clear it, or press another bar.' : 'No deals on record.'); }
   else if (d0.id === 'drv') {
     /* the period and the one it is set against: a year back; with nothing pressed, the last full fiscal year against the one before */
@@ -65985,18 +66009,19 @@ function bkdCard(ui) {
     const R = sc.D.map(x => x.d).sort((p, q) => q.v - p.v), t = bkdSum(R, x => x.v), n = R.length, cum = k => bkdSum(R.slice(0, k), x => x.v);
     answer = cap(n <= 3 ? `${lead}${_pl(n, 'deal')}; the largest is ${fm(R[0].v)}, ${pct(R[0].v, t)} of ${S ? 'the period' : 'everything booked'}.`
       : `${lead}the three largest of the ${_pl(n, 'deal')} carry ${pct(cum(3), t)} of their ${fm(t)}${n > 10 ? `, and the ten largest ${pct(cum(10), t)}` : ''}.` + (R[0].v / t >= 0.2 ? ` One deal is ${pct(R[0].v, t)} of it.` : ''));
-    const map = BKD.few !== 'cols';
-    chart = map ? bkdTreemap(R, t) : bkqConc(R, t); cKick = map ? 'Each deal, sized by its value' : 'Where the value sits';
+    const map = BKD.few === 'map', tail = !map && BKD.tail !== 'all' && n > 14;
+    chart = map ? bkdTreemap(R, t) : tail ? bkdConcTail(R, t) : bkqConc(R, t); cKick = map ? 'Each deal, sized by its value' : 'Where the value sits';
+    fewMode = map ? 'map' : 'cols';
     head = [['Deal', 0, 50], ['Booked', 0, 20], ['Value', 1, 16], ['Share', 1, 14]];
     body = R.slice(0, 10).map((x, j) => ({ cls: j < 3 ? 'top' : null, c: String(j), cells: [E('span', 'bkq-deal', bk4Short(x.name || 'Deal ' + x.id, 90), { title: x.name || ('Deal ' + x.id) }), fmtDate(bk4Iso(x.t)), fm(x.v), pct(x.v, t)] }));
     foot = n > 10 ? [`${_pl(n - 10, 'smaller deal')}`, '', fm(t - cum(10)), pct(t - cum(10), t)] : null;
-    tKick = n > 10 ? 'The ten largest deals' : 'Every deal'; how = map ? 'A tile is a deal and its area is its value, largest first from the top left.' : 'The bar is the period, one block a deal, largest first; the mark is half of the value. The columns put the deals on one scale.';
+    tKick = n > 10 ? 'The ten largest deals' : 'Every deal'; how = map ? 'A tile is a deal and its area is its value, largest first from the top left.' : tail ? 'The bar is the period, one block a deal, largest first; the mark is half of the value. The columns put the ten largest beside the average of the rest.' : 'The bar is the period, one block a deal, largest first; the mark is half of the value. The columns put the deals on one scale.';
     csv = () => bkqCsv(`bookings-largest-deals-${tag}.csv`, head, R.map(x => ({ cells: [x.name || x.id, bk4Iso(x.t), Math.round(x.v), (x.v / t * 100).toFixed(1) + '%'] })));
   }
   if (head && body) { table = bkqTable(head, body, foot); if (d0.id === 'few') table.classList.add('fixed');
     if (!csv) { const rows = body.concat(foot ? [{ cells: foot }] : []); csv = () => bkqCsv(`bookings-${d0.id}-${tag}.csv`, head, rows); } }
   const card = bkqShell(i, { id: d0.id, q: d0.q, st: d0.st, ck: cKick }, answer, null, chart, table, note, how, table ? csv : null, led(), tKick, cKick);
-  card.classList.add('bkd-card');
+  card.classList.add('bkd-card'); if (fewMode) card.classList.add('few-' + fewMode);
   return card;
 }
 function bkdRail(ui) {
