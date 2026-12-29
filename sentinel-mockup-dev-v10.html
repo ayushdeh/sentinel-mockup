@@ -21506,9 +21506,10 @@ html[data-ove="on"][data-ove][data-ove]:has(#searchwrap:is(:focus-within, :has(>
 /* the shares of a row: a card takes its share of the whole row, and drops to the next line once it would be narrower than its least width */
 #panel .ove .f7 { flex: 7 1 0; min-width: 480px; } #panel .ove .f6 { flex: 6 1 0; min-width: 360px; } #panel .ove .f5 { flex: 5 1 0; min-width: 360px; } #panel .ove .f4 { flex: 4 1 0; min-width: 300px; } #panel .ove .f3 { flex: 3 1 0; min-width: 240px; }
 @media (max-width: 560px) { #panel .ove .f7, #panel .ove .f6, #panel .ove .f5, #panel .ove .f4, #panel .ove .f3 { min-width: 100%; } }
-#panel .ove .ove-h { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 32px; }
+/* v10.19: the top right corner is for the card's Open button only; a label that describes the card ("Act now") stands beside its title */
+#panel .ove .ove-h { display: flex; align-items: center; gap: 12px; min-height: 32px; }
 #panel .ove .ove-h h2 { font-size: 17px; line-height: 1.25; font-weight: 700; letter-spacing: -.01em; color: var(--ove-ink); }
-#panel .ove .ove-h .r { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--ove-ink2); }
+#panel .ove .ove-h .r { display: flex; align-items: center; gap: 10px; margin-left: auto; font-size: 13px; color: var(--ove-ink2); }
 #panel .ove .ove-lk { padding: 7px 14px; border-radius: 999px; background: var(--ove-soft); font-size: 13px; font-weight: 600; color: var(--ove-ink2); white-space: nowrap; }
 #panel .ove .ove-lk:hover { background: rgba(30,27,58,.09); color: var(--ove-ink); }
 #panel .ove .ove-note { margin-top: 18px; font-size: 14px; text-wrap: pretty; color: var(--ove-ink2); }
@@ -21518,7 +21519,7 @@ html[data-ove="on"][data-ove][data-ove]:has(#searchwrap:is(:focus-within, :has(>
 #panel .ove .ove-none { margin-top: 18px; font-size: 14px; color: var(--ove-ink3); }
 /* nothing to show: one quiet line in the middle of the room it has */
 #panel .ove .ove-none.mid { margin: auto; padding: 18px 0; text-align: center; }
-#panel .ove .ove-card.nil { min-width: 220px; }
+#panel .ove .ove-card.nil { min-width: 220px; }   /* a floor only: from v10.19 the card with no cases keeps its share of the row */
 #panel .ove .ove-tag { display: inline-flex; align-items: center; flex: none; padding: 5px 11px; border-radius: 999px; font-size: 13px; font-weight: 700; white-space: nowrap; }
 #panel .ove .ove-tag.act { background: var(--ove-rose-bg); color: var(--ove-rose-t); } #panel .ove .ove-tag.watch { background: var(--ove-amb-bg); color: var(--ove-amb-t); }
 #panel .ove .ove-key { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
@@ -21528,6 +21529,7 @@ html[data-ove="on"][data-ove][data-ove]:has(#searchwrap:is(:focus-within, :has(>
 #panel .ove .ove-brief { display: flex; flex-direction: column; align-items: flex-start; gap: 22px; padding: 28px 30px 32px; border: 1px solid rgba(255,255,255,.85);
   background: var(--ove-grad); }
 #panel .ove .ove-pill { display: inline-flex; align-items: center; gap: 6px; padding: 6px 13px; border-radius: 999px; background: rgba(255,255,255,.66); font-size: 13px; font-weight: 400; color: var(--ove-ink2); white-space: nowrap; }
+/* v10.19: the date of the figures is this quiet line under the sentence in all three arrangements (it was a pill beside the sentence in D2 and above it in D3) */
 #panel .ove .ove-pill.q { margin-top: auto; padding: 0; background: none; }
 #panel .ove .ove-pill svg { width: 14px; height: 14px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 #panel .ove .ove-say { max-width: 19em; font-size: 38px; line-height: 1.17; font-weight: 600; letter-spacing: -.025em; text-wrap: pretty; color: var(--ove-ink); }
@@ -21537,7 +21539,7 @@ html[data-ove="on"][data-ove][data-ove]:has(#searchwrap:is(:focus-within, :has(>
 #panel .ove .ove-att .ove-h .r .ove-tag { margin-right: 0; }
 #panel .ove .ove-need { width: 100%; display: flex; align-items: center; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--ove-line); border-radius: 0; }
 #panel .ove .ove-need:last-child { border-bottom: 0; }
-#panel .ove .ove-grp { display: flex; justify-content: flex-end; padding: 14px 0 0; }
+#panel .ove .ove-grp { display: flex; justify-content: flex-start; padding: 14px 0 0; }
 #panel .ove .ove-need .v { flex: none; width: 104px; font-size: 28px; line-height: 1; font-weight: 700; letter-spacing: -.035em; color: var(--ove-ink); }
 #panel .ove .ove-need .t { flex: 1; min-width: 0; font-size: 14px; line-height: 1.35; color: var(--ove-ink3); }
 #panel .ove .ove-need .t b { display: block; font-size: 15.5px; font-weight: 600; }
@@ -21580,7 +21582,7 @@ html[data-ove="on"][data-ove][data-ove]:has(#searchwrap:is(:focus-within, :has(>
 #panel .ove .ove-col:hover i { background: #B3A8F4; } #panel .ove .ove-col.now:hover i { background: rgba(111,91,232,.2); }
 #panel .ove .ove-cols.few .ove-col i { width: 64px; }
 /* the rolling four-year average: one thin dark line over the columns, a point on each year and a ring on the last */
-#panel .ove .ove-roll { position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; pointer-events: none; }
+#panel .ove .ove-roll { position: absolute; z-index: 1; left: 0; right: 0; top: 12px; bottom: 0; pointer-events: none; }
 #panel .ove .ove-roll svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 #panel .ove .ove-roll i { position: absolute; box-sizing: border-box; border-radius: 999px; }
 #panel .ove .ove-roll i.p { width: 9px; height: 9px; margin: 0 0 -4.5px -4.5px; background: #1E1B3A; box-shadow: 0 0 0 2px #FFFFFF; }
@@ -21610,7 +21612,7 @@ html[data-ove="on"][data-ove][data-ove]:has(#searchwrap:is(:focus-within, :has(>
 #panel .ove .ove-mts { display: flex; align-items: flex-start; gap: 12px; margin: auto 0; padding-top: 20px; }
 #panel .ove .ove-mt { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; font-size: 14px; line-height: 1.35; color: var(--ove-ink2); }
 #panel .ove .ove-mt b.t { display: block; font-size: 14px; font-weight: 600; white-space: nowrap; }
-#panel .ove .ove-mt .s { display: flex; align-items: center; justify-content: center; gap: 6px; white-space: nowrap; }
+#panel .ove .ove-mt .s { display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 13px; white-space: nowrap; }
 #panel .ove .ove-mt .s i.ln { width: 14px; height: 2.5px; flex: none; border-radius: 2px; background: var(--ove-neu-m); }
 #panel .ove .ove-ring { position: relative; flex: none; width: min(var(--ove-ring, 118px), 100%); aspect-ratio: 1; container-type: inline-size; }
 #panel .ove .ove-ring svg { display: block; width: 100%; height: 100%; transform: rotate(-90deg); }
@@ -21636,7 +21638,8 @@ html[data-ove="on"][data-ove][data-ove]:has(#searchwrap:is(:focus-within, :has(>
 
 /* cases */
 #panel .ove .ove-cn { display: flex; align-items: baseline; gap: 4px 10px; flex-wrap: wrap; margin-top: 16px; font-size: 14px; color: var(--ove-ink2); }
-#panel .ove .ove-cn b { font-size: 46px; line-height: 1; font-weight: 700; letter-spacing: -.035em; }
+/* v10.19: a card's own figure (the year's cases, the next best offer) is 34px in every arrangement, a step under the three numbers (46, 62 and 42px) */
+#panel .ove .ove-cn b { font-size: 34px; line-height: 1; font-weight: 700; letter-spacing: -.03em; }
 #panel .ove .ove-cases .ove-seg { margin-top: 16px; }
 #panel .ove .ove-cases .ove-note { margin-top: 14px; }
 #panel .ove .ove-keys.col { flex-direction: column; flex-wrap: nowrap; gap: 5px; margin-top: 14px; font-size: 14px; }
@@ -21648,24 +21651,32 @@ html[data-ove="on"][data-ove][data-ove]:has(#searchwrap:is(:focus-within, :has(>
 /* room to grow */
 #panel .ove .ove-grow { display: flex; flex-direction: column; border: 1px solid rgba(255,255,255,.85); background: linear-gradient(150deg, #DFF5EA 0%, #DFEAFF 100%); }
 #panel .ove .ove-gn { display: flex; align-items: baseline; gap: 4px 10px; flex-wrap: wrap; margin-top: 18px; font-size: 14px; color: var(--ove-ink2); }
-#panel .ove .ove-grow .big { font-size: 46px; line-height: 1; font-weight: 700; letter-spacing: -.035em; }
+#panel .ove .ove-grow .big { font-size: 34px; line-height: 1; font-weight: 700; letter-spacing: -.03em; }
+/* as a card, the figure stands under the title, level with the Cases card's beside it, and the offer's name under the figure (v10.19: the capacity line left for the Capacity ring) */
+#panel .ove .ove-gb .ove-gn { margin-top: 16px; }
 #panel .ove .ove-grow p { margin-top: 12px; font-size: 14px; line-height: 1.4; text-wrap: pretty; color: var(--ove-ink2); }
 #panel .ove .ove-grow p.sg { margin-top: auto; padding-top: 16px; }
-#panel .ove .ove-grow.strip { flex: none; flex-direction: row; align-items: center; gap: 10px 28px; flex-wrap: wrap; padding: 20px 30px; }
+/* v10.19: the strip's three pieces (its name, the figure, the offer) stand on the page's three columns, each starting where the card above it does */
+#panel .ove .ove-grow.strip { flex: none; display: grid; grid-template-columns: calc(33.3333% + 28.67px) calc(33.3333% + 28.67px) 1fr; align-items: baseline; padding: 22px 30px; }
+@media screen and (max-width: 1000px) { #panel .ove .ove-grow.strip { grid-template-columns: 1fr; gap: 8px; } }
 #panel .ove .ove-grow.strip .ove-h { min-height: 0; }
 #panel .ove .ove-grow.strip .ove-gn { margin-top: 0; }
 #panel .ove .ove-grow.strip .big { font-size: 34px; }
-#panel .ove .ove-grow.strip .tx { flex: 1 1 320px; min-width: 0; display: flex; align-items: baseline; justify-content: space-between; gap: 4px 28px; flex-wrap: wrap; }
+#panel .ove .ove-grow.strip .tx { min-width: 0; }
 #panel .ove .ove-grow.strip p, #panel .ove .ove-grow.strip p.sg { margin-top: 0; padding-top: 0; }
 
 /* D2: the sentence as a strip, the three numbers in one band */
-#panel .ove .ove-strip { display: flex; align-items: center; justify-content: space-between; gap: 12px 28px; flex-wrap: wrap; padding: 18px 30px; border-radius: 28px; border: 1px solid var(--ove-edge);
+#panel .ove .ove-strip { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 20px 30px; border-radius: 28px; border: 1px solid var(--ove-edge);
   background: rgba(255,255,255,.78); }
-#panel .ove .ove-strip .ove-say { flex: 1 1 600px; max-width: none; font-size: 20px; line-height: 1.3; letter-spacing: -.012em; }
+#panel .ove .ove-strip .ove-say { max-width: none; font-size: 20px; line-height: 1.3; letter-spacing: -.012em; }
 #panel .ove .ove-strip .ove-pill { background: var(--ove-soft); }
-#panel .ove .ove-hero { display: flex; gap: 28px 36px; flex-wrap: wrap; padding: 30px 30px 32px; border-radius: 28px; border: 1px solid rgba(255,255,255,.85); background: var(--ove-grad); }
-#panel .ove .ove-hero .ove-tile { padding: 0; border: 0; border-radius: 0; background: none; }
-#panel .ove .ove-hero .ove-tile + .ove-tile { padding-left: 36px; border-left: 1.5px solid rgba(255,255,255,.9); }
+#panel .ove .ove-strip .ove-pill.q { margin-top: 0; background: none; }
+/* v10.19: the band stands on the page's three columns (a third of the page less the gaps; the band's own edge and padding are 31px a side), so a
+   divider falls on the gap between two cards of the row of three and each number starts where the card under it does */
+#panel .ove .ove-hero { display: grid; grid-template-columns: calc(33.3333% - 14.33px) calc(33.3334% + 28.66px) calc(33.3333% - 14.33px); padding: 30px 30px 32px; border-radius: 28px; border: 1px solid rgba(255,255,255,.85); background: var(--ove-grad); }
+#panel .ove .ove-hero .ove-tile { padding: 0 20px 0 0; border: 0; border-radius: 0; background: none; }
+#panel .ove .ove-hero .ove-tile + .ove-tile { padding-left: 41.5px; border-left: 1.5px solid rgba(255,255,255,.9); }
+@media screen and (max-width: 1000px) { #panel .ove .ove-hero { grid-template-columns: 1fr; gap: 24px; } #panel .ove .ove-hero .ove-tile + .ove-tile { padding-left: 0; border-left: 0; } }
 #panel .ove .ove-hero .ove-tile:hover { background: none; }
 #panel .ove .ove-hero .ove-tile:hover .l { color: var(--ove-ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 #panel .ove .ove-hero .ove-tile .n { flex-direction: column; align-items: flex-start; flex-wrap: nowrap; gap: 10px; margin-top: 10px; }
@@ -21679,7 +21690,8 @@ html[data-ove="on"][data-ove][data-ove]:has(#searchwrap:is(:focus-within, :has(>
 #panel .ove .ove-two { display: flex; gap: 24px; flex-wrap: wrap; align-items: stretch; }
 #panel .ove .ove-panel { flex: 4 1 360px; min-width: 0; box-sizing: border-box; display: flex; flex-direction: column; gap: 22px; padding: 30px; border-radius: 28px;
   border: 1px solid rgba(255,255,255,.85); background: linear-gradient(180deg, #E6DFFF 0%, #DFEAFF 55%, #DBF4EA 100%); }
-#panel .ove .ove-panel .ove-say { margin-top: 18px; max-width: none; font-size: 33px; line-height: 1.19; letter-spacing: -.024em; }
+#panel .ove .ove-panel .ove-say { margin-top: 0; max-width: none; font-size: 33px; line-height: 1.19; letter-spacing: -.024em; }
+#panel .ove .ove-panel .ove-pill.q { margin-top: 16px; }
 #panel .ove .ove-panel .ove-in { padding: 20px 22px 18px; border-radius: 22px; background: rgba(255,255,255,.8); }
 #panel .ove .ove-panel .ove-in.ove-who { padding-bottom: 20px; }
 #panel .ove .ove-panel .ove-need { padding: 13px 0; }
@@ -21690,9 +21702,20 @@ html[data-ove="on"][data-ove][data-ove]:has(#searchwrap:is(:focus-within, :has(>
 #panel .ove .ove-panel .ove-in > .ove-note:last-child, #panel .ove .ove-panel .ove-in > .ove-more:last-child { margin-top: auto; }
 #panel .ove .ove-panel .ove-in > .ove-note:last-child { padding-top: 14px; }
 #panel .ove.ove-d3 .ove-run { --ove-ring: 112px; }
-#panel .ove.ove-d3 .ove-mt .s.w { display: block; white-space: normal; text-wrap: balance; }
+#panel .ove .ove-mt .s.w { display: block; white-space: normal; text-wrap: balance; }
 
 #panel .ove .ove-right { flex: 8 1 640px; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 24px; }
+/* v10.19 (OVE.d3cases 'row'): the panel is the first of the page's three columns and holds the sentence and what needs attention; the card under
+   it in the row of three is exactly its width. The attention card keeps its own height at the panel's foot, running to 8px of the panel's edge so
+   its text starts on the sentence's line; the panel's ground takes what height is left. Where the panel is the taller side, the chart beside
+   it grows to the panel's foot (to 300px of columns at most) */
+#panel .ove.ove-d3r .ove-panel { flex: 0 0 calc((100% - 48px) / 3); }
+#panel .ove.ove-d3r .ove-panel .ove-in { flex: 0 0 auto; margin: auto -22px -22px; }
+#panel .ove.ove-d3r .ove-right { flex: 1 1 0; justify-content: flex-start; }
+#panel .ove.ove-d3r .ove-right > .ove-book { flex: 1 1 auto; }
+#panel .ove.ove-d3r .ove-right .ove-cols { flex: 1 1 152px; height: auto; min-height: 152px; max-height: 300px; }
+#panel .ove.ove-d3r .ove-run { --ove-ring: 118px; }
+@media screen and (max-width: 1000px) { #panel .ove.ove-d3r .ove-panel { flex-basis: 100%; } }
 #panel .ove .ove-tile.lav { border-color: transparent; background: var(--ove-lav); } #panel .ove .ove-tile.sky { border-color: transparent; background: var(--ove-sky); } #panel .ove .ove-tile.neu { border-color: transparent; background: var(--ove-neu-bg); }
 #panel .ove .ove-tile.lav:hover { border-color: rgba(111,91,232,.45); background: var(--ove-lav); } #panel .ove .ove-tile.sky:hover { border-color: rgba(59,143,232,.5); background: var(--ove-sky); } #panel .ove .ove-tile.neu:hover { border-color: rgba(30,27,58,.2); background: var(--ove-neu-bg); }
 #panel .ove .ove-right > .ove-book { flex: none; }
@@ -21737,8 +21760,9 @@ html[data-ove="on"][data-ove][data-ove] .ov9-tip p, html[data-ove="on"][data-ove
   #panel .ove .ove-hero .ove-tile .n b { font-size: 50px; }
   #panel .ove .ove-strip { padding: 12px 22px; border: 1px solid #DAD7EA; }
   #panel .ove .ove-panel { padding: 20px; gap: 12px; }
-  #panel .ove .ove-panel .ove-say { font-size: 27px; margin-top: 12px; }
+  #panel .ove .ove-panel .ove-say { font-size: 27px; margin-top: 0; }
   #panel .ove .ove-panel .ove-in { padding: 14px 18px; }
+  #panel .ove.ove-d3r .ove-panel .ove-in { margin: auto -12px -12px; padding: 14px 12px; }
   #panel .ove .ove-grow.strip { padding: 12px 22px; }
   #panel .ove .ove-lk, #panel .ove .ove-more { display: none; }
   #panel .ove, #panel .ove * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
@@ -62590,12 +62614,22 @@ function ov9Deep(c) {
            bookings by year duplicates?" They were: each small chart told again what the card under its number draws (the columns in Bought
            against Bookings by fiscal year, the split in In play against the In play card, the bar in Running against the "Arrays in contract"
            ring). false brings the small charts back.
+     d3cases 'row' (v10.19): in D3 the panel is the first of the page's three columns and holds the sentence and what needs attention;
+           In play, How it is running and Cases run as one row under it, as in D2. 'panel' puts Cases back in the panel, with In play
+           and How it is running beside each other on the right, as in v10.2 to v10.18.
+   v10.19 (29 Dec 2026), a consistency pass over the three arrangements, asked for as nine findings ("let's fix all of them"), with no
+   switch but d3cases: (1) Cases leaves D3's panel; (2) the date of the figures is one quiet line under the sentence in all three;
+   (3) a card's own figure (the year's cases, the next best offer) is 34px everywhere, a step under the three numbers; (4) the card under
+   the In play number is titled "What is in play", and the parts of a figure add up to it as shown (fit); (5) the six-month change in
+   capacity stands under the Capacity ring and Room to grow keeps the offer; (6) D3's three numbers stand on one surface, white, as in D;
+   (7) the In play key is three rows where the card is a third of the page; (8) a card's top right corner is for its Open button only:
+   "Act now" stands beside the title; (9) the three-column rows are equal thirds, and D2's band and D3's panel stand on the same columns.
    What the page holds, and nothing else: one sentence built by rule from the figures (no AI-written text; it carries the figures' date), what
    needs attention, three numbers (bought, in play, running), bookings by fiscal year, what is in play, how it is running, the year's cases
    and room to grow. No score and no bands (George, 24 Dec). Net bookings throughout. Every card opens the tab that holds its working.
    The frame (ground, top bar, account name, tab row) wears the page's look only while this tab is open: render() calls oveApply, which sets
    data-ove on <html>; the styles are in #sentinel-v10-overview. ── */
-const OVE = { on: true, lay: 'd', pick: true, more: false, cases: true, plain: true, roll: true };
+const OVE = { on: true, lay: 'd', pick: true, more: false, cases: true, plain: true, roll: true, d3cases: 'row' };
 const OVE_LAYS = [['d', 'D', 'Layout D, the executive cut'], ['d2', 'D2', 'Layout D2, numbers first'], ['d3', 'D3', 'Layout D3, side panel']];
 const OVE_ICON = { chev: '<path d="M4 6.25 8 10.25l4-4"/>', clock: '<circle cx="8" cy="8" r="5.75"/><path d="M8 4.75V8l2.25 1.5"/>', download: '<path d="M8 2.5v8M4.75 7.5 8 10.75 11.25 7.5M3 13.5h10"/>',
   up: '<path d="M8 3.5 12.5 11h-9z"/>', down: '<path d="M8 12.5 3.5 5h9z"/>', dot: '<circle cx="8" cy="8" r="3.5"/>' };
@@ -62618,13 +62652,20 @@ function oveBuild(c) {
   const { A, acc, T0, M, E, go, dS, dSy, since, due, nq, lap, op, dealName } = c, HF = c.HF || {}, DAY = 864e5, RL = c.rail || { expiryDays: 120, closeDays: 30 };
   /* money on this page: one decimal from $1M up to $100M, so the parts of a figure can be seen to add up to it; otherwise the app's own format */
   const fm = v => v >= 999500 && v < 99.95e6 ? '$' + (v / 1e6).toFixed(1) + 'M' : c.fm(v);
+  /* the parts of a figure add up to it as it is shown (v10.19). Each part at $1M or more is cut to a tenth of a million and the tenths left
+     over go to the parts that were cut the most; a part under $1M is shown to the thousand as it is. Kentworth's In play read $13.0M over
+     parts shown as $7.5M, $3.8M and $1.8M, each rounded on its own */
+  const fit = (total, parts) => { if (!(total >= 999500 && total < 99.95e6)) return parts; const u = 1e5, big = parts.map(p => p >= 999500);
+    const small = parts.reduce((a, p, i) => a + (big[i] ? 0 : p), 0), cut = parts.map((p, i) => big[i] ? Math.floor(p / u) : 0); let left = Math.round(Math.round(total / u) - small / u) - cut.reduce((a, b) => a + b, 0);
+    parts.map((p, i) => [big[i] ? p / u - Math.floor(p / u) : -1, i]).filter(x => x[0] >= 0).sort((a, b) => b[0] - a[0]).forEach(x => { if (left > 0) { cut[x[1]]++; left--; } });
+    return parts.map((p, i) => big[i] ? cut[i] * u : p); };
   const { num, sum, fyOf, back, capF, yes, tip } = ov9Kit(c), lay = OVE_LAYS.some(x => x[0] === OVE.lay) ? OVE.lay : 'd';
   const val = xs => sum(xs, r => num(r.value)), cd = o => Date.parse(o.close_date), B = t => E('b', null, t);
   const mL = t => new Date(t).toLocaleDateString('en-GB', { month: 'long', timeZone: 'UTC' }), mLY = t => new Date(t).toLocaleDateString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' });
   const WORDS = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten'], cnt = (n, w) => `${n <= 10 ? WORDS[n] : fmtNum(n)} ${w}${n === 1 ? '' : 's'}`;
   const ini = n => { const w = String(n || '').trim().split(/\s+/).filter(x => /[A-Za-z0-9]/.test(x)); return ((w[0] || '').charAt(0) + (w.length > 1 ? w[w.length - 1].charAt(0) : '')).toUpperCase(); };
   const lk = (label, to) => E('button', 'ove-lk', label, { type: 'button', onclick: go(to[0], to[1]) });
-  const head = (title, right) => E('div', 'ove-h', [E('h2', null, title), right ? E('span', 'r', right) : null]);
+  const head = (title, right, after) => E('div', 'ove-h', [E('h2', null, title), after || null, right ? E('span', 'r', right) : null]);
   const none = msg => E('p', 'ove-none', msg);
 
   /* ── the figures ── */
@@ -62694,7 +62735,7 @@ function oveBuild(c) {
     const rows = []; show.forEach((x, i) => { if (i > 0 && x.tone !== show[i - 1].tone) rows.push(E('div', 'ove-grp', tag(x.tone)));
       rows.push(E('button', 'ove-need', [E('span', 'v', x.v), E('span', 't', [E('b', null, x.t), x.d || null])],
         { type: 'button', onclick: go(x.to[0], x.to[1]), 'aria-label': `${x.t}: ${x.v}. ${x.d ? x.d + '. ' : ''}${TAG[x.tone]}. Opens ${x.to[2]}.` })); });
-    return [head('Needs attention', N.length ? tag(show[0].tone) : null), N.length ? E('div', 'ove-needs', rows) : none('Nothing needs attention.'), moreB]; };
+    return [head('Needs attention', null, N.length ? tag(show[0].tone) : null), N.length ? E('div', 'ove-needs', rows) : none('Nothing needs attention.'), moreB]; };
 
   /* ── the three numbers ── */
   const seg = (parts, cls) => { const p = parts.filter(x => x[0] > 0); return E('span', 'ove-seg' + (cls ? ' ' + cls : '') + (p.length ? '' : ' nil'), p.map(x => E('i', null, null, { style: `flex:${x[0]} 1 0;background:${x[1]}` })), { 'aria-hidden': 'true' }); };
@@ -62714,7 +62755,7 @@ function oveBuild(c) {
         E('span', 'ove-mini', W.map((v, i) => E('i', i >= 8 ? 'hi' : null, null, { style: `height:${v > 0 && mx > 0 ? Math.max(8, Math.round(v / mx * 100)) : 8}%` })), { 'aria-hidden': 'true' }),
         [E('span', null, bLine)], ['revenue', 'Bookings', 'Financials'], { unit: bUnit, line: life > 0 ? bLine : null }),
       t(bg[1], 'In play', play > 0 ? fm(play) : 'None', pUnit, seg([[pipe, K.pipe], [ren, K.ren]]),
-        [pipe > 0 ? key(K.pipe, [B(fm(pipe)), ' open pipeline']) : null, ren > 0 ? key(K.ren, [B(fm(ren)), ' renewals']) : null], ['deals', 'Pipeline', 'Deals'], { unit: pUnit, line: play > 0 && pLine.length ? pLine : null }),
+        (P2 => [pipe > 0 ? key(K.pipe, [B(fm(P2[0])), ' open pipeline']) : null, ren > 0 ? key(K.ren, [B(fm(P2[1])), ' renewals']) : null])(fit(play, [pipe, ren])), ['deals', 'Pipeline', 'Deals'], { unit: pUnit, line: play > 0 && pLine.length ? pLine : null }),
       t(bg[2], 'Running', sy.length ? fmtNum(sy.length) : 'None', sy.length ? `${sy.length === 1 ? 'array' : 'arrays'}, ${capF(tb)}${sites ? ' at ' + _pl(sites, 'site') : ''}` : 'no arrays on record',
         seg([[nOk, K.ok], [nEnd, 'var(--ove-amb)'], [nOos, 'var(--ove-rose)']]),
         [nOk > 0 ? key(K.ok, [B(fmtNum(nOk)), ' in contract']) : null, nEnd > 0 ? key('var(--ove-amb)', [B(fmtNum(nEnd)), ' ending soon']) : null, nOos > 0 ? key('var(--ove-rose)', [B(fmtNum(nOos)), ' out of support']) : null], ['install-base', 'Fleet', 'Install base'],
@@ -62742,11 +62783,11 @@ function oveBuild(c) {
       let d = `M${P[0][0]} ${P[0][1].toFixed(2)}`; for (let i = 0; i < m - 1; i++) d += ` C${(P[i][0] + dx[i] / 3).toFixed(3)} ${(P[i][1] + tg[i] * dx[i] / 3).toFixed(2)} ${(P[i + 1][0] - dx[i] / 3).toFixed(3)} ${(P[i + 1][1] - tg[i + 1] * dx[i] / 3).toFixed(2)} ${P[i + 1][0]} ${P[i + 1][1].toFixed(2)}`;
       const svg = pl2S('svg', { viewBox: `0 0 ${n} ${H}`, preserveAspectRatio: 'none', 'aria-hidden': 'true', focusable: 'false' });
       svg.append(pl2S('path', { d, fill: 'none', stroke: '#1E1B3A', 'stroke-width': 2.25, 'stroke-linejoin': 'round', 'stroke-linecap': 'round', 'vector-effect': 'non-scaling-stroke' }));
-      const at = (p, c) => E('i', c, null, { style: `left:${(X(p) / n * 100).toFixed(3)}%;bottom:${(H - Y(p)).toFixed(1)}px` });
-      return E('div', 'ove-roll', [svg].concat(roll.map((p, i) => at(p, i === m - 1 ? 'z' : 'p'))), { style: `height:${H}px`, 'aria-hidden': 'true' }); };
+      const at = (p, c) => E('i', c, null, { style: `left:${(X(p) / n * 100).toFixed(3)}%;bottom:${((H - Y(p)) / H * 100).toFixed(3)}%` });
+      return E('div', 'ove-roll', [svg].concat(roll.map((p, i) => at(p, i === m - 1 ? 'z' : 'p'))), { 'aria-hidden': 'true' }); };
     const avgOf = f => (roll.find(p => p.fy === f.fy) || {}).v;
     const colsEl = E('div', 'ove-cols' + (n <= 5 ? ' few' : ''), FYS.map((f, k) => { const now = f.fy === fyNow, av = avgOf(f);
-      return tip(E('div', 'ove-col' + (now ? ' now' : ''), f.v > 0 ? E('i', null, null, { style: `height:${Math.max(3, Math.round(f.v / mx * H))}px;--i:${k}` }) : null), fyL(f.fy) + (now ? ' so far' : ''),
+      return tip(E('div', 'ove-col' + (now ? ' now' : ''), f.v > 0 ? E('i', null, null, { style: `height:max(3px, calc((100% - 12px) * ${(f.v / mx).toFixed(4)}));--i:${k}` }) : null), fyL(f.fy) + (now ? ' so far' : ''),
         [[null, 'net bookings', fm(f.v)]].concat(av != null ? [['#1E1B3A', 'four-year average', fm(av)]] : [])); }).concat(roll.length ? [line()] : []),
       { role: 'img', 'aria-label': `Net bookings by fiscal year, ${fyL(FYS[0].fy)} to ${fyL(fyNow)}. ${FYS.map(f => `${fyL(f.fy)}${f.fy === fyNow ? ' so far' : ''} ${fm(f.v)}`).join(', ')}.`
         + (roll.length ? ` Rolling four-year average: ${roll.map(p => `${fyL(p.fy)} ${fm(p.v)}`).join(', ')}.` : '') });
@@ -62755,16 +62796,20 @@ function oveBuild(c) {
       any ? E('div', 'ove-x', FYS.map(f => E('span', null, fyL(f.fy) + (f.fy === fyNow ? ' so far' : ''))), { 'aria-hidden': 'true' }) : null,
       any ? E('div', 'ove-xv', FYS.map(f => E('span', f === rec ? 'top' : null, f.fy !== fyNow && f.v > 0 ? fm(f.v) : '')), { 'aria-hidden': 'true' }) : null, note ? E('p', 'ove-note', note) : null], { 'aria-label': 'Bookings by fiscal year' }); };
 
-  /* ── in play: committed, not yet, renewals; the three largest deals; the share due by the end of this fiscal quarter ── */
-  const inplay = cls => { const top = op.slice().sort((a, b) => num(b.value) - num(a.value)).slice(0, 3);
+  /* ── what is in play: committed, not yet, renewals; the three largest deals; the share due by the end of this fiscal quarter. The number
+     above is "In play" and this card, its working, is "What is in play", as "Running" stands over "How it is running". rows: the key as
+     three rows, the figure first, where the card is a third of the page and the third key fell alone to a second line (v10.19) ── */
+  const inplay = (cls, rows) => { const top = op.slice().sort((a, b) => num(b.value) - num(a.value)).slice(0, 3);
     const when = o => { const t = cd(o); return !o.close_date || !t ? E('span', 'w', 'No close date') : t < T0 ? E('span', 'ove-tag act', 'Past due') : E('span', 'w', 'Closes ' + (t - T0 > 300 * DAY ? dSy(t) : dS(t))); };
     const d0 = new Date(T0), f0 = (d0.getMonth() + 11) % 12; let qe = new Date(d0.getFullYear(), d0.getMonth() + 3 - f0 % 3, 1).getTime(); if (qe - T0 < 30 * DAY) qe = new Date(d0.getFullYear(), d0.getMonth() + 6 - f0 % 3, 1).getTime();
     const land = val(dated.filter(o => cd(o) < qe)) + val(due.filter(r => r.t < qe)), sh = play > 0 ? Math.round(land / play * 100) : 0;
-    return E('section', 'ove-card ove-inplay ' + cls, [head('In play', lk('Open Deals', ['deals', 'Pipeline'])),
+    const PS = fit(play, [commit, notYet, ren]), KS = [[commit, PS[0], 'var(--ove-blu)', 'committed'], [notYet, PS[1], 'var(--ove-blu-l)', 'not yet'], [ren, PS[2], 'var(--ove-grn)', 'renewals']].filter(x => x[0] > 0);
+    const kw = Math.max(0, ...KS.map(x => fm(x[1]).length));
+    return E('section', 'ove-card ove-inplay ' + cls, [head('What is in play', lk('Open Deals', ['deals', 'Pipeline'])),
       play > 0 ? seg([[commit, 'var(--ove-blu)'], [notYet, 'var(--ove-blu-l)'], [ren, 'var(--ove-grn)']], 'big') : none('Nothing in play.'),
-      play > 0 ? E('div', 'ove-keys', [commit > 0 ? key('var(--ove-blu)', [B(fm(commit)), ' committed']) : null, notYet > 0 ? key('var(--ove-blu-l)', [B(fm(notYet)), ' not yet']) : null, ren > 0 ? key('var(--ove-grn)', [B(fm(ren)), ' renewals']) : null]) : null,
+      play > 0 ? E('div', 'ove-keys' + (rows ? ' col' : ''), KS.map(x => rows ? E('span', 'ove-key', [E('i', null, null, { style: 'background:' + x[2] }), E('b', 'n', fm(x[1]), { style: `min-width:${kw}ch` }), x[3]]) : key(x[2], [B(fm(x[1])), ' ' + x[3]]))) : null,
       top.length ? E('div', 'ove-deals', top.map(o => E('div', 'ove-deal', [E('span', 'nm', dealName(o), { title: dealName(o) }), when(o), E('span', 'v', fm(num(o.value)))]))) : play > 0 ? E('p', 'ove-none mid', 'No open deals.') : null,
-      sh > 0 ? E('p', 'ove-note', [B(sh + '%'), ` is due to land by the end of ${mL(qe - DAY)}.`]) : null], { 'aria-label': 'In play' }); };
+      sh > 0 ? E('p', 'ove-note', [B(sh + '%'), ` is due to land by the end of ${mL(qe - DAY)}.`]) : null], { 'aria-label': 'What is in play' }); };
 
   /* ── how it is running: three facts about the fleet, none of them judged ── */
   /* a ring is a share of a whole. Where there is a level to compare with (the industry's), it is a thin arc outside the ring, from the
@@ -62776,14 +62821,15 @@ function oveBuild(c) {
       if (L2 > 0) svg.append(pl2S('circle', { cx: m, cy: m, r: r2, fill: 'none', stroke: '#8E89B5', 'stroke-width': 2.5, 'stroke-linecap': 'round', 'stroke-dasharray': `${L2.toFixed(2)} ${(C2 - L2).toFixed(2)}` })); }
     return E('span', 'ove-ring', [svg, E('span', 'c', center)], { role: 'img', 'aria-label': label }); };
   const disc = txt => { const el = ring(0, null, txt, ''); el.classList.add('nil'); el.removeAttribute('role'); el.removeAttribute('aria-label'); el.setAttribute('aria-hidden', 'true'); return el; };
-  const mt = (vis, t, sub) => E('div', 'ove-mt', [vis, E('span', null, [E('b', 't', t), sub ? E('span', 's' + (typeof sub === 'string' && sub.length > 22 ? ' w' : ''), sub) : null])]);
-  const running = cls => { const pOk = sy.length ? Math.round(nOk / sy.length * 100) : 0;
+  const mt = (vis, t, sub, sub2) => E('div', 'ove-mt', [vis, E('span', null, [E('b', 't', t), sub ? E('span', 's' + (typeof sub === 'string' && sub.length > 22 ? ' w' : ''), sub) : null, sub2 ? E('span', 's', sub2) : null])]);
+  /* capacity is told in one place (v10.19): its level, how many arrays are nearly full, and its change over six months, which stood in Room to grow */
+  const running = cls => { const pOk = sy.length ? Math.round(nOk / sy.length * 100) : 0, gSay = growth != null && Math.abs(growth) >= 0.5 ? `${growth > 0 ? 'Up' : 'Down'} ${Math.round(Math.abs(growth))}% in six months` : null;
     return E('section', 'ove-card ove-run ' + cls, [head('How it is running', lk('Open Install base', ['install-base', 'Fleet'])), E('div', 'ove-mts', [
       sy.length ? mt(ring(pOk, null, pOk + '%', `${fmtNum(nOk)} of ${fmtNum(sy.length)} arrays are in contract`), 'Arrays in contract', nOos ? `${fmtNum(nOos)} ${nOos === 1 ? 'is' : 'are'} out of support` : nEnd ? `${fmtNum(nEnd)} ending within 6 months` : 'None out of support')
         : mt(disc('—'), 'Arrays in contract', 'No arrays on record'),
       fa ? mt(ring(faP, faI, Math.round(faP) + '%', `${Math.round(faP)}% of features in use` + (faI != null ? `; the industry is at ${Math.round(faI)}%` : '')), 'Features in use', faI != null ? [E('i', 'ln'), `Industry ${Math.round(faI)}%`] : null)
         : mt(disc('—'), 'Features in use', 'No feature telemetry'),
-      capU != null ? mt(ring(capU, null, finPct(capU), `${finPct(capU)} of capacity in use`), 'Capacity in use', hot ? `${fmtNum(hot)} ${hot === 1 ? 'is' : 'are'} past 85% full` : 'None past 85% full')
+      capU != null ? mt(ring(capU, null, finPct(capU), `${finPct(capU)} of capacity in use` + (gSay ? `, ${gSay.charAt(0).toLowerCase() + gSay.slice(1)}` : '')), 'Capacity in use', hot ? `${fmtNum(hot)} ${hot === 1 ? 'is' : 'are'} past 85% full` : 'None past 85% full', gSay)
         : mt(disc('—'), 'Capacity in use', 'No array reports it')])], { 'aria-label': 'How it is running' }); };
 
   /* ── who holds it: their sponsor, how the contacts feel, and what we promised ── */
@@ -62811,25 +62857,31 @@ function oveBuild(c) {
       : [E('div', 'ove-cn', [E('b', null, fmtNum(CS.y1)), E('span', null, 'in the last 12 months')]), seg(K.map(x => [x[0], x[1]]), 'big'),
          E('div', 'ove-keys col', K.filter(x => x[0] > 0).map(x => E('span', 'ove-key', [E('i', null, null, { style: 'background:' + x[1] }), E('b', 'n', fmtNum(x[0]), { style: `min-width:${String(Math.max(CS.bts, CS.seen, CS.cr1)).length}ch` }), x[2].trim()]))),
          E('p', 'ove-note', o.concat(a))]); };
-  const cases = cls => E('section', 'ove-card ove-cases ' + (CS.y1 ? cls : 'f3 nil'), casesBody(), { 'aria-label': 'Cases' });
+  /* v10.19: with no cases the card keeps its third of the row (it was narrower), so the row stays on the page's three columns */
+  const cases = cls => E('section', 'ove-card ove-cases ' + cls + (CS.y1 ? '' : ' nil'), casesBody(), { 'aria-label': 'Cases' });
 
-  /* ── room to grow: the largest next best offer on record, and whether they are filling what they have ── */
+  /* ── room to grow: the largest next best offer on record and its name. As a card its figure and name stand in the middle of the room it has ── */
   const grow = strip => { if (!ws) return null; const offer = String(ws.next_best_offer).trim().replace(/[.\s]+$/, '');
-    const tx = [E('p', null, offer), growth != null && Math.abs(growth) >= 0.5 ? E('p', 'sg', [B(Math.round(Math.abs(growth)) + '%'), ` ${growth > 0 ? 'more' : 'less'} capacity in use than six months ago.`]) : null];
-    return E('section', 'ove-card ove-grow' + (strip ? ' strip' : ' f3'), [head('Room to grow'), E('div', 'ove-gn', [E('b', 'big', fm(num(ws.offer_value))), E('span', null, 'next best offer')])].concat(strip ? [E('div', 'tx', tx)] : tx), { 'aria-label': 'Room to grow' }); };
+    const gn = E('div', 'ove-gn', [E('b', 'big', fm(num(ws.offer_value))), E('span', null, 'next best offer')]), nm = E('p', null, offer);
+    return E('section', 'ove-card ove-grow' + (strip ? ' strip' : ' f4'), [head('Room to grow')].concat(strip ? [gn, E('div', 'tx', [nm])] : [E('div', 'ove-gb', [gn, nm])]), { 'aria-label': 'Room to grow' }); };
 
   /* ── the three arrangements of the same pieces ── */
   const row = kids => E('div', 'ove-row', kids.filter(Boolean)), slot = cls => OVE.cases ? cases(cls) : who(cls), att = cls => E('section', 'ove-card ove-att ' + cls, attention(), { 'aria-label': 'Needs attention' });
-  const kids = lay === 'd2' ? [E('section', 'ove-strip', [say(), stamp()]), E('div', 'ove-hero', tiles('hero')), row([att('f5'), bookings('f7')]), row([inplay('f4'), running('f5'), slot('f4')]), grow(true)]
-    : lay === 'd3' ? [E('div', 'ove-two', [E('section', 'ove-panel', [E('div', null, [stamp(), say()]), E('div', 'ove-in ove-att', attention()), OVE.cases ? E('div', 'ove-in ove-cases' + (CS.y1 ? '' : ' nil'), casesBody()) : E('div', 'ove-in ove-who', whoBody())]),
-        E('div', 'ove-right', [row(tiles('pastel')), bookings(''), row([inplay('f5'), running('f6')]), grow(true)].filter(Boolean))])]
-    : [row([E('section', 'ove-card ove-brief f7', [say(), stamp(true)]), att('f5')]), row(tiles('white')), row([bookings('f7'), inplay('f5')]), row([running('f5'), slot('f4'), grow(false)])];
+  /* v10.19: the date of the figures is the quiet line under the sentence in every arrangement; a row of three cards is equal thirds (the same share, f4, for each) */
+  const d3row = OVE.d3cases !== 'panel', lead = () => E('div', 'ove-lead', [say(), stamp(true)]), three = () => row([inplay('f4', true), running('f4'), slot('f4')]);
+  /* D's last row: three equal thirds, or, for an account with no next best offer on record, two cards on the split of the rows above (7 to 5) */
+  const last = () => { const g = grow(false); return g ? row([running('f4'), slot('f4'), g]) : row([running('f7'), slot('f5')]); };
+  const kids = lay === 'd2' ? [E('section', 'ove-strip', [say(), stamp(true)]), E('div', 'ove-hero', tiles('hero')), row([att('f5'), bookings('f7')]), three(), grow(true)]
+    : lay === 'd3' && d3row ? [E('div', 'ove-two', [E('section', 'ove-panel', [lead(), E('div', 'ove-in ove-att', attention())]), E('div', 'ove-right', [row(tiles('white')), bookings('')])]), three(), grow(true)]
+    : lay === 'd3' ? [E('div', 'ove-two', [E('section', 'ove-panel', [lead(), E('div', 'ove-in ove-att', attention()), OVE.cases ? E('div', 'ove-in ove-cases' + (CS.y1 ? '' : ' nil'), casesBody()) : E('div', 'ove-in ove-who', whoBody())]),
+        E('div', 'ove-right', [row(tiles('white')), bookings(''), row([inplay('f5', true), running('f6')]), grow(true)].filter(Boolean))])]
+    : [row([E('section', 'ove-card ove-brief f7', [say(), stamp(true)]), att('f5')]), row(tiles('white')), row([bookings('f7'), inplay('f5')]), last()];
   const low = s => String(s || '').replace(/\b([A-Z])([a-z]+)\b/g, (m, a, b) => a.toLowerCase() + b), has = v => v != null && /[A-Za-z0-9]/.test(String(v)) ? String(v).trim() : null;
   /* the one entrance: the chart's columns rise and its line is drawn, once, when this account's Overview opens in this arrangement. A redraw
      of the same page (the attention list opening) does not play it again; a second draw within a quarter of a second is the same opening */
   const seenK = A + '|' + lay, t1 = (window.performance && performance.now()) || 0, S0 = window.__oveSeen;
   const goIn = !window.__ov6Peer && (!S0 || S0.k !== seenK || t1 - S0.t < 250); if (goIn && !window.__ov6Peer && (!S0 || S0.k !== seenK)) window.__oveSeen = { k: seenK, t: t1 };
-  return { root: E('div', 'ove ove-' + lay + (goIn ? ' ove-go' : ''), kids.filter(Boolean)),
+  return { root: E('div', 'ove ove-' + lay + (lay === 'd3' && d3row ? ' ove-d3r' : '') + (goIn ? ' ove-go' : ''), kids.filter(Boolean)),
     head: { ini: ini(name), pills: [[has(acc.vertical), has(acc.industry) && acc.industry !== acc.vertical ? low(acc.industry) : null].filter(Boolean).join(', '),
         isParent(A) ? 'Group of ' + _pl(subsOf(A).length, 'account') : [has(acc.theatre), has(acc.region)].filter(Boolean).join(', '), yr ? `Customer since ${yr}` : ''].filter(Boolean),
       print: () => { const t0 = document.title; document.title = `${acc.name || A} - account brief - ${c.asOf}`; window.print(); document.title = t0; } } };
